@@ -38,13 +38,9 @@ public class PauseUI : MonoBehaviour
 
     [Header("Title")]
     [SerializeField] TMP_Text titleText;
+    [Tooltip("pause_sub_running; pause_sub_paused when you're the only player (everyone else is a bot) and the match really pauses.")]
     [SerializeField] TMP_Text subtitleText;
-    [SerializeField] string pausedTitle = "PAUSED";
-    [SerializeField] string optionsTitle = "OPTIONS";
-    [SerializeField] string howToPlayTitle = "HOW TO PLAY";
-    [SerializeField] string subtitle = "THE MATCH IS STILL RUNNING FOR EVERYONE";
-    [Tooltip("Shown instead when you're the only player (everyone else is a bot): the match really pauses.")]
-    [SerializeField] string pausedSubtitle = "THE MATCH IS PAUSED";
+    // Titles: pause_title / pause_options / pause_how_to_play in GameLocalization.csv.
 
     [Header("Buttons")]
     [SerializeField] Button resumeButton;
@@ -157,9 +153,8 @@ public class PauseUI : MonoBehaviour
         SetActive(optionsPage, next == Page.Options, animate);
         SetActive(howToPlayPage, next == Page.HowToPlay, animate);
 
-        if (titleText != null)
-            titleText.text = next == Page.Options ? optionsTitle : next == Page.HowToPlay ? howToPlayTitle : pausedTitle;
-        if (subtitleText != null) subtitleText.text = SoloWithBots() ? pausedSubtitle : subtitle;
+        UIText.SetKey(titleText, next == Page.Options ? "pause_options" : next == Page.HowToPlay ? "pause_how_to_play" : "pause_title");
+        UIText.SetKey(subtitleText, SoloWithBots() ? "pause_sub_paused" : "pause_sub_running");
 
         // Gamepad / keyboard navigation starts on the page's first button.
         Button first = next == Page.Main ? resumeButton : next == Page.Options ? optionsBackButton : backArrowButton;

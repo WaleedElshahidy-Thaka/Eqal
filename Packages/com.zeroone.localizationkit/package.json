@@ -1,0 +1,19 @@
+{
+  "name": "com.zeroone.localizationkit",
+  "displayName": "01 Localization Kit (Arabic)",
+  "version": "1.0.0",
+  "unity": "6000.0",
+  "description": "English + Arabic for any Unity game: the language from --lang, a CSV translation sheet, joined right-to-left Arabic on TextMeshPro, screen mirroring, Arabic digits, server-text fallback and Editor checks. Built from the 01 Skills Arabic work.",
+  "keywords": [ "localization", "arabic", "rtl", "textmeshpro", "csv" ],
+  "author": { "name": "01 Skills team" },
+  "dependencies": {
+    "com.unity.ugui": "2.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "Starter sheet",
+      "description": "An example GameLocalization.csv in the expected format.",
+      "path": "Samples~/Starter"
+    }
+  ]
+}

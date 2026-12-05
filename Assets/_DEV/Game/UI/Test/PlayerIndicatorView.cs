@@ -60,7 +60,7 @@ public class PlayerIndicatorView : MonoBehaviour
             int metres = Mathf.RoundToInt(distance);
             if (showDistance && metres != lastMetres)
             {
-                distanceText.text = $"{metres} m";
+                UIText.SetFormat(distanceText, "dist_m", metres);
                 lastMetres = metres;
             }
         }

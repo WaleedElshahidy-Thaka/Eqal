@@ -10,9 +10,8 @@ public class ScoreboardRowView : MonoBehaviour
     [SerializeField] Image frame;
     [SerializeField] TMP_Text rankText;
     [SerializeField] TMP_Text nameText;
+    [Tooltip("Shows the sheet's score_pts text (\"{0} pts\").")]
     [SerializeField] TMP_Text scoreText;
-    [Tooltip("{0} = the score. Mockup: \"{0} pts\".")]
-    [SerializeField] string scoreFormat = "{0} pts";
     [Tooltip("FD-01: \"the most important number on the scoreboard\" - e.g. -140 on every non-leader row.")]
     [SerializeField] TMP_Text deltaText;
     [Tooltip("Shown on the Crown holder's row.")]
@@ -38,20 +37,20 @@ public class ScoreboardRowView : MonoBehaviour
             lastSeat = seatColor;
         }
 
-        if (rankText != null && rank != lastRank) rankText.text = rank.ToString();
+        if (rankText != null && rank != lastRank) UIText.Set(rankText, UIText.Number("{0}", rank));
 
         if (nameText != null && (playerName != lastName || isLocal != lastLocal || !initialised))
         {
-            nameText.text = string.IsNullOrEmpty(playerName) ? "PLAYER" : playerName.ToUpperInvariant();
+            UIText.Set(nameText, string.IsNullOrEmpty(playerName) ? UIText.Get("player_default") : playerName.ToUpperInvariant());
             nameText.color = isLocal ? localNameColor : otherNameColor;
             nameText.fontStyle = isLocal ? FontStyles.Bold : FontStyles.Normal;
         }
 
         if (scoreText != null && score != lastScore)
-            scoreText.text = (scoreFormat ?? "{0}").Replace("{0}", score.ToString());
+            UIText.SetFormat(scoreText, "score_pts", score);
 
         if (deltaText != null && deltaToLeader != lastDelta)
-            deltaText.text = deltaToLeader > 0 ? $"-{deltaToLeader}" : ""; // leader shows nothing
+            UIText.Set(deltaText, deltaToLeader > 0 ? UIText.Number("-{0}", deltaToLeader) : ""); // leader shows nothing
 
         if (crownIcon != null && (hasCrown != lastCrown || !initialised))
         {

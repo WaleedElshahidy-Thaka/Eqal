@@ -189,12 +189,14 @@ public class UITransition : MonoBehaviour
         if (!InLayoutGroup()) rect.anchoredPosition = restPosition;
     }
 
+    // In Arabic the screens are mirrored (RtlMirror), so "from the left" comes from the right.
     Vector2 SlideOffset(Style s)
     {
+        float side = UIText.IsArabic ? -1f : 1f;
         switch (s)
         {
-            case Style.FromLeft: return new Vector2(-slideDistance, 0f);
-            case Style.FromRight: return new Vector2(slideDistance, 0f);
+            case Style.FromLeft: return new Vector2(-slideDistance * side, 0f);
+            case Style.FromRight: return new Vector2(slideDistance * side, 0f);
             case Style.FromTop: return new Vector2(0f, slideDistance);
             case Style.FromBottom: return new Vector2(0f, -slideDistance);
             default: return Vector2.zero;

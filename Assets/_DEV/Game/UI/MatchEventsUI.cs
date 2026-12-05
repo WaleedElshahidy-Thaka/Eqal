@@ -25,25 +25,26 @@ public class MatchEventsUI : MonoBehaviour
     [Tooltip("The last part of a line's life is a fade-out.")]
     [SerializeField, Min(0f)] float lineFadeSeconds = 2f;
 
-    [Header("Feed text ({0} = name)")]
-    [SerializeField] string crownSpawned = "The Crown has spawned!";
-    [SerializeField] string captured = "{0} has captured the crown";
-    [SerializeField] string stolen = "{0} has stolen the crown";
-    [SerializeField] string recaptured = "{0} has recaptured the crown";
-    [SerializeField] string tookLead = "{0} took the lead!";
+    // Feed and banner text: feed_* and banner_* keys in GameLocalization.csv ({0} = the coloured name).
+    const string crownSpawned = "feed_crown_spawned";
+    const string captured = "feed_captured";
+    const string stolen = "feed_stolen";
+    const string recaptured = "feed_recaptured";
+    const string tookLead = "feed_took_lead";
+    const string droppedOil = "feed_dropped_oil";
+    const string firedRepulse = "feed_fired_repulse";
+    const string youCaptured = "banner_crown_captured";
+    const string youLost = "banner_crown_stolen";
+    const string youLead = "banner_you_lead";
+
     [Tooltip("Also list Oil Slick drops and Repulse Pulses.")]
     [SerializeField] bool showActivations = true;
-    [SerializeField] string droppedOil = "{0} dropped an Oil Slick";
-    [SerializeField] string firedRepulse = "{0} fired a Repulse Pulse";
 
     [Header("Centre banner")]
     [Tooltip("The banner panel. Give it a UITransition to slide or pop in.")]
     [SerializeField] GameObject banner;
     [SerializeField] TMP_Text bannerText;
     [SerializeField, Min(0.2f)] float bannerSeconds = 1.6f;
-    [SerializeField] string youCaptured = "CROWN CAPTURED!";
-    [SerializeField] string youLost = "CROWN STOLEN!";
-    [SerializeField] string youLead = "YOU TOOK THE LEAD!";
 
     struct Line { public TMP_Text text; public float born; }
     readonly List<Line> lines = new List<Line>();
@@ -103,7 +104,7 @@ public class MatchEventsUI : MonoBehaviour
         nextCrownCheck = Time.unscaledTime + 0.25f;
 
         bool present = FindFirstObjectByType<DataCrown>() != null;
-        if (present && !crownWasPresent) Push(crownSpawned);
+        if (present && !crownWasPresent) Push(UIText.Get(crownSpawned));
         crownWasPresent = present;
     }
 
@@ -172,12 +173,13 @@ public class MatchEventsUI : MonoBehaviour
 
     // ─── Feed ────────────────────────────────────────────────────────────
 
-    void Push(string format, PlayerMatchState car)
+    // key: a feed_* sheet key with {0} for the name.
+    void Push(string key, PlayerMatchState car)
     {
         string name = car.DisplayName.ToString();
-        if (string.IsNullOrEmpty(name)) name = "Player";
+        if (string.IsNullOrEmpty(name)) name = UIText.Get("player_default_feed");
         string hex = ColorUtility.ToHtmlStringRGB(SeatPalette.Get(car.Slot));
-        Push((format ?? "{0}").Replace("{0}", $"<color=#{hex}>{name}</color>"));
+        Push(UIText.Insert(key, $"<color=#{hex}>{name}</color>"));
     }
 
     void Push(string message)
@@ -185,7 +187,7 @@ public class MatchEventsUI : MonoBehaviour
         if (feedContainer == null || feedLinePrefab == null || string.IsNullOrEmpty(message)) return;
 
         var text = Instantiate(feedLinePrefab, feedContainer);
-        text.text = message;
+        UIText.Set(text, message);
         text.transform.SetAsLastSibling(); // newest at the bottom
         lines.Add(new Line { text = text, born = Time.unscaledTime });
 
@@ -215,10 +217,10 @@ public class MatchEventsUI : MonoBehaviour
 
     // ─── Banner ──────────────────────────────────────────────────────────
 
-    void ShowBanner(string message)
+    void ShowBanner(string key)
     {
-        if (banner == null || string.IsNullOrEmpty(message)) return;
-        if (bannerText != null) bannerText.text = message;
+        if (banner == null || string.IsNullOrEmpty(key)) return;
+        UIText.SetKey(bannerText, key);
 
         bool alreadyShown = banner.activeSelf && bannerHideAt > 0f;
         SetBanner(true, animate: true);

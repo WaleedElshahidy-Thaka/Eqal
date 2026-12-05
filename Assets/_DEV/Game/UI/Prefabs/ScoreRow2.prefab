@@ -147,8 +147,6 @@ MonoBehaviour:
   nameText: {fileID: 6075506606828562580}
   tagBadge: {fileID: 7523006449393752465}
   tagText: {fileID: 3534220378425441228}
-  botTag: BOT
-  youTag: YOU
   possessionText: {fileID: 3081332045149483239}
   scoreText: {fileID: 894953225458270382}
   highlight: {fileID: 0}
@@ -1233,6 +1231,7 @@ GameObject:
   - component: {fileID: 6795745886672908087}
   - component: {fileID: 7034803951595299567}
   - component: {fileID: 2559888136121570210}
+  - component: {fileID: 886519238974943939}
   m_Layer: 5
   m_Name: TailTitle
   m_TagString: Untagged
@@ -1359,6 +1358,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &886519238974943939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8358264743490559521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46e49915f9165050cfc79a3a330ba5f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ZeroOne.LocalizationKit::ZeroOne.LocalizationKit.LocalizedLabel
+  key: res_pts
 --- !u!1 &8905354725526771235
 GameObject:
   m_ObjectHideFlags: 0

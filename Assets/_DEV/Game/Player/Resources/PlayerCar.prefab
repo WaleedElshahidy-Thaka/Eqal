@@ -2080,6 +2080,8 @@ GameObject:
   - component: {fileID: 9072035764224817794}
   - component: {fileID: 5483261909284634151}
   - component: {fileID: 6671958822112329561}
+  - component: {fileID: 6083842100747632324}
+  - component: {fileID: 7805418909698942987}
   m_Layer: 0
   m_Name: NameTag
   m_TagString: Untagged
@@ -2201,6 +2203,31 @@ MonoBehaviour:
     offset: -0.1
   - robot: Cyclone
     offset: -0.2
+--- !u!114 &6083842100747632324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2952313798712746776}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7ea85f9c32416b9e32e0ed63df10acb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ZeroOne.LocalizationKit::ZeroOne.LocalizationKit.RtlMirror
+  mirrorSelf: 0
+--- !u!114 &7805418909698942987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2952313798712746776}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f5369bd95465e84caf513ac7832ad65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizationExtras.MirroredSubMeshes
 --- !u!1 &3190305144976374544
 GameObject:
   m_ObjectHideFlags: 0

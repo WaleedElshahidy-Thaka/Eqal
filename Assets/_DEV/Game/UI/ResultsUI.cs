@@ -28,6 +28,10 @@ public class ResultsUI : MonoBehaviour
     [SerializeField] Image headerIcon;
     [SerializeField] Sprite victoryIcon;     // the crown
     [SerializeField] Sprite defeatIcon;      // the robot head
+    [Tooltip("Optional: the victory header with Arabic words, shown in Arabic. Empty = the English one.")]
+    [SerializeField] Sprite victoryIconArabic;
+    [Tooltip("Optional: the 'so close' header with Arabic words, shown in Arabic. Empty = the English one.")]
+    [SerializeField] Sprite defeatIconArabic;
     [SerializeField] TMP_Text titleText;
     [SerializeField] TMP_Text subtitleText;
     [Tooltip("Lines, glows, frames tinted with the accent colour (gold on victory, cyan otherwise).")]
@@ -41,16 +45,7 @@ public class ResultsUI : MonoBehaviour
     [SerializeField] Color victoryColor = new Color(1f, 0.78f, 0.15f);
     [SerializeField] Color defeatColor = new Color(0.25f, 0.9f, 1f);
 
-    [Header("Text")]
-    [SerializeField] string victoryTitle = "VICTORY";
-    [SerializeField] string defeatTitle = "SO CLOSE";
-    [SerializeField] string drawTitle = "DRAW";
-    [SerializeField] string victorySubtitle = "YOU HELD THE CROWN THE LONGEST";
-    [SerializeField] string victoryTieBreakSubtitle = "TIED ON POINTS • YOU HELD THE CROWN LONGER";
-    [Tooltip("{0} = points between you and the winner.")]
-    [SerializeField] string defeatSubtitle = "{0} POINTS OFF THE WIN • BETTER LUCK NEXT TIME";
-    [SerializeField] string defeatTieBreakSubtitle = "TIED ON POINTS • LOST ON POSSESSION TIME";
-    [SerializeField] string drawSubtitle = "TOP SCORE SHARED";
+    // Titles and subtitles: res_victory / res_defeat / res_draw and res_sub_* in GameLocalization.csv.
 
     [Header("Final standings")]
     [SerializeField] Transform rowsContainer;
@@ -194,19 +189,19 @@ public class ResultsUI : MonoBehaviour
         // Header: the look switches on whether YOU won.
         if (headerIcon != null)
         {
-            Sprite icon = won ? victoryIcon : defeatIcon;
+            Sprite arabic = won ? victoryIconArabic : defeatIconArabic;
+            Sprite icon = UIText.IsArabic && arabic != null ? arabic : won ? victoryIcon : defeatIcon;
             if (icon != null) headerIcon.sprite = icon;
             headerIcon.color = accent;
         }
 
         if (titleText != null)
         {
-            titleText.text = result.isDraw ? drawTitle : won ? victoryTitle : defeatTitle;
+            UIText.SetKey(titleText, result.isDraw ? "res_draw" : won ? "res_victory" : "res_defeat");
             titleText.color = accent;
         }
 
-        if (subtitleText != null)
-            subtitleText.text = Subtitle(result);
+        UIText.Set(subtitleText, Subtitle(result));
 
         if (accentGraphics != null)
             foreach (var g in accentGraphics) if (g != null) g.color = accent;
@@ -241,17 +236,17 @@ public class ResultsUI : MonoBehaviour
 
         // Superlatives
         ShowCard(longestHoldCard, result, result.longestHoldIndex, e => ResultFormat.Time(e.longestHoldSeconds));
-        ShowCard(mostStealsCard, result, result.mostStealsIndex, e => e.steals.ToString());
-        ShowCard(mostSlamsCard, result, result.mostSlamsIndex, e => e.slams.ToString());
+        ShowCard(mostStealsCard, result, result.mostStealsIndex, e => UIText.Number("{0}", e.steals));
+        ShowCard(mostSlamsCard, result, result.mostSlamsIndex, e => UIText.Number("{0}", e.slams));
         ShowCard(distanceCard, result, result.mostDistanceIndex, e => ResultFormat.Distance(e.distanceMeters));
     }
 
     string Subtitle(MatchResult result)
     {
-        if (result.isDraw) return drawSubtitle;
-        if (result.localWon) return result.wonOnTieBreak ? victoryTieBreakSubtitle : victorySubtitle;
-        if (result.localPointsOffWin == 0) return defeatTieBreakSubtitle; // level on points, lost on possession
-        return (defeatSubtitle ?? "{0}").Replace("{0}", result.localPointsOffWin.ToString());
+        if (result.isDraw) return UIText.Get("res_sub_draw");
+        if (result.localWon) return UIText.Get(result.wonOnTieBreak ? "res_sub_victory_tie" : "res_sub_victory");
+        if (result.localPointsOffWin == 0) return UIText.Get("res_sub_defeat_tie"); // level on points, lost on possession
+        return UIText.Format("res_sub_defeat", result.localPointsOffWin);
     }
 
     static void ShowCard(SuperlativeCardView card, MatchResult result, int index,

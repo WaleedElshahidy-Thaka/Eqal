@@ -88,8 +88,10 @@ public static class GameLaunch
 
 #if UNITY_EDITOR
     /// <summary>ADAPTED, Editor only: test values used as if 01 Skills had sent them. Null or empty = keep what arrived.</summary>
-    public static void EditorOverride(string token, string bot, string skin, string playerName, int level, string lobbyPath)
+    public static void EditorOverride(string token, string bot, string skin, string playerName, int level, string lobbyPath,
+                                      string language = null)
     {
+        if (!string.IsNullOrEmpty(language)) Language = language == "ar" ? "ar" : "en";
         if (!string.IsNullOrEmpty(token)) Token = token;
         if (!string.IsNullOrEmpty(bot)) Bot = bot;
         if (!string.IsNullOrEmpty(skin)) Skin = skin;

@@ -57,7 +57,7 @@ public class VolumeSettingView : MonoBehaviour
     void ShowValue(float value)
     {
         int percent = Mathf.RoundToInt(value * 100f);
-        if (percentText != null) percentText.text = $"{percent}%";
+        UIText.Set(percentText, UIText.Number("{0}%", percent));
         if (mutedIcon != null) mutedIcon.SetActive(percent == 0);
         if (soundIcon != null) soundIcon.SetActive(percent > 0);
     }

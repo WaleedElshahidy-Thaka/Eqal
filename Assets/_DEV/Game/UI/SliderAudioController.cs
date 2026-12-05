@@ -46,6 +46,6 @@ public class SliderAudioController : MonoBehaviour
 
     private void UpdatePercentage(float value)
     {
-        if (percentageText != null) percentageText.text = Mathf.RoundToInt(value * 100).ToString() + "%";
+        UIText.Set(percentageText, UIText.Number("{0}%", Mathf.RoundToInt(value * 100)));
     }
 }

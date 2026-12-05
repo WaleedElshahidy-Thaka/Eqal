@@ -28,7 +28,8 @@ public class PlayerLobbyProfile : NetworkBehaviour
 
     // Level shown on every UI: bots and unknown (0) levels show as 1.
     public static int DisplayLevel(int level) => Mathf.Max(1, level);
-    public static string LevelLabel(int level) => "LV. " + DisplayLevel(level);
+    // "LV. 14" (sheet key level_label). Put it on a label with UIText.Set.
+    public static string LevelLabel(int level) => UIText.Format("level_label", DisplayLevel(level));
 
     // A car's synced level, 0 if it has no profile (yet).
     public static int LevelOf(Component car) =>

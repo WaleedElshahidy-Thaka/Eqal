@@ -6,9 +6,14 @@ using UnityEngine;
 // The editorDebug* fields are used ONLY in the Editor, and only when the argument is missing, so a
 // build never falls back to Inspector values. Never save a real token in editorDebugToken - type it
 // in during Play Mode testing only. ("admin-local" is the launcher team's offline admin account.)
-[DefaultExecutionOrder(-100)]
+//
+// Runs at -300: before ArabicRect (-200) and RtlMirror (-100), so a test language is in place before any
+// screen is laid out or mirrored.
+[DefaultExecutionOrder(-300)]
 public class LobbyArgsReader : MonoBehaviour
 {
+    public enum EditorLanguage { NotSent, English, Arabic }
+
     [Header("Editor Testing (used only in the Editor when the argument is missing)")]
     [Tooltip("--token=. Empty = guest, admin-local = admin. Do NOT save a real token in the scene.")]
     [SerializeField] string editorDebugToken;
@@ -22,17 +27,27 @@ public class LobbyArgsReader : MonoBehaviour
     [SerializeField, Min(0)] int editorDebugLevel;
     [Tooltip("--lobbyPath=. Lobby .exe to relaunch on Return to Lobby.")]
     [SerializeField] string editorDebugLobbyPath;
+    [Tooltip("--lang=. Not Sent = as 01 Skills sends nothing (English, unless Localization Kit's Test In Arabic is on). " +
+             "English / Arabic = as if 01 Skills sent --lang=en / --lang=ar. In the Editor, Arabic shows even while " +
+             "Arabic Ready is off in LocalizationKitSettings; a build still needs Arabic Ready.")]
+    [SerializeField] EditorLanguage editorDebugLang = EditorLanguage.NotSent;
 
     void Awake()
     {
 #if UNITY_EDITOR
+        string lang = !Missing("lang") || editorDebugLang == EditorLanguage.NotSent ? null
+                    : editorDebugLang == EditorLanguage.Arabic ? "ar" : "en";
         GameLaunch.EditorOverride(
             Missing("token") ? editorDebugToken : null,
             Missing("bot") ? editorDebugBot : null,
             Missing("skin") ? editorDebugSkin : null,
             Missing("playerName") ? editorDebugPlayerName : null,
             Missing("level") ? editorDebugLevel : 0,
-            Missing("lobbyPath") ? editorDebugLobbyPath : null);
+            Missing("lobbyPath") ? editorDebugLobbyPath : null,
+            lang);
+        // The kit read --lang before the scene loaded; switch it to the test language now, before any screen
+        // is laid out (this runs first). Labels and mirrors also follow GameLanguage.Changed.
+        if (lang != null) ZeroOne.LocalizationKit.GameLanguage.Set(lang == "ar");
 #endif
 
         AuthTokenStore.Instance.Token = GameLaunch.Token;

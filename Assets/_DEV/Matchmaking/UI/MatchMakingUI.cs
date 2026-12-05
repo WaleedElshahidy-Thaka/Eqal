@@ -33,9 +33,8 @@ public class MatchMakingUI : MonoBehaviour
     [SerializeField] TMP_Text robotsText;
     [SerializeField] TMP_Text roundText;
     [SerializeField] TMP_Text modeText;
-    [Tooltip("{0} = the match length in seconds, read from the CrownMatchState prefab.")]
-    [SerializeField] string roundFormat = "{0}s";
-    [SerializeField] string modeName = "FREE FOR ALL";
+    // Text: mm_round_seconds ({0} = the match length read from the CrownMatchState prefab) and mm_mode_ffa
+    // in GameLocalization.csv.
     [Tooltip("The prefab in a Resources folder that carries MatchTimerState (its Duration Seconds is the round length).")]
     [SerializeField] string matchStatePrefab = "CrownMatchState";
 
@@ -112,15 +111,15 @@ public class MatchMakingUI : MonoBehaviour
     // ROBOTS = seats per match, ROUND = the match length on the prefab, MODE = the mode name.
     void FillInfo()
     {
-        if (robotsText != null) robotsText.text = MatchmakingConfig.MaxPlayers.ToString();
-        if (modeText != null) modeText.text = modeName;
+        UIText.Set(robotsText, UIText.Number("{0}", MatchmakingConfig.MaxPlayers));
+        UIText.SetKey(modeText, "mm_mode_ffa");
 
         if (roundText != null)
         {
             var prefab = Resources.Load<GameObject>(matchStatePrefab);
             var timer = prefab != null ? prefab.GetComponent<MatchTimerState>() : null;
             int seconds = timer != null ? Mathf.RoundToInt(timer.ConfiguredDurationSeconds) : 90;
-            roundText.text = (roundFormat ?? "{0}").Replace("{0}", seconds.ToString());
+            UIText.SetFormat(roundText, "mm_round_seconds", seconds);
         }
     }
 

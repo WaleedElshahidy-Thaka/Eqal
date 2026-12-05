@@ -59,20 +59,11 @@ public class LobbyUI : MonoBehaviour
     [Tooltip("GameRulesBTN: opens the shared HOW TO PLAY pop-up.")]
     [SerializeField] Button gameRulesButton;
 
-    [Header("Text")]
-    [Tooltip("Alone, after 30 s.")]
-    [SerializeField] string startWithBotsLabel = "START WITH BOTS";
-    [Tooltip("With other players, after 30 s.")]
-    [SerializeField] string readyLabel = "READY";
-    [Tooltip("After voting READY, until everyone has.")]
-    [SerializeField] string waitingVoteLabel = "WAITING FOR THE OTHER PLAYERS TO VOTE";
+    // Text: lobby_* keys in GameLocalization.csv. Ready button: lobby_start_with_bots (alone, after 30 s),
+    // lobby_ready (with other players), lobby_waiting_vote (after voting, until everyone has).
+    // Timer: lobby_searching + lobby_search_seconds ({0} = seconds searched, up to the 120 s limit).
     [Tooltip("Let a player take their READY vote back by pressing again.")]
     [SerializeField] bool allowUnready = false;
-
-    [Header("Timer text")]
-    [SerializeField] string timerTitle = "SEARCHING";
-    [Tooltip("{0} = seconds searched (counts up to the 120 s limit).")]
-    [SerializeField] string timerFormat = "{0}s";
 
     [Header("Transitions")]
     [Tooltip("How long the whole lobby takes to fade out when the match starts (and back in).")]
@@ -235,7 +226,7 @@ public class LobbyUI : MonoBehaviour
     void RefreshPlayerList()
     {
         var local = PlayerRoster.Local;
-        SetText(playerListTitle, "LOBBY");
+        UIText.SetKey(playerListTitle, "lobby_title");
 
         // Someone just joined: pop their row and their robot icon.
         if (readyPlayers.Count > lastReadyCount && lastReadyCount > 0)
@@ -271,10 +262,10 @@ public class LobbyUI : MonoBehaviour
     void RefreshPlayerCount(MatchmakingPhase phase)
     {
         string title =
-            phase == MatchmakingPhase.Found ? "PLAYER FOUND!" :
-            EveryoneReady() ? "ALL PLAYERS READY!" :
-            "WAITING FOR PLAYERS";
-        SetText(waitingTitle, title);
+            phase == MatchmakingPhase.Found ? "lobby_player_found" :
+            EveryoneReady() ? "lobby_all_ready" :
+            "lobby_waiting_players";
+        UIText.SetKey(waitingTitle, title);
 
         for (int i = 0; i < countIcons.Count; i++)
         {
@@ -292,15 +283,15 @@ public class LobbyUI : MonoBehaviour
     {
         if (phase == MatchmakingPhase.Found && session != null)
         {
-            SetText(countdownTitle, "JOINING LOBBY IN");
-            SetText(countdownText, $"{Mathf.CeilToInt(session.LobbyJoinSecondsRemaining)} SEC");
+            UIText.SetKey(countdownTitle, "lobby_joining_in");
+            UIText.SetFormat(countdownText, "lobby_seconds", Mathf.CeilToInt(session.LobbyJoinSecondsRemaining));
             return;
         }
 
         // Counts UP from 0 s; at the limit (120 s) the match starts in any case.
         int seconds = Mathf.Min(Mathf.FloorToInt(ElapsedSeconds(session)), Mathf.RoundToInt(MatchmakingConfig.SearchDurationSeconds));
-        SetText(countdownTitle, timerTitle);
-        SetText(countdownText, (timerFormat ?? "{0}").Replace("{0}", seconds.ToString()));
+        UIText.SetKey(countdownTitle, "lobby_searching");
+        UIText.SetFormat(countdownText, "lobby_search_seconds", seconds);
     }
 
     // The same timer the host uses: your own while alone, the lobby's shared timer once together.
@@ -329,8 +320,7 @@ public class LobbyUI : MonoBehaviour
         var session = flowController.Session;
         bool voted = vote && session != null && session.IsReady;
 
-        string label = solo ? startWithBotsLabel : voted ? waitingVoteLabel : readyLabel;
-        SetText(readyButtonText, label);
+        UIText.SetKey(readyButtonText, solo ? "lobby_start_with_bots" : voted ? "lobby_waiting_vote" : "lobby_ready");
 
         bool interactable = !voted || allowUnready;
         if (readyButton.interactable != interactable) readyButton.interactable = interactable;
@@ -418,11 +408,5 @@ public class LobbyUI : MonoBehaviour
     static void Punch(GameObject go)
     {
         if (go != null && go.TryGetComponent(out UITransition transition)) transition.Punch();
-    }
-
-    // Only touches TMP when the text actually changes, so the per-frame refresh stays cheap.
-    static void SetText(TMP_Text label, string value)
-    {
-        if (label != null && label.text != value) label.text = value;
     }
 }

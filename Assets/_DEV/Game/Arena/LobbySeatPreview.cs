@@ -34,7 +34,7 @@ public class LobbySeatPreview : MonoBehaviour
     [SerializeField] TMP_Text nameLabel;
     [Tooltip("Optional: the seat's lobby level (yours from the launch args, others from PlayerLobbyProfile).")]
     [SerializeField] TMP_Text levelLabel;
-    [SerializeField] string botName = "BOT";
+    // An empty seat's name: tag_bot in GameLocalization.csv.
 
     [Header("Robot (optional): the seat's chosen lobby robot + skin")]
     [Tooltip("Holds one child per lobby robot, named exactly as in BotSkinLibrary (usually the same object as Visual).")]
@@ -111,10 +111,10 @@ public class LobbySeatPreview : MonoBehaviour
 
         string name = occupant != null ? NameOf(occupant)
                     : slot == LocalSeat() ? PlayerIdentity.LocalDisplayName
-                    : botName;
+                    : UIText.Get("tag_bot");
         if (nameLabel != null && name != shownName)
         {
-            nameLabel.text = name;
+            UIText.Set(nameLabel, name);
             shownName = name;
         }
 
@@ -125,7 +125,7 @@ public class LobbySeatPreview : MonoBehaviour
                                                         : 0);
             if (level != shownLevel)
             {
-                levelLabel.text = PlayerLobbyProfile.LevelLabel(level);
+                UIText.Set(levelLabel, PlayerLobbyProfile.LevelLabel(level));
                 shownLevel = level;
             }
         }
