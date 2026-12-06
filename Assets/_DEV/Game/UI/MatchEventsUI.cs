@@ -11,8 +11,8 @@ using UnityEngine;
 //
 //   Feed lines      "The Crown has spawned!" / "<name> has captured / stolen / recaptured the crown" /
 //                   "<name> took the lead!" - names in their seat colour; old lines fade out
-//   Banner (yours)  "CROWN CAPTURED!" when you take it, "CROWN STOLEN!" when you lose it,
-//                   "YOU TOOK THE LEAD!" - only about you, so it never shouts about other people
+//   Event Panel     "YOU : CAPTURED THE EQAL" when you take it, "<thief> : STOLE THE EQAL" when it's
+//   (banner)        taken from you - only about you, so it never shouts about other people
 public class MatchEventsUI : MonoBehaviour
 {
     [Header("Event feed")]
@@ -33,9 +33,10 @@ public class MatchEventsUI : MonoBehaviour
     const string tookLead = "feed_took_lead";
     const string droppedOil = "feed_dropped_oil";
     const string firedRepulse = "feed_fired_repulse";
-    const string youCaptured = "banner_crown_captured";
-    const string youLost = "banner_crown_stolen";
-    const string youLead = "banner_you_lead";
+    // Event Panel: "YOU : CAPTURED THE EQAL" / "<thief> : STOLE THE EQAL" - only these two.
+    const string youWord = "banner_you";
+    const string youCaptured = "banner_you_captured";
+    const string youLost = "banner_stole_from_you";
 
     [Tooltip("Also list Oil Slick drops and Repulse Pulses.")]
     [SerializeField] bool showActivations = true;
@@ -124,12 +125,12 @@ public class MatchEventsUI : MonoBehaviour
                           : stolen;
             Push(format, newHolder);
 
-            if (newHolder == local) ShowBanner(youCaptured);
+            if (newHolder == local) ShowBanner(UIText.Insert(youCaptured, Coloured(UIText.Get(youWord), local)));
         }
 
         // You had it and someone else took it.
         if (local != null && lastHolder == local.Object.Id && newHolder != null && newHolder != local)
-            ShowBanner(youLost);
+            ShowBanner(UIText.Insert(youLost, Coloured(NameOf(newHolder), newHolder)));
 
         holderBefore = lastHolder;
         lastHolder = holder;
@@ -155,7 +156,6 @@ public class MatchEventsUI : MonoBehaviour
         lastLeader = id;
 
         Push(tookLead, best);
-        if (best == PlayerRoster.Local) ShowBanner(youLead);
     }
 
     void OnOilDropped(OilPatch patch)
@@ -176,10 +176,7 @@ public class MatchEventsUI : MonoBehaviour
     // key: a feed_* sheet key with {0} for the name.
     void Push(string key, PlayerMatchState car)
     {
-        string name = car.DisplayName.ToString();
-        if (string.IsNullOrEmpty(name)) name = UIText.Get("player_default_feed");
-        string hex = ColorUtility.ToHtmlStringRGB(SeatPalette.Get(car.Slot));
-        Push(UIText.Insert(key, $"<color=#{hex}>{name}</color>"));
+        Push(UIText.Insert(key, Coloured(NameOf(car), car)));
     }
 
     void Push(string message)
@@ -217,10 +214,11 @@ public class MatchEventsUI : MonoBehaviour
 
     // ─── Banner ──────────────────────────────────────────────────────────
 
-    void ShowBanner(string key)
+    // message: the finished line (already localized and coloured).
+    void ShowBanner(string message)
     {
-        if (banner == null || string.IsNullOrEmpty(key)) return;
-        UIText.SetKey(bannerText, key);
+        if (banner == null || string.IsNullOrEmpty(message)) return;
+        UIText.Set(bannerText, message);
 
         bool alreadyShown = banner.activeSelf && bannerHideAt > 0f;
         SetBanner(true, animate: true);
@@ -251,6 +249,16 @@ public class MatchEventsUI : MonoBehaviour
         bannerHideAt = -1f;
         SetBanner(false, animate: false);
     }
+
+    static string NameOf(PlayerMatchState car)
+    {
+        string name = PlayerNames.Of(car);
+        return string.IsNullOrEmpty(name) ? UIText.Get("player_default_feed") : name;
+    }
+
+    // text in the car's seat colour
+    static string Coloured(string text, PlayerMatchState car) =>
+        $"<color=#{ColorUtility.ToHtmlStringRGB(SeatPalette.Get(car.Slot))}>{text}</color>";
 
     static PlayerMatchState FindCar(NetworkId id)
     {

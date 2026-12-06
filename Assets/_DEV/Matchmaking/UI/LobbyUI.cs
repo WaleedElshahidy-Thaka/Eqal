@@ -246,7 +246,7 @@ public class LobbyUI : MonoBehaviour
                 var player = readyPlayers[i];
                 // Lobby level (PlayerLobbyProfile, networked); unknown shows LV. 1.
                 // Tick = voted READY, spinner = not yet.
-                slots[i].ShowPlayer(player.DisplayName.ToString(), SeatLevel(player), SeatColor(player.Slot),
+                slots[i].ShowPlayer(PlayerNames.Of(player), SeatLevel(player), SeatColor(player.Slot),
                                     ready: player.IsReady, isLocal: player == local);
             }
             else

@@ -38,7 +38,7 @@ public class ResultRowView : MonoBehaviour
 
         UIText.Set(rankText, UIText.Number("{0}", rank));
         UIText.Set(levelText, PlayerLobbyProfile.LevelLabel(entry.level));
-        UIText.Set(nameText, entry.name != null ? entry.name.ToUpperInvariant() : UIText.Get("player_default"));
+        UIText.Set(nameText, entry.name != null ? PlayerNames.Display(entry.name, entry.isBot).ToUpperInvariant() : UIText.Get("player_default"));
 
         string label = entry.isLocal ? UIText.Get("tag_you") : entry.isBot ? UIText.Get("tag_bot") : null;
         if (tagBadge != null) tagBadge.SetActive(label != null);

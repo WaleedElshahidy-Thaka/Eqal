@@ -18,7 +18,7 @@ namespace LocalizationExtras
         // Your CDN folder holding version.json and the sheets, ending in '/'. Empty: no remote text.
         // Set in the Inspector: RemoteTextSettings (Tools > Localization > Remote Text Settings).
         public static string BaseUrl => RemoteTextSettings.Instance.FolderUrl;
-        public const string VersionFile = "version.json";
+        public const string VersionFile = "version_1.json";
         const int TimeoutSeconds = 15;
 
         [Serializable]

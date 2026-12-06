@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3806fdaf78724384fbb91e9f3847082e, type: 3}
   m_Name: RemoteTextSettings
   m_EditorClassIdentifier: Assembly-CSharp::LocalizationExtras.RemoteTextSettings
-  cdnFolderUrl: 
-  readFromCdn: 0
+  cdnFolderUrl: https://zeroonedigitalskills-cdn.s3.eu-central-1.amazonaws.com/Arabic_Localization/
+  readFromCdn: 1

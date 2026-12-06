@@ -268,7 +268,7 @@ public class LobbySeatPreview : MonoBehaviour
 
     static string NameOf(PlayerMatchState car)
     {
-        string name = car.DisplayName.ToString();
+        string name = PlayerNames.Of(car);
         return string.IsNullOrEmpty(name) ? "PLAYER" : name;
     }
 

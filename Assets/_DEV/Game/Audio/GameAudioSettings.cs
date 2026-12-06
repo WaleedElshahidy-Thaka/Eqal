@@ -3,10 +3,11 @@ using UnityEngine.Audio;
 
 // Music and sound-effects volume, 0..1, saved between sessions (PlayerPrefs) and applied on start.
 //
-// Best with an AudioMixer: route music sources to a "Music" group and everything else to an "SFX"
-// group, expose each group's Volume as "MusicVolume" / "SFXVolume", and assign the mixer on PauseUI.
-// Without a mixer, the SFX value drives AudioListener.volume, and the music (MusicPlayer, which ignores the
-// listener volume) follows Music through the Changed event.
+// Mixer (MusicMixer, assigned on PauseUI): the music source goes to its "Music" group, every other sound to
+// its "SFX" group, whose Volume is exposed as "SFXVolume" - the Sound Effects slider drives that.
+// Music is always applied by MusicPlayer itself (source volume, through the Changed event), so the Music group
+// keeps its fixed gain. Without a mixer, the SFX value drives AudioListener.volume instead - but that also
+// turns down anything routed through a mixer (ignoreListenerVolume doesn't apply there), so keep the mixer set.
 public static class GameAudioSettings
 {
     public enum Channel { Music, SoundEffects }
@@ -18,7 +19,6 @@ public static class GameAudioSettings
     const string SfxKey = "Glowtag.SfxVolume";
 
     public static AudioMixer Mixer { get; private set; }
-    public static string MusicParameter = "MusicVolume";
     public static string SfxParameter = "SFXVolume";
 
     public static float Music { get; private set; } = 1f;
@@ -30,6 +30,9 @@ public static class GameAudioSettings
     public static void Init(AudioMixer mixer)
     {
         Mixer = mixer;
+        // With the mixer, SFX goes through its SFXVolume, never the listener: undo any listener volume set before
+        // (EnsureLoaded without a mixer), or it would still turn the music down too.
+        if (mixer != null) AudioListener.volume = 1f;
         Load();
         Apply(Channel.Music);
         Apply(Channel.SoundEffects);
@@ -69,15 +72,18 @@ public static class GameAudioSettings
 
     static void Apply(Channel channel)
     {
-        float value = Get(channel);
-
-        if (Mixer != null)
+        // Music: MusicPlayer applies it on Changed. Sound effects: the mixer's SFX group (or the listener).
+        if (channel == Channel.SoundEffects)
         {
-            // Mixer volume is in decibels: 1 -> 0 dB, 0.5 -> -6 dB, 0 -> silent (-80 dB).
-            float db = value <= 0.0001f ? -80f : Mathf.Log10(value) * 20f;
-            Mixer.SetFloat(channel == Channel.Music ? MusicParameter : SfxParameter, db);
+            float value = Get(channel);
+            if (Mixer != null)
+            {
+                // Mixer volume is in decibels: 1 -> 0 dB, 0.5 -> -6 dB, 0 -> silent (-80 dB).
+                float db = value <= 0.0001f ? -80f : Mathf.Log10(value) * 20f;
+                Mixer.SetFloat(SfxParameter, db);
+            }
+            else AudioListener.volume = value;
         }
-        else if (channel == Channel.SoundEffects) AudioListener.volume = value;
 
         Changed?.Invoke(channel);
     }
