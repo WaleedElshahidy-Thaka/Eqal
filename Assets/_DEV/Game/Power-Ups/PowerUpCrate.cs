@@ -19,11 +19,13 @@ public class PowerUpCrate : NetworkBehaviour
     [SerializeField]
     private GameObject crateVisual;
 
+    // Countdowns, not TickTimers: they stop while the match is halted (host migration freeze, solo
+    // pause) and survive a host migration, whose new host counts ticks from elsewhere. 0 = not running.
     [Networked]
-    private TickTimer ArmTimer { get; set; }
+    private int ArmTicksRemaining { get; set; }
 
     [Networked]
-    private TickTimer RespawnTimer { get; set; }
+    private int RespawnTicksRemaining { get; set; }
 
     [Networked]
     public NetworkBool IsAvailable { get; private set; }
@@ -41,32 +43,44 @@ public class PowerUpCrate : NetworkBehaviour
     private NetworkId PendingCarId { get; set; }
     public override void Spawned()
     {
-        if (Object.HasStateAuthority)
+        if (Object.HasStateAuthority && Runner.IsResume)
+        {
+            // Restored by the new host from the old host's snapshot: keep its state (a picked-up crate
+            // stays gone, with its respawn countdown). Only a pickup that was mid-request is dropped -
+            // its RPC went to the old host and will never be answered.
+            PickupPending = false;
+            PendingCarId = default;
+        }
+        else if (Object.HasStateAuthority)
         {
             IsAvailable = false;
             IsVisible = true;
             PickupPending = false;
             PendingCarId = default;
-            ArmTimer = TickTimer.CreateFromSeconds(
-                Runner, armDelaySeconds);
-
-            RespawnTimer = TickTimer.None;
+            ArmTicksRemaining = SecondsToTicks(armDelaySeconds);
+            RespawnTicksRemaining = 0;
         }
 
         RefreshVisuals();
     }
+
+    int SecondsToTicks(float seconds) => Mathf.Max(1, Mathf.CeilToInt(seconds * Runner.TickRate));
 
     public override void FixedUpdateNetwork()
     {
         if (!Object.HasStateAuthority)
             return;
 
+        var session = MatchmakingSessionState.Local;
+        if (session != null && session.Halted)
+            return;
+
         // The crate is visible but cannot be collected yet.
         if (IsVisible && !IsAvailable)
         {
-            if (ArmTimer.Expired(Runner))
+            if (--ArmTicksRemaining <= 0)
             {
-                ArmTimer = TickTimer.None;
+                ArmTicksRemaining = 0;
                 IsAvailable = true;
 
                 Debug.Log("[PowerUpCrate] Ready for pickup.");
@@ -76,15 +90,14 @@ public class PowerUpCrate : NetworkBehaviour
         }
 
         // Respawn the crate after its cooldown.
-        if (!IsVisible && RespawnTimer.Expired(Runner))
+        if (!IsVisible && --RespawnTicksRemaining <= 0)
         {
-            RespawnTimer = TickTimer.None;
+            RespawnTicksRemaining = 0;
 
             IsVisible = true;
             IsAvailable = false;
 
-            ArmTimer = TickTimer.CreateFromSeconds(
-                Runner, armDelaySeconds);
+            ArmTicksRemaining = SecondsToTicks(armDelaySeconds);
 
             Debug.Log("[PowerUpCrate] Respawned.");
         }
@@ -211,9 +224,8 @@ public class PowerUpCrate : NetworkBehaviour
         IsAvailable = false;
         IsVisible = false;
 
-        ArmTimer = TickTimer.None;
-        RespawnTimer = TickTimer.CreateFromSeconds(
-            Runner, respawnSeconds);
+        ArmTicksRemaining = 0;
+        RespawnTicksRemaining = SecondsToTicks(respawnSeconds);
 
         Debug.Log("[PowerUpCrate] Item stored; crate will respawn.");
     }

@@ -24,6 +24,7 @@ lobby_start_with_bots,START WITH<br>BOTS,ابدأ مع الروبوتات,draft,
 lobby_ready,READY,جاهز,draft,Lobby: vote button,
 lobby_waiting_vote,WAITING FOR OTHER PLAYERS TO VOTE,بانتظار تصويت اللاعبين الآخرين,draft,Lobby: vote button after voting,
 lobby_finding_player,FINDING PLAYER ...,جارٍ البحث عن لاعب...,draft,Lobby: empty player row,
+lobby_host,HOST,المضيف,draft,Lobby: badge beside the host's name in the player list,
 level_label,LV. {0},م. {0},draft,"Player level tag (lobby, name tags, results)",{0} = level
 player_default,PLAYER,لاعب,draft,Name shown when a player has no name (upper case),
 player_default_feed,Player,لاعب,draft,Name in the event feed when a player has no name,
@@ -54,6 +55,7 @@ feed_recaptured,{0} has recaptured the EQAL,{0} استعاد العقال,draft,
 feed_took_lead,{0} took the lead!,{0} تصدّر الترتيب!,draft,Event feed line,{0} = player name (coloured)
 feed_dropped_oil,{0} dropped an Oil Slick,{0} أسقط بقعة زيت,draft,Event feed line,{0} = player name (coloured)
 feed_fired_repulse,{0} fired a Repulse Pulse,{0} أطلق نبضة دفع,draft,Event feed line,{0} = player name (coloured)
+feed_player_left,{0} has left the match,{0} غادر المباراة,draft,Event feed line: a player left mid-match (a bot took their car),{0} = player name (coloured)
 banner_crown_captured,EQAL CAPTURED!,استحوذت على العقال!,draft,Centre banner (about you),
 banner_crown_stolen,EQAL STOLEN!,سُرق العقال منك!,draft,Centre banner (about you),
 banner_you_lead,YOU TOOK THE LEAD!,أصبحت في الصدارة!,draft,Centre banner (about you),
@@ -126,3 +128,8 @@ logo_mm_lobby,MATCHMAKING LOBBY,ردهة المباريات,draft,"Under the GLO
 logo_match_results,MATCH RESULTS,نتائج المباراة,draft,"Under the GLOWTAG logo on the results screen (Arabic only: the English is drawn in the logo art)",
 htp_gamepad,"Gamepad: right trigger accelerate · left trigger brake · left stick steer · A drift · right shoulder boost · left shoulder power-up","يد التحكم: الزناد الأيمن للتسارع · الزناد الأيسر للفرملة · العصا اليسرى للتوجيه · A للانجراف · الكتف الأيمن للتعزيز · الكتف الأيسر للقدرة",draft,"How To Play: gamepad line under the panels (Arabic only: the English is drawn in an image)",
 pause_menu_subtitle,CONTROLS • RULES • POWER-UPS,التحكم • القواعد • القدرات,draft,"Pause menu: line under the title (Arabic only: the English is drawn in an image)",
+host_left_title,HOST LEFT THE MATCH,غادر المضيف المباراة,draft,Host Left overlay: title,
+host_left_bot,A bot will take over.,سيتولى روبوت القيادة بدلًا منه.,draft,Host Left overlay: first line,
+host_left_waiting,Reconnecting players...,جارٍ إعادة اتصال اللاعبين...,draft,Host Left overlay: second line while players reconnect,
+host_left_resuming,Resuming in..,الاستئناف خلال..,draft,Host Left overlay: second line during the 3-2-1,
+host_left_count,{0},{0},draft,Host Left overlay: big countdown number,{0} = seconds (Arabic digits in Arabic)

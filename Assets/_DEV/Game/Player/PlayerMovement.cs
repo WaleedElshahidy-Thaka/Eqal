@@ -171,16 +171,19 @@ public class PlayerMovement : NetworkBehaviour
         if (visuals != null) visuals = new VehicleVisuals(VisualRig());
     }
 
-    // Solo pause bookkeeping (host only - the only peer in a solo match).
+    // Hold bookkeeping for a solo pause or the freeze after a host migration (Halted).
     bool pauseHeld;
     Vector3 velocityBeforePause, angularBeforePause;
 
     public override void FixedUpdateNetwork()
     {
         var session = MatchmakingSessionState.Local;
-        if (session != null && session.Paused && !session.Frozen)
+        if (session != null && session.Halted)
         {
-            // Solo pause: remember how the car was moving, hold it still, and give it all back on resume.
+            // Remember how the car was moving, hold it still, and give it all back on resume. After a host
+            // migration the first held tick sees the speed restored from the old host's snapshot, so the
+            // car drives off at that speed once the shared countdown ends. Every countdown in this script
+            // (spin-out, boost, drift, shove) stays where it was, because nothing below runs while held.
             if (!pauseHeld)
             {
                 pauseHeld = true;
@@ -194,16 +197,13 @@ public class PlayerMovement : NetworkBehaviour
         if (pauseHeld)
         {
             pauseHeld = false;
-            body.linearVelocity = velocityBeforePause;
-            body.angularVelocity = angularBeforePause;
-        }
-
-        if (session != null && session.Frozen)
-        {
-            // Held still after a host migration until the shared resume tick.
-            body.linearVelocity = Vector3.zero;
-            body.angularVelocity = Vector3.zero;
-            return;
+            // The host's restored speed reaches everyone by replication; a client's own prediction of
+            // the held speed could be stale, so only the state authority puts it back.
+            if (Object.HasStateAuthority)
+            {
+                body.linearVelocity = velocityBeforePause;
+                body.angularVelocity = angularBeforePause;
+            }
         }
 
         if (!TryGetDriveInput(out var input)) return;

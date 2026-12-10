@@ -51,6 +51,8 @@ public class QuickMatchLocalService : IQuickMatchService
 
         public bool IsFrozen => false;
         public float ResumeSecondsRemaining => 0f;
+        public float HostSilentSeconds => 0f;
+        public void FreezeView() { }
 
         public bool IsReady { get; private set; }
         public void SetReady(bool ready)

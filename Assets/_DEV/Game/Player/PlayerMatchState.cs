@@ -154,13 +154,50 @@ public class PlayerMatchState : NetworkBehaviour, IAfterHostMigration
         if (IsFound && !InLobby) FoundTick = 0;
     }
 
-    // The player is gone for good - this car is bot-driven from now on.
-    public void HandToBot()
+    // Raised on every peer when a player's car is handed to the bot mid-match (announceLeft): the car and
+    // the name the player had, for the event feed ("<name> has left the match").
+    public static event System.Action<PlayerMatchState, string> PlayerLeftMatch;
+
+    const string BotNamePrefix = "Bot "; // language-free on the network; PlayerNames shows it per language
+
+    // The player is gone for good - this car is bot-driven from now on, under a bot name.
+    // announceLeft: tell every peer (event feed). Not for the old host - the Host Left overlay covers that.
+    public void HandToBot(bool announceLeft = false)
     {
+        // A player's car carries their install token; a car that was always a bot has none and keeps its name.
+        bool wasPlayer = OwnerToken.Length > 0;
+        if (wasPlayer)
+        {
+            if (announceLeft) RPC_AnnounceLeft(DisplayName.ToString());
+            DisplayName = BotNamePrefix + NextBotNumber();
+        }
+
         OwnerToken = "";
         WasHost = false;
         IsReady = false;
         if (Object.InputAuthority != PlayerRef.None) Object.RemoveInputAuthority();
+    }
+
+    // One past the highest "Bot N" already on the field, so a taken-over car never repeats a bot's name.
+    int NextBotNumber()
+    {
+        int highest = 0;
+        var cars = PlayerRoster.Active;
+        for (int i = 0; i < cars.Count; i++)
+        {
+            var car = cars[i];
+            if (car == null || car == this || !car.HasState) continue;
+            string name = car.DisplayName.ToString();
+            if (name.StartsWith(BotNamePrefix) && int.TryParse(name.Substring(BotNamePrefix.Length), out int n))
+                highest = Mathf.Max(highest, n);
+        }
+        return highest + 1;
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    void RPC_AnnounceLeft(string playerName)
+    {
+        PlayerLeftMatch?.Invoke(this, playerName);
     }
 
     // Ticks belong to the old runner, so tick-based timers are re-based on the new host.

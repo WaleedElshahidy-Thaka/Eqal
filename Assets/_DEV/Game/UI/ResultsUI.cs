@@ -105,6 +105,15 @@ public class ResultsUI : MonoBehaviour
         SetVisible(true, animate: true);
     }
 
+#if UNITY_EDITOR
+    // Editor-only: show the board with made-up results, to check the layout without playing a match.
+    public void EditorPreview(MatchResult result)
+    {
+        Fill(result);
+        SetVisible(true, animate: false);
+    }
+#endif
+
     // Back in the lobby: the results go away, and the board is wiped for the next match.
     void OnPhaseChanged(MatchmakingPhase phase)
     {
@@ -228,7 +237,6 @@ public class ResultsUI : MonoBehaviour
             rows[i].gameObject.SetActive(true);
             rows[i].transform.SetSiblingIndex(i); // keep the on-screen order = the final order
             rows[i].Show(i + 1, entry, SeatPalette.Get(entry.slot), entry.isLocal, accent);
-            rows[i].SetVisible(rowsContainer.gameObject, true);
         }
 
         if (rows.Count < entries.Count)

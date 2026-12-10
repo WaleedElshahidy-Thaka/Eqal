@@ -9,7 +9,7 @@ using UnityEngine.UI;
 // who have joined, in join order (seat order - seats are handed out from 0 as players join), with no gaps when
 // someone leaves. So every player sees their own robot first, whoever hosts.
 //
-//   Ring / glow  - tinted with the shown player's seat colour from SeatPalette (blue, yellow, pink, green,
+//   Ring / glow  - tinted with the shown player's seat colour from SeatPalette (blue, cyan, pink, green,
 //                  purple, orange), the same colour that player has everywhere else (lobby list)
 //   Name         - your name at position 0; the joined player's name elsewhere; "BOT" only for empty
 //                  positions when Show Empty Seats As Bots is on

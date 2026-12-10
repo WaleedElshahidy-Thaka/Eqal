@@ -45,7 +45,12 @@ public class MatchTransitionFade : MonoBehaviour
     {
         var session = MatchmakingSessionState.Local;
         bool starting = session != null && session.Object != null && session.Object.IsValid && session.MatchStarting;
-        if (starting && !wasStarting && state == State.Idle) Enter(State.FadingIn);
+        // A match restored after the host left is not a new start: no fade to black (the Host Left
+        // overlay is showing). Without this check the restored "match started" flag replayed the fade.
+        // (Runner.IsResume alone missed it in a real test - the new host faded to black - so the
+        // overlay showing counts too.)
+        bool resumed = starting && (HostLeftOverlay.IsShowing || (session.Runner != null && session.Runner.IsResume));
+        if (starting && !wasStarting && state == State.Idle && !resumed) Enter(State.FadingIn);
         wasStarting = starting;
 
         stateTime += Time.unscaledDeltaTime;

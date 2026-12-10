@@ -14,7 +14,7 @@ public class SeatPalette : ScriptableObject
     [SerializeField] Color[] colors =
     {
         new Color(0.30f, 0.55f, 1.00f), // seat 0 blue
-        new Color(1.00f, 0.90f, 0.10f), // seat 1 yellow
+        new Color(0.10f, 0.85f, 0.95f), // seat 1 cyan (yellow is kept for the lobby's HOST badge)
         new Color(1.00f, 0.20f, 0.45f), // seat 2 pink
         new Color(0.15f, 0.90f, 0.55f), // seat 3 green
         new Color(0.65f, 0.35f, 1.00f), // seat 4 purple

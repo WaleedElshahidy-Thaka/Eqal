@@ -22,8 +22,9 @@ public class PowerUpInventory : NetworkBehaviour
         grapple = GetComponent<GrappleField>();
         oilSlick = GetComponent<OilSlick>();
         repulse = GetComponent<RepulsePulse>();
-        // Initialise replicated state on the State Authority only.
-        if (Object.HasStateAuthority)
+        // Initialise replicated state on the State Authority only - not for a car restored after a host
+        // migration, which keeps the item it was holding.
+        if (Object.HasStateAuthority && !Runner.IsResume)
         {
             HeldItem = PowerUpType.None;
         }
