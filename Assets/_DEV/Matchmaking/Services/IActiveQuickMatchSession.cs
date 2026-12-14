@@ -30,6 +30,15 @@ public interface IActiveQuickMatchSession
     bool IsFrozen { get; }
     float ResumeSecondsRemaining { get; }
 
+    // Clients only: seconds since the host last sent anything (0 on the host and offline). A host
+    // that quits cleanly is reported at once (HostLost); one that crashes or loses its connection
+    // only after Photon's timeout, several seconds later - this sees it much sooner.
+    float HostSilentSeconds { get; }
+
+    // Holds the picture as it is now (a still copy of the networked objects) while the host is
+    // silent; released when the overlay that asked for it hides.
+    void FreezeView();
+
     bool IsReady { get; }
     void SetReady(bool ready);
 

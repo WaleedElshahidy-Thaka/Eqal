@@ -35,8 +35,10 @@ public sealed class GrappleField : NetworkBehaviour
     [Networked]
     public NetworkBool IsActive { get; private set; }
 
+    // A countdown, not a TickTimer: it stops while the match is halted (host migration freeze, solo
+    // pause) and survives a host migration, whose new host counts ticks from elsewhere.
     [Networked]
-    private TickTimer ActiveTimer { get; set; }
+    private int ActiveTicksRemaining { get; set; }
 
     // True when the Crown holder activated Grapple: it runs holderActiveSeconds and is not ended by holding.
     [Networked]
@@ -134,7 +136,7 @@ public sealed class GrappleField : NetworkBehaviour
         float seconds = StartedAsHolder ? holderActiveSeconds : DurationSeconds;
 
         IsActive = true;
-        ActiveTimer = TickTimer.CreateFromSeconds(Runner, seconds);
+        ActiveTicksRemaining = Mathf.Max(1, Mathf.CeilToInt(seconds * Runner.TickRate));
 
         if (logGrapple)
         {
@@ -149,7 +151,7 @@ public sealed class GrappleField : NetworkBehaviour
     private void Deactivate(string reason)
     {
         IsActive = false;
-        ActiveTimer = TickTimer.None;
+        ActiveTicksRemaining = 0;
         StartedAsHolder = false;
 
         if (logGrapple)
@@ -164,7 +166,12 @@ public sealed class GrappleField : NetworkBehaviour
         if (!IsActive)
             return;
 
-        if (ActiveTimer.Expired(Runner))
+        // Frozen after a host migration, or a solo pause: the field waits, timer and steal check alike.
+        var session = MatchmakingSessionState.Local;
+        if (session != null && session.Halted)
+            return;
+
+        if (--ActiveTicksRemaining <= 0)
         {
             Deactivate("expired");
             return;

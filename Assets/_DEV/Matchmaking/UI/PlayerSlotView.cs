@@ -13,6 +13,10 @@ public class PlayerSlotView : MonoBehaviour
     [SerializeField] TMP_Text playerNameText;
     [SerializeField] Image statusIcon;
 
+    [Header("Host badge (text: lobby_host in GameLocalization.csv)")]
+    [SerializeField] GameObject hostBadge;     // background + label, beside the name; lobby rows only
+    [SerializeField] TMP_Text hostBadgeText;
+
     [Header("Status icons")]
     [SerializeField] Sprite readySprite;    // the tick
     [SerializeField] Sprite waitingSprite;  // the spinner ring
@@ -24,9 +28,10 @@ public class PlayerSlotView : MonoBehaviour
 
     bool spinning;
 
-    public void ShowPlayer(string playerName, int level, Color seatColor, bool ready, bool isLocal)
+    public void ShowPlayer(string playerName, int level, Color seatColor, bool ready, bool isLocal, bool isHost = false)
     {
         if (frame != null) frame.color = seatColor;
+        SetHostBadge(isHost);
 
         if (levelText != null)
         {
@@ -67,7 +72,15 @@ public class PlayerSlotView : MonoBehaviour
         }
 
         if (statusIcon != null) statusIcon.gameObject.SetActive(false);
+        SetHostBadge(false);
         spinning = false;
+    }
+
+    void SetHostBadge(bool show)
+    {
+        if (hostBadge == null) return;
+        if (hostBadge.activeSelf != show) hostBadge.SetActive(show);
+        if (show && hostBadgeText != null) UIText.SetKey(hostBadgeText, "lobby_host");
     }
 
     void Update()

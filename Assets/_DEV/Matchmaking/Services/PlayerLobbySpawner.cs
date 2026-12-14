@@ -46,7 +46,7 @@ public class PlayerLobbySpawner
         var car = PlayerRoster.FindOwnedBy(player);
         if (car == null) return;
 
-        if (IsMatchInProgress) car.HandToBot();
+        if (IsMatchInProgress) car.HandToBot(announceLeft: true); // "<name> has left the match" in every feed
         else runner.Despawn(car.Object);
     }
 

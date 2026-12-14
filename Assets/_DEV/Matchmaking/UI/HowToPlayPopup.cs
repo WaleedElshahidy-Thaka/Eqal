@@ -33,6 +33,9 @@ public class HowToPlayPopup : MonoBehaviour
     [Tooltip("Every GAME RULES button that should open this pop-up.")]
     [SerializeField] Button[] openButtons;
     [SerializeField, Min(0f)] float fadeSeconds = 0.2f;
+    [Tooltip("The screens this pop-up opens over (MatchMakingUI, LobbyUI, PauseUI). While it's open their Blocks " +
+             "Raycasts is off, so nothing behind reacts to the mouse - not even the cursor's hover check.")]
+    [SerializeField] CanvasGroup[] screensBehind;
 
     [Header("Rules text (optional)")]
     [Tooltip("These words are replaced with the real values: {robots} {round} {unlock} {limit}")]
@@ -112,6 +115,7 @@ public class HowToPlayPopup : MonoBehaviour
         IsOpen = open;
         group.blocksRaycasts = open; // modal: nothing behind can be clicked
         group.interactable = open;
+        SetScreensBehind(open);
 
         if (fade != null) StopCoroutine(fade);
         if (!animate || fadeSeconds <= 0f || !isActiveAndEnabled) group.alpha = open ? 1f : 0f;
@@ -119,6 +123,15 @@ public class HowToPlayPopup : MonoBehaviour
 
         SetActive(dimBackground, open, animate);
         SetActive(panel, open, animate);
+    }
+
+    // Each screen sets Interactable and Blocks Raycasts together when it shows or hides, so on close its own
+    // Interactable says whether it should catch the mouse again (it may have hidden while the pop-up was up).
+    void SetScreensBehind(bool popupOpen)
+    {
+        if (screensBehind == null) return;
+        foreach (var screen in screensBehind)
+            if (screen != null) screen.blocksRaycasts = !popupOpen && screen.interactable;
     }
 
     System.Collections.IEnumerator Fade(float to)

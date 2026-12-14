@@ -10,9 +10,11 @@ using UnityEngine;
 // appearing, changing hands, someone taking the lead - so nothing extra is sent over the network.
 //
 //   Feed lines      "The Crown has spawned!" / "<name> has captured / stolen / recaptured the crown" /
-//                   "<name> took the lead!" - names in their seat colour; old lines fade out
-//   Banner (yours)  "CROWN CAPTURED!" when you take it, "CROWN STOLEN!" when you lose it,
-//                   "YOU TOOK THE LEAD!" - only about you, so it never shouts about other people
+//                   "<name> took the lead!" - names in their seat colour. Lines don't time out:
+//                   the newest is bright and each older one is fainter, until a new line pushes
+//                   the oldest off the list (Max Lines)
+//   Event Panel     "YOU : CAPTURED THE EQAL" when you take it, "<thief> : STOLE THE EQAL" when it's
+//   (banner)        taken from you - only about you, so it never shouts about other people
 public class MatchEventsUI : MonoBehaviour
 {
     [Header("Event feed")]
@@ -21,9 +23,13 @@ public class MatchEventsUI : MonoBehaviour
     [Tooltip("A single TextMeshPro line with Rich Text on.")]
     [SerializeField] TMP_Text feedLinePrefab;
     [SerializeField, Min(1)] int maxLines = 6;
-    [SerializeField, Min(0.5f)] float lineSeconds = 6f;
-    [Tooltip("The last part of a line's life is a fade-out.")]
-    [SerializeField, Min(0f)] float lineFadeSeconds = 2f;
+    [Tooltip("Each line is this much as opaque as the one below it (newest = 1): 0.65 gives " +
+             "1, 0.65, 0.42, 0.27, 0.18... Lower = stronger fade.")]
+    [SerializeField, Range(0.1f, 1f)] float fadePerLine = 0.65f;
+    [Tooltip("No line goes fainter than this.")]
+    [SerializeField, Range(0f, 1f)] float minAlpha = 0.15f;
+    [Tooltip("How quickly a line eases to its new opacity when a newer line arrives (per second).")]
+    [SerializeField, Min(0.1f)] float alphaEaseSpeed = 6f;
 
     // Feed and banner text: feed_* and banner_* keys in GameLocalization.csv ({0} = the coloured name).
     const string crownSpawned = "feed_crown_spawned";
@@ -33,9 +39,11 @@ public class MatchEventsUI : MonoBehaviour
     const string tookLead = "feed_took_lead";
     const string droppedOil = "feed_dropped_oil";
     const string firedRepulse = "feed_fired_repulse";
-    const string youCaptured = "banner_crown_captured";
-    const string youLost = "banner_crown_stolen";
-    const string youLead = "banner_you_lead";
+    const string playerLeft = "feed_player_left";
+    // Event Panel: "YOU : CAPTURED THE EQAL" / "<thief> : STOLE THE EQAL" - only these two.
+    const string youWord = "banner_you";
+    const string youCaptured = "banner_you_captured";
+    const string youLost = "banner_stole_from_you";
 
     [Tooltip("Also list Oil Slick drops and Repulse Pulses.")]
     [SerializeField] bool showActivations = true;
@@ -46,7 +54,7 @@ public class MatchEventsUI : MonoBehaviour
     [SerializeField] TMP_Text bannerText;
     [SerializeField, Min(0.2f)] float bannerSeconds = 1.6f;
 
-    struct Line { public TMP_Text text; public float born; }
+    struct Line { public TMP_Text text; }
     readonly List<Line> lines = new List<Line>();
 
     bool running;
@@ -61,6 +69,7 @@ public class MatchEventsUI : MonoBehaviour
     {
         OilPatch.Dropped += OnOilDropped;
         RepulsePulse.Fired += OnRepulseFired;
+        PlayerMatchState.PlayerLeftMatch += OnPlayerLeft;
         SetBanner(false, animate: false);
     }
 
@@ -68,6 +77,7 @@ public class MatchEventsUI : MonoBehaviour
     {
         OilPatch.Dropped -= OnOilDropped;
         RepulsePulse.Fired -= OnRepulseFired;
+        PlayerMatchState.PlayerLeftMatch -= OnPlayerLeft;
     }
 
     void Update()
@@ -82,6 +92,10 @@ public class MatchEventsUI : MonoBehaviour
             running = false;
             return;
         }
+
+        // The match came back after the host left: pick up where it stands without announcing the
+        // Crown, its holder or the leader again.
+        if (!running && timer.Runner != null && timer.Runner.IsResume) CatchUpSilently();
         running = true;
 
         WatchCrownSpawn();
@@ -124,12 +138,12 @@ public class MatchEventsUI : MonoBehaviour
                           : stolen;
             Push(format, newHolder);
 
-            if (newHolder == local) ShowBanner(youCaptured);
+            if (newHolder == local) ShowBanner(UIText.Insert(youCaptured, Coloured(UIText.Get(youWord), local)));
         }
 
         // You had it and someone else took it.
         if (local != null && lastHolder == local.Object.Id && newHolder != null && newHolder != local)
-            ShowBanner(youLost);
+            ShowBanner(UIText.Insert(youLost, Coloured(NameOf(newHolder), newHolder)));
 
         holderBefore = lastHolder;
         lastHolder = holder;
@@ -155,7 +169,6 @@ public class MatchEventsUI : MonoBehaviour
         lastLeader = id;
 
         Push(tookLead, best);
-        if (best == PlayerRoster.Local) ShowBanner(youLead);
     }
 
     void OnOilDropped(OilPatch patch)
@@ -171,15 +184,37 @@ public class MatchEventsUI : MonoBehaviour
         if (pulse.TryGetComponent(out PlayerMatchState car)) Push(firedRepulse, car);
     }
 
+    // A player left mid-match and a bot took their car. Raised on every peer; the name is the one they had.
+    void OnPlayerLeft(PlayerMatchState car, string playerName)
+    {
+        if (!running || car == null) return;
+        if (string.IsNullOrEmpty(playerName)) playerName = UIText.Get("player_default_feed");
+        Push(UIText.Insert(playerLeft, Coloured(playerName, car)));
+    }
+
+    void CatchUpSilently()
+    {
+        crownWasPresent = FindFirstObjectByType<DataCrown>() != null;
+        nextCrownCheck = Time.unscaledTime + 0.25f;
+
+        var crown = CrownMatchState.Instance;
+        lastHolder = crown != null && crown.HasHolder ? crown.HolderId : default;
+        holderBefore = default;
+
+        PlayerMatchState best = null;
+        int bestScore = 0;
+        var cars = PlayerRoster.Active;
+        for (int i = 0; i < cars.Count; i++)
+            if (cars[i] != null && cars[i].HasState && cars[i].Score > bestScore) { bestScore = cars[i].Score; best = cars[i]; }
+        lastLeader = best != null ? best.Object.Id : default;
+    }
+
     // ─── Feed ────────────────────────────────────────────────────────────
 
     // key: a feed_* sheet key with {0} for the name.
     void Push(string key, PlayerMatchState car)
     {
-        string name = car.DisplayName.ToString();
-        if (string.IsNullOrEmpty(name)) name = UIText.Get("player_default_feed");
-        string hex = ColorUtility.ToHtmlStringRGB(SeatPalette.Get(car.Slot));
-        Push(UIText.Insert(key, $"<color=#{hex}>{name}</color>"));
+        Push(UIText.Insert(key, Coloured(NameOf(car), car)));
     }
 
     void Push(string message)
@@ -189,23 +224,27 @@ public class MatchEventsUI : MonoBehaviour
         var text = Instantiate(feedLinePrefab, feedContainer);
         UIText.Set(text, message);
         text.transform.SetAsLastSibling(); // newest at the bottom
-        lines.Add(new Line { text = text, born = Time.unscaledTime });
+        text.alpha = 1f;
+        lines.Add(new Line { text = text });
 
         while (lines.Count > maxLines) RemoveLine(0);
     }
 
+    // Opacity by position, not by time: newest 1, each older line fadePerLine times the one below.
+    // Eased, so lines dim smoothly as newer ones arrive (unscaled: keeps working while paused).
     void AgeLines()
     {
         for (int i = lines.Count - 1; i >= 0; i--)
+            if (lines[i].text == null) lines.RemoveAt(i);
+
+        float step = Mathf.Clamp01(alphaEaseSpeed * Time.unscaledDeltaTime);
+        int last = lines.Count - 1;
+        for (int i = 0; i <= last; i++)
         {
-            var line = lines[i];
-            if (line.text == null) { lines.RemoveAt(i); continue; }
-
-            float age = Time.unscaledTime - line.born;
-            if (age >= lineSeconds) { RemoveLine(i); continue; }
-
-            float fadeStart = lineSeconds - lineFadeSeconds;
-            line.text.alpha = age <= fadeStart ? 1f : 1f - (age - fadeStart) / Mathf.Max(0.01f, lineFadeSeconds);
+            int fromNewest = last - i;
+            float target = Mathf.Max(minAlpha, Mathf.Pow(fadePerLine, fromNewest));
+            var text = lines[i].text;
+            text.alpha = Mathf.Lerp(text.alpha, target, step);
         }
     }
 
@@ -217,10 +256,11 @@ public class MatchEventsUI : MonoBehaviour
 
     // ─── Banner ──────────────────────────────────────────────────────────
 
-    void ShowBanner(string key)
+    // message: the finished line (already localized and coloured).
+    void ShowBanner(string message)
     {
-        if (banner == null || string.IsNullOrEmpty(key)) return;
-        UIText.SetKey(bannerText, key);
+        if (banner == null || string.IsNullOrEmpty(message)) return;
+        UIText.Set(bannerText, message);
 
         bool alreadyShown = banner.activeSelf && bannerHideAt > 0f;
         SetBanner(true, animate: true);
@@ -251,6 +291,16 @@ public class MatchEventsUI : MonoBehaviour
         bannerHideAt = -1f;
         SetBanner(false, animate: false);
     }
+
+    static string NameOf(PlayerMatchState car)
+    {
+        string name = PlayerNames.Of(car);
+        return string.IsNullOrEmpty(name) ? UIText.Get("player_default_feed") : name;
+    }
+
+    // text in the car's seat colour
+    static string Coloured(string text, PlayerMatchState car) =>
+        $"<color=#{ColorUtility.ToHtmlStringRGB(SeatPalette.Get(car.Slot))}>{text}</color>";
 
     static PlayerMatchState FindCar(NetworkId id)
     {

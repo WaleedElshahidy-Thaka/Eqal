@@ -74,7 +74,7 @@ public class LobbyUI : MonoBehaviour
     Color[] seatColors =
     {
         new Color(0.30f, 0.55f, 1.00f), // blue
-        new Color(1.00f, 0.90f, 0.10f), // yellow
+        new Color(0.10f, 0.85f, 0.95f), // cyan (yellow is kept for the HOST badge)
         new Color(1.00f, 0.20f, 0.45f), // pink
         new Color(0.15f, 0.90f, 0.55f), // green
         new Color(0.65f, 0.35f, 1.00f), // purple
@@ -246,8 +246,9 @@ public class LobbyUI : MonoBehaviour
                 var player = readyPlayers[i];
                 // Lobby level (PlayerLobbyProfile, networked); unknown shows LV. 1.
                 // Tick = voted READY, spinner = not yet.
-                slots[i].ShowPlayer(player.DisplayName.ToString(), SeatLevel(player), SeatColor(player.Slot),
-                                    ready: player.IsReady, isLocal: player == local);
+                slots[i].ShowPlayer(PlayerNames.Of(player), SeatLevel(player), SeatColor(player.Slot),
+                                    ready: player.IsReady, isLocal: player == local,
+                                    isHost: player.WasHost); // WasHost follows the host through a host migration
             }
             else
             {

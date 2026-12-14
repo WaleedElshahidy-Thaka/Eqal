@@ -24,7 +24,7 @@ public class PlayerNameTag : MonoBehaviour
         if (nameLabel != null && (shownName == null || matchState.DisplayName != shownName))
         {
             shownName = matchState.DisplayName.ToString();
-            UIText.Set(nameLabel, shownName);
+            UIText.Set(nameLabel, PlayerNames.Display(shownName, matchState.IsBot));
         }
 
         int level = PlayerLobbyProfile.DisplayLevel(PlayerLobbyProfile.LevelOf(matchState));

@@ -235,7 +235,7 @@ public class InGameUI : MonoBehaviour
             var car = sorted[i];
             bool hasCrown = crown != null && crown.IsHolder(car.Object);
 
-            rows[i].Show(i + 1, car.DisplayName.ToString(), car.Score, leaderScore - car.Score,
+            rows[i].Show(i + 1, PlayerNames.Of(car), car.Score, leaderScore - car.Score,
                          SeatColor(car.Slot), car == local, hasCrown);
 
             // Moved up: bounce the row. FD-01 - "the animation is the feedback".
