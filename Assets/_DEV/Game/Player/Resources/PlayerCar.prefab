@@ -2196,7 +2196,7 @@ MonoBehaviour:
   - robot: Gravy
     offset: -0.5
   - robot: RN
-    offset: -0.5
+    offset: -0.2
   - robot: Spark
     offset: -0.5
   - robot: Core
