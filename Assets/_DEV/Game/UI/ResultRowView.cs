@@ -16,9 +16,8 @@ public class ResultRowView : MonoBehaviour
 
     [Header("Tag (BOT / YOU)")]
     [SerializeField] GameObject tagBadge;
+    [Tooltip("Shows the sheet's tag_bot / tag_you text.")]
     [SerializeField] TMP_Text tagText;
-    [SerializeField] string botTag = "BOT";
-    [SerializeField] string youTag = "YOU";
 
     [Header("Numbers")]
     [SerializeField] TMP_Text possessionText;
@@ -37,16 +36,16 @@ public class ResultRowView : MonoBehaviour
             frame.color = seatColor;
         }
 
-        if (rankText != null) rankText.text = rank.ToString();
-        if (levelText != null) levelText.text = PlayerLobbyProfile.LevelLabel(entry.level);
-        if (nameText != null) nameText.text = (entry.name ?? "PLAYER").ToUpperInvariant();
+        UIText.Set(rankText, UIText.Number("{0}", rank));
+        UIText.Set(levelText, PlayerLobbyProfile.LevelLabel(entry.level));
+        UIText.Set(nameText, entry.name != null ? PlayerNames.Display(entry.name, entry.isBot).ToUpperInvariant() : UIText.Get("player_default"));
 
-        string label = entry.isLocal ? youTag : entry.isBot ? botTag : null;
+        string label = entry.isLocal ? UIText.Get("tag_you") : entry.isBot ? UIText.Get("tag_bot") : null;
         if (tagBadge != null) tagBadge.SetActive(label != null);
-        if (tagText != null && label != null) tagText.text = label;
+        if (label != null) UIText.Set(tagText, label);
 
-        if (possessionText != null) possessionText.text = ResultFormat.Time(entry.possessionSeconds);
-        if (scoreText != null) scoreText.text = entry.score.ToString();
+        UIText.Set(possessionText, ResultFormat.Time(entry.possessionSeconds));
+        UIText.Set(scoreText, UIText.Number("{0}", entry.score));
 
         // Switch the outline's Graphic on/off, never its GameObject: if the highlight is on the row's
         // own object (or a parent of the row's content), SetActive(false) would hide the whole row.
@@ -71,17 +70,17 @@ public class ResultRowView : MonoBehaviour
     }
 }
 
-// Shared number formats for the results screen.
+// Shared number formats for the results screen. Arabic digits in Arabic.
 public static class ResultFormat
 {
     // 0:34
     public static string Time(float seconds)
     {
         int s = Mathf.Max(0, Mathf.FloorToInt(seconds));
-        return $"{s / 60}:{s % 60:00}";
+        return UIText.Number("{0}:{1:00}", s / 60, s % 60);
     }
 
     // 1.9 KM, or 850 M under a kilometre.
     public static string Distance(float metres) =>
-        metres >= 1000f ? $"{metres / 1000f:0.0} KM" : $"{Mathf.RoundToInt(metres)} M";
+        metres >= 1000f ? UIText.Format("res_km", metres / 1000f) : UIText.Format("res_m", Mathf.RoundToInt(metres));
 }

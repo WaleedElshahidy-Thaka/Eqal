@@ -22,14 +22,14 @@ public class SuperlativeCardView : MonoBehaviour
     // entry == null: nobody earned it (all zero) - show a dash and no name.
     public void Show(string value, MatchResultEntry entry, Color seatColor)
     {
-        if (valueText != null) valueText.text = entry != null ? value : nobodyValue;
+        UIText.Set(valueText, entry != null ? value : nobodyValue);
         // Never hide the card itself through this field - only a child name tag.
         if (nameTag != null && nameTag != gameObject && !transform.IsChildOf(nameTag.transform))
             nameTag.SetActive(entry != null);
         if (entry == null) return;
 
         if (nameTagFrame != null) nameTagFrame.color = seatColor;
-        if (levelText != null) levelText.text = PlayerLobbyProfile.LevelLabel(entry.level);
-        if (nameText != null) nameText.text = (entry.name ?? "PLAYER").ToUpperInvariant();
+        UIText.Set(levelText, PlayerLobbyProfile.LevelLabel(entry.level));
+        UIText.Set(nameText, entry.name != null ? PlayerNames.Display(entry.name, entry.isBot).ToUpperInvariant() : UIText.Get("player_default"));
     }
 }

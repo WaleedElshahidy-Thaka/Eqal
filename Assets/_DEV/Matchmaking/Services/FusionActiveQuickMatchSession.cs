@@ -43,7 +43,7 @@ public class FusionActiveQuickMatchSession : IActiveQuickMatchSession
     public float ElapsedSeconds => InLobby
         ? PlayerRoster.SharedElapsedSeconds()
         : ownState != null ? ownState.SearchElapsedSeconds : 0f;
-    public bool BotOptionUnlocked => IsSearching && ElapsedSeconds >= MatchmakingConfig.BotOptionUnlockSeconds;
+    public bool BotOptionUnlocked => IsSearching && MatchStartRule.ChoiceUnlocked(ElapsedSeconds);
 
     public bool IsReady => ownState != null && ownState.IsReady;
     public void SetReady(bool ready) => ownState?.RPC_SetReady(ready);
@@ -55,6 +55,39 @@ public class FusionActiveQuickMatchSession : IActiveQuickMatchSession
 
     public bool IsFrozen => SessionState != null && SessionState.Frozen;
     public float ResumeSecondsRemaining => SessionState != null ? SessionState.ResumeSecondsRemaining : 0f;
+
+    // The server's tick reaches a client many times a second; when it stops moving, the host has
+    // gone quiet. Read every frame by HostLeftOverlay (it also keeps the bookkeeping current).
+    int lastServerTick = -1;
+    float lastServerTickAt;
+    int lastServerTickFrame;
+    const int SilenceMinFrames = 15;
+
+    public float HostSilentSeconds
+    {
+        get
+        {
+            if (runner == null || !runner.IsRunning || runner.IsServer) return 0f;
+            int tick = runner.LatestServerTick.Raw;
+            float now = UnityEngine.Time.unscaledTime;
+            int frame = UnityEngine.Time.frameCount;
+            if (tick != lastServerTick)
+            {
+                lastServerTick = tick;
+                lastServerTickAt = now;
+                lastServerTickFrame = frame;
+                return 0f;
+            }
+            // One long frame (a load hitch) is not silence: the packets are just waiting to be read.
+            if (frame - lastServerTickFrame < SilenceMinFrames) return 0f;
+            return now - lastServerTickAt;
+        }
+    }
+
+    public void FreezeView()
+    {
+        if (!FrozenWorld.IsShown) FrozenWorld.Capture(runner);
+    }
 
     public void Leave()
     {

@@ -1,54 +1,76 @@
 using UnityEngine;
 
-// Reads the 01Skills lobby's launch arguments (--key=value) into the shared static stores, before
-// any other script's Awake. Put it on one object in the first scene (Game-Arena).
+// Hands what 01 Skills sent (read once by GameLaunch, before the first scene) to the shared static stores
+// the game already uses, before any other script's Awake. Put it on one object in the first scene (Game-Arena).
 //
 // The editorDebug* fields are used ONLY in the Editor, and only when the argument is missing, so a
 // build never falls back to Inspector values. Never save a real token in editorDebugToken - type it
-// in during Play Mode testing only.
-[DefaultExecutionOrder(-100)]
+// in during Play Mode testing only. ("admin-local" is the launcher team's offline admin account.)
+//
+// Runs at -300: before ArabicRect (-200) and RtlMirror (-100), so a test language is in place before any
+// screen is laid out or mirrored.
+[DefaultExecutionOrder(-300)]
 public class LobbyArgsReader : MonoBehaviour
 {
+    public enum EditorLanguage { NotSent, English, Arabic }
+
     [Header("Editor Testing (used only in the Editor when the argument is missing)")]
-    [Tooltip("--token=. Do NOT save a real token in the scene.")]
+    [Tooltip("--token=. Empty = guest, admin-local = admin. Do NOT save a real token in the scene.")]
     [SerializeField] string editorDebugToken;
     [Tooltip("--bot=. Robot name exactly as in BotSkinLibrary (Gravy, RN, Spark, Core, Cyclone, Bolt).")]
     [SerializeField] string editorDebugBot;
     [Tooltip("--skin=. Skin name as listed for that robot in BotSkinLibrary (e.g. 1..6).")]
     [SerializeField] string editorDebugSkin;
-    [Tooltip("--playerName=.")]
+    [Tooltip("--playerName=. Ignored for a guest (shown as Guest).")]
     [SerializeField] string editorDebugPlayerName;
     [Tooltip("--level=. 0 = unknown.")]
     [SerializeField, Min(0)] int editorDebugLevel;
     [Tooltip("--lobbyPath=. Lobby .exe to relaunch on Return to Lobby.")]
     [SerializeField] string editorDebugLobbyPath;
+    [Tooltip("--lang=. Not Sent = as 01 Skills sends nothing (English, unless Localization Kit's Test In Arabic is on). " +
+             "English / Arabic = as if 01 Skills sent --lang=en / --lang=ar. In the Editor, Arabic shows even while " +
+             "Arabic Ready is off in LocalizationKitSettings; a build still needs Arabic Ready.")]
+    [SerializeField] EditorLanguage editorDebugLang = EditorLanguage.NotSent;
 
     void Awake()
     {
-        AuthTokenStore.Instance.Token = LaunchArgs.Get("token", EditorOnly(editorDebugToken, ""));
+#if UNITY_EDITOR
+        string lang = !Missing("lang") || editorDebugLang == EditorLanguage.NotSent ? null
+                    : editorDebugLang == EditorLanguage.Arabic ? "ar" : "en";
+        GameLaunch.EditorOverride(
+            Missing("token") ? editorDebugToken : null,
+            Missing("bot") ? editorDebugBot : null,
+            Missing("skin") ? editorDebugSkin : null,
+            Missing("playerName") ? editorDebugPlayerName : null,
+            Missing("level") ? editorDebugLevel : 0,
+            Missing("lobbyPath") ? editorDebugLobbyPath : null,
+            lang);
+        // The kit read --lang before the scene loaded; switch it to the test language now, before any screen
+        // is laid out (this runs first). Labels and mirrors also follow GameLanguage.Changed.
+        if (lang != null) ZeroOne.LocalizationKit.GameLanguage.Set(lang == "ar");
+#endif
 
-        DataTransferHandler.selectedBotName = LaunchArgs.Get("bot", EditorOnly(editorDebugBot, DataTransferHandler.selectedBotName));
-        DataTransferHandler.selectedSkinName = LaunchArgs.Get("skin", EditorOnly(editorDebugSkin, DataTransferHandler.selectedSkinName));
-        DataTransferHandler.playerName = LaunchArgs.Get("playerName", EditorOnly(editorDebugPlayerName, DataTransferHandler.playerName));
+        AuthTokenStore.Instance.Token = GameLaunch.Token;
 
-        string levelArg = LaunchArgs.Get("level");
-        DataTransferHandler.playerLevel = int.TryParse(levelArg, out int level) ? Mathf.Max(0, level)
-                                        : Application.isEditor ? editorDebugLevel : 0;
+        DataTransferHandler.selectedBotName = GameLaunch.Bot;
+        DataTransferHandler.selectedSkinName = GameLaunch.Skin;
+        DataTransferHandler.playerName = GameLaunch.PlayerName;
+        DataTransferHandler.playerLevel = GameLaunch.Level;
 
-        // Needed to hand control back to the lobby (LobbyReturn).
-        DataTransferHandler.lobbyPath = LaunchArgs.Get("lobbyPath", EditorOnly(editorDebugLobbyPath, DataTransferHandler.lobbyPath));
-        DataTransferHandler.gamesManifestPath = LaunchArgs.Get("gamesManifest", DataTransferHandler.gamesManifestPath);
+        // Needed to hand control back to 01 Skills (LobbyReturn).
+        DataTransferHandler.lobbyPath = GameLaunch.LobbyPath;
+        DataTransferHandler.gamesManifestPath = GameLaunch.GamesManifest;
 
         // The networked display name everyone sees (seats, scoreboard, results) comes from PlayerIdentity.
-        if (!string.IsNullOrWhiteSpace(DataTransferHandler.playerName))
-            PlayerIdentity.SetLocalDisplayName(DataTransferHandler.playerName);
+        PlayerIdentity.SetLocalDisplayName(GameLaunch.PlayerName);
 
-        Debug.Log($"[LobbyArgsReader] bot='{DataTransferHandler.selectedBotName}' skin='{DataTransferHandler.selectedSkinName}' " +
-                  $"name='{DataTransferHandler.playerName}' level={DataTransferHandler.playerLevel} " +
-                  $"token={(AuthTokenStore.Instance.HasToken ? "yes" : "no")} lobbyPath='{DataTransferHandler.lobbyPath}'");
+        string account = GameLaunch.IsGuest ? "guest" : GameLaunch.IsAdmin ? "admin" : "account";
+        Debug.Log($"[LobbyArgsReader] {account} bot='{GameLaunch.Bot}' skin='{GameLaunch.Skin}' name='{GameLaunch.PlayerName}' " +
+                  $"level={GameLaunch.Level} lang={GameLaunch.Language} volume={(GameLaunch.HasVolume ? GameLaunch.Volume.ToString("0.##") : "-")} " +
+                  $"lobbyPath='{GameLaunch.LobbyPath}'");
     }
 
-    // Inspector fallback in the Editor only; a build keeps the current value.
-    static string EditorOnly(string debugValue, string current) =>
-        Application.isEditor && !string.IsNullOrEmpty(debugValue) ? debugValue : current;
+#if UNITY_EDITOR
+    static bool Missing(string key) => LaunchArgs.Get(key) == null;
+#endif
 }

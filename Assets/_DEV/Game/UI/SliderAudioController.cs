@@ -11,53 +11,41 @@ public class SliderAudioController : MonoBehaviour
     [SerializeField] private TMP_Text percentageText;
 
     private Slider audioSlider;
-    void Start()
+    private float shownValue = -1f;
+
+    void Awake()
     {
         audioSlider = GetComponent<Slider>();
-        audioSlider.onValueChanged.AddListener((value) => UpdateAudioSliderIcon(value));
-        //ApplyVolume();
+        audioSlider.onValueChanged.AddListener(UpdateAudioSliderIcon);
+    }
+
+    // Also catches values set without an event (VolumeSettingView uses SetValueWithoutNotify on open).
+    void LateUpdate()
+    {
+        if (!Mathf.Approximately(audioSlider.value, shownValue)) UpdateAudioSliderIcon(audioSlider.value);
     }
 
     private void UpdateAudioSliderIcon(float value)
     {
-        UpdatePercentage(value); //update the percentage text based on the slider value
+        shownValue = value;
+        bool muted = value <= 0f;
+        if (SliderFill != null) SliderFill.enabled = !muted; // the fill disappears at 0
+        UpdatePercentage(value);
 
-        if (value == 0)
-        {
-            icon.sprite = imagesChangeable[2];
-            backGround.sprite = imagesChangeable[0];// make the background image Red when the slider is at 0
-            SliderFill.enabled = false; // disable the fill image when the slider is at 0
-        }
-        else if(value > 0f && value <= 0.25f )
-        {
-            icon.sprite = imagesChangeable[3];
-        }
-        else if(value > 0.25f && value < 0.75f)
-        {
-            icon.sprite = imagesChangeable[4];
-        }
-        else if(value > 0.75f && value <= 1f)
-        {
-            icon.sprite = imagesChangeable[5];
-        }
-        // make the background image Normal when the slider is bigger than 0 
-        if(value > 0)
-        {
-            backGround.sprite = imagesChangeable[1];
-            SliderFill.enabled = true; // disable the fill image when the slider is at 0
+        int iconIndex = muted ? 2 : value <= 0.25f ? 3 : value < 0.75f ? 4 : 5;
+        SetSprite(icon, iconIndex);
+        SetSprite(backGround, muted ? 0 : 1); // Red background at 0, normal above
+    }
 
-        }
+    // Skips missing images / sprites instead of throwing.
+    private void SetSprite(Image image, int index)
+    {
+        if (image != null && imagesChangeable != null && index < imagesChangeable.Length && imagesChangeable[index] != null)
+            image.sprite = imagesChangeable[index];
     }
 
     private void UpdatePercentage(float value)
     {
-        percentageText.text = Mathf.RoundToInt(value * 100).ToString() + "%";
+        UIText.Set(percentageText, UIText.Number("{0}%", Mathf.RoundToInt(value * 100)));
     }
-    //public void ApplyVolume()
-    //{
-    //    //float volume = PlayerDataStore.Instance.GetSettings().AudioVolume;
-    //    audioSlider.value = volume;
-    //    UpdateAudioSliderIcon(volume);
-    //}
-
 }

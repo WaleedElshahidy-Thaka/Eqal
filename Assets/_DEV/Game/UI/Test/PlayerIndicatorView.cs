@@ -10,6 +10,8 @@ public class PlayerIndicatorView : MonoBehaviour
 {
     [Tooltip("Tinted with the car's seat colour. Draw it white so the tint gives the exact colour.")]
     [SerializeField] Image icon;
+    [Tooltip("Off: the icon keeps its own colours (full-colour art, like the Crown icon); only the arrow is tinted.")]
+    [SerializeField] bool tintIcon = true;
     [Tooltip("Points at the car. Shown only at the screen edge. Draw it pointing RIGHT (0 degrees).")]
     [SerializeField] RectTransform arrow;
     [SerializeField] Image arrowImage;
@@ -42,7 +44,7 @@ public class PlayerIndicatorView : MonoBehaviour
 
         if (seatColor != lastColor)
         {
-            if (icon != null) icon.color = seatColor;
+            if (icon != null && tintIcon) icon.color = seatColor;
             if (arrowImage != null) arrowImage.color = seatColor;
             lastColor = seatColor;
         }
@@ -60,7 +62,7 @@ public class PlayerIndicatorView : MonoBehaviour
             int metres = Mathf.RoundToInt(distance);
             if (showDistance && metres != lastMetres)
             {
-                distanceText.text = $"{metres} m";
+                UIText.SetFormat(distanceText, "dist_m", metres);
                 lastMetres = metres;
             }
         }

@@ -101,6 +101,7 @@ GameObject:
   - component: {fileID: 6534542933050135260}
   - component: {fileID: 3353200224759583055}
   - component: {fileID: 6116302564649084977}
+  - component: {fileID: 7947636590881831526}
   m_Layer: 0
   m_Name: Rock2_LOD0
   m_TagString: Untagged
@@ -180,6 +181,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &7947636590881831526
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 983189926373266512}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 791177269372699007, guid: 6436ca1b8882b864ba613d7d5c1c6eeb, type: 3}
 --- !u!1 &6305334278819634366
 GameObject:
   m_ObjectHideFlags: 0

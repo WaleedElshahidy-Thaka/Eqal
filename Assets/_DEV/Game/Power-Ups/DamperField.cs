@@ -14,8 +14,10 @@ public class DamperField : NetworkBehaviour
     [SerializeField]
     private GameObject ringVisual;
 
+    // A countdown, not a TickTimer: it stops while the match is halted (host migration freeze, solo
+    // pause) and survives a host migration, whose new host counts ticks from elsewhere.
     [Networked]
-    private TickTimer ActiveTimer { get; set; }
+    private int ActiveTicksRemaining { get; set; }
 
     [Networked]
     public NetworkBool IsActive { get; private set; }
@@ -35,7 +37,7 @@ public class DamperField : NetworkBehaviour
             return false;
 
         IsActive = true;
-        ActiveTimer = TickTimer.CreateFromSeconds(Runner, DurationSeconds);
+        ActiveTicksRemaining = Mathf.Max(1, Mathf.CeilToInt(DurationSeconds * Runner.TickRate));
 
         Debug.Log($"[DamperField] Activated on {name} for {DurationSeconds:F1}s.");
         RefreshVisual();
@@ -47,7 +49,11 @@ public class DamperField : NetworkBehaviour
         if (!Object.HasStateAuthority || !IsActive)
             return;
 
-        if (ActiveTimer.Expired(Runner))
+        var session = MatchmakingSessionState.Local;
+        if (session != null && session.Halted)
+            return;
+
+        if (--ActiveTicksRemaining <= 0)
         {
             IsActive = false;
             Debug.Log($"[DamperField] Expired on {name}.");

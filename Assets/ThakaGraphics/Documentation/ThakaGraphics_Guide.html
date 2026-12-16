@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thaka Graphics Guide</title>
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --surface-2: #eef1f5; --text: #1b2330; --muted: #5b6676; --line: #d9dee6;
+  --accent: #2f6fde; --accent-soft: #e3ecfc;
+  --vlow: #b91c1c; --vlow-soft: #fde8e8; --low: #c2410c; --low-soft: #fdeee6; --medium: #2f6fde; --medium-soft: #e3ecfc; --high: #15803d; --high-soft: #e4f4ea;
+  --auto: #7c3aed; --auto-soft: #efe8fd; --warn: #a16207; --warn-soft: #fdf5dc;
+  --code-bg: #f0f2f6; --shadow: 0 1px 2px rgba(20, 30, 50, .06), 0 2px 8px rgba(20, 30, 50, .05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151c; --surface: #181d26; --surface-2: #202734; --text: #e6eaf0; --muted: #9aa5b5; --line: #2c3442;
+    --accent: #6d9cf0; --accent-soft: #1d2a42;
+    --vlow: #f07171; --vlow-soft: #3a1b1b; --low: #f08a5d; --low-soft: #3a2418; --medium: #6d9cf0; --medium-soft: #1d2a42; --high: #4ec27a; --high-soft: #173323;
+    --auto: #a98af5; --auto-soft: #2a2142; --warn: #e3b341; --warn-soft: #362c12;
+    --code-bg: #1e2430; --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151c; --surface: #181d26; --surface-2: #202734; --text: #e6eaf0; --muted: #9aa5b5; --line: #2c3442;
+  --accent: #6d9cf0; --accent-soft: #1d2a42;
+  --vlow: #f07171; --vlow-soft: #3a1b1b; --low: #f08a5d; --low-soft: #3a2418; --medium: #6d9cf0; --medium-soft: #1d2a42; --high: #4ec27a; --high-soft: #173323;
+  --auto: #a98af5; --auto-soft: #2a2142; --warn: #e3b341; --warn-soft: #362c12;
+  --code-bg: #1e2430; --shadow: none;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, "SF Mono", Menlo, monospace; font-size: .88em; }
+code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--code-bg); padding: 14px 16px; border-radius: 8px; overflow-x: auto; line-height: 1.5; margin: 12px 0; }
+pre code { background: none; padding: 0; font-size: 13.5px; }
+a { color: var(--accent); }
+h1, h2, h3 { line-height: 1.25; margin: 0; }
+h2 { font-size: 1.5rem; margin-bottom: 10px; }
+h3 { font-size: 1.05rem; margin: 18px 0 6px; }
+p { margin: 8px 0; }
+ul { margin: 6px 0; padding-left: 20px; }
+
+.layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; max-width: 1140px; margin: 0 auto; padding: 32px 24px 80px; }
+/* Grid items otherwise refuse to shrink below their widest code line. */
+.layout > main, .facts > *, .presets > *, .two > * { min-width: 0; }
+nav.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; }
+nav.toc .title { font-weight: 700; margin-bottom: 8px; }
+nav.toc a { display: block; color: var(--muted); text-decoration: none; padding: 4px 0 4px 10px; border-left: 2px solid var(--line); }
+nav.toc a:hover { color: var(--text); border-left-color: var(--accent); }
+main > section, header.hero { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px 28px; margin-bottom: 20px; box-shadow: var(--shadow); }
+
+header.hero h1 { font-size: 2rem; margin-bottom: 6px; }
+header.hero p { color: var(--muted); font-size: 1.05rem; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.fact { background: var(--surface-2); border-radius: 10px; padding: 12px 14px; font-size: 14.5px; }
+.fact b { display: block; }
+
+.presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.preset { border-radius: 10px; padding: 14px 16px; border: 1px solid var(--line); font-size: 14.5px; }
+.preset h3 { margin: 0 0 4px; }
+.p-vlow { background: var(--vlow-soft); } .p-vlow h3 { color: var(--vlow); }
+.p-low { background: var(--low-soft); } .p-low h3 { color: var(--low); }
+.p-med { background: var(--medium-soft); } .p-med h3 { color: var(--medium); }
+.p-high { background: var(--high-soft); } .p-high h3 { color: var(--high); }
+
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 8px 0 0; }
+.steps > li { counter-increment: step; position: relative; padding: 4px 0 14px 44px; }
+.steps > li::before {
+  content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 14px;
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 8px 0; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; }
+td code { white-space: nowrap; }
+.table-wrap { overflow-x: auto; }
+
+.callout { border-radius: 10px; padding: 12px 16px; margin: 12px 0; border-left: 4px solid; font-size: 15px; }
+.callout.warn { background: var(--warn-soft); border-color: var(--warn); }
+
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.card { background: var(--surface-2); border-radius: 10px; padding: 14px 16px; font-size: 15px; }
+.card h3 { margin-top: 0; }
+
+figure { margin: 12px 0; }
+figure svg { width: 100%; height: auto; display: block; }
+svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--text); }
+svg .muted { fill: var(--muted); }
+svg .box { fill: var(--surface-2); stroke: var(--line); stroke-width: 1.5; }
+svg .box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+svg .box-auto { fill: var(--auto-soft); stroke: var(--auto); stroke-width: 1.5; }
+svg .box-vlow { fill: var(--vlow-soft); stroke: var(--vlow); stroke-width: 1.5; }
+svg .box-low { fill: var(--low-soft); stroke: var(--low); stroke-width: 1.5; }
+svg .box-med { fill: var(--medium-soft); stroke: var(--medium); stroke-width: 1.5; }
+svg .box-high { fill: var(--high-soft); stroke: var(--high); stroke-width: 1.5; }
+svg .arrow { stroke: var(--muted); stroke-width: 1.6; fill: none; marker-end: url(#arrowhead); }
+svg .arrowhead { fill: var(--muted); }
+svg .lane { fill: none; stroke: var(--line); stroke-dasharray: 5 5; }
+svg .t-vlow { fill: var(--vlow); } svg .t-low { fill: var(--low); } svg .t-med { fill: var(--medium); } svg .t-high { fill: var(--high); } svg .t-auto { fill: var(--auto); }
+svg .seg-vlow { fill: var(--vlow); } svg .seg-low { fill: var(--low); } svg .seg-med { fill: var(--medium); } svg .seg-high { fill: var(--high); }
+svg .tick { stroke: var(--text); stroke-width: 2; }
+
+.theme-toggle { position: fixed; top: 14px; right: 14px; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 60px; gap: 0; }
+  nav.toc { display: none; }
+  .facts, .presets, .two { grid-template-columns: minmax(0, 1fr); }
+  main > section, header.hero { padding: 18px; }
+  .theme-toggle { top: auto; bottom: 14px; }
+  /* Diagrams keep a readable size and scroll sideways instead of shrinking. */
+  figure { overflow-x: auto; }
+  figure svg { min-width: 680px; }
+}
+@media print {
+  .theme-toggle, nav.toc { display: none; }
+  .layout { grid-template-columns: 1fr; }
+  main > section { break-inside: avoid-page; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<button class="theme-toggle" type="button" onclick="toggleTheme()">Light / dark</button>
+<div class="layout">
+<nav class="toc">
+  <div class="title">Thaka Graphics</div>
+  <a href="#overview">How it works</a>
+  <a href="#presets">Presets</a>
+  <a href="#auto">Auto</a>
+  <a href="#setup">Setup</a>
+  <a href="#existing">Existing settings code</a>
+  <a href="#menu">Menu</a>
+  <a href="#api">API</a>
+  <a href="#settings">Settings asset</a>
+  <a href="#calibration">Calibration</a>
+  <a href="#files">Files</a>
+  <a href="#notes">Notes</a>
+</nav>
+
+<main>
+<header class="hero">
+  <h1>Thaka Graphics</h1>
+  <p>Very Low, Low, Medium and High presets, picked per machine, with one API for preset, resolution, display mode and FPS limit.</p>
+  <div class="facts">
+    <div class="fact"><b>Generated presets</b>One button builds them from the project's graphics; each is tunable.</div>
+    <div class="fact"><b>Auto</b>Scores the hardware and picks a preset on first launch.</div>
+    <div class="fact"><b>Menu</b>Link your own dropdowns and buttons, or use the API.</div>
+  </div>
+</header>
+
+<section id="overview">
+  <h2>How it works</h2>
+  <figure>
+    <svg viewBox="0 0 940 440" role="img" aria-label="Editor: Generate turns the base level into Very Low, Low, Medium and High. Game: GraphicsOptions applies the saved choice or Auto, then the quality level, FPS limit and resolution.">
+      <defs><marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <text x="20" y="26" font-weight="700" font-size="15">EDITOR (once)</text>
+      <rect class="lane" x="10" y="36" width="920" height="150" rx="10"/>
+      <rect class="box" x="30" y="70" width="190" height="82" rx="8"/>
+      <text x="125" y="106" text-anchor="middle" font-weight="600">Base quality level</text>
+      <text x="125" y="128" text-anchor="middle" class="muted" font-size="13">+ its URP asset</text>
+      <path class="arrow" d="M220,111 L285,111"/>
+      <rect class="box-accent" x="290" y="70" width="210" height="82" rx="8"/>
+      <text x="395" y="106" text-anchor="middle" font-weight="600">Generate presets</text>
+      <text x="395" y="128" text-anchor="middle" class="muted" font-size="13">Tools › Thaka Graphics</text>
+      <path class="arrow" d="M500,96 L600,59"/>
+      <path class="arrow" d="M500,106 L600,95"/>
+      <path class="arrow" d="M500,116 L600,131"/>
+      <path class="arrow" d="M500,126 L600,167"/>
+      <rect class="box-vlow" x="605" y="44" width="300" height="30" rx="8"/>
+      <text x="620" y="64" class="t-vlow" font-weight="700">Very Low</text><text x="695" y="64" font-size="13">cut-down URP copy, unlit materials</text>
+      <rect class="box-low" x="605" y="80" width="300" height="30" rx="8"/>
+      <text x="620" y="100" class="t-low" font-weight="700">Low</text><text x="660" y="100" font-size="13">lighter URP copy, still lit</text>
+      <rect class="box-med" x="605" y="116" width="300" height="30" rx="8"/>
+      <text x="620" y="136" class="t-med" font-weight="700">Medium</text><text x="685" y="136" font-size="13">URP copy with the base level's values</text>
+      <rect class="box-high" x="605" y="152" width="300" height="30" rx="8"/>
+      <text x="620" y="172" class="t-high" font-weight="700">High</text><text x="663" y="172" font-size="13">raised URP copy</text>
+
+      <text x="20" y="226" font-weight="700" font-size="15">GAME (startup and menu changes)</text>
+      <rect class="lane" x="10" y="236" width="920" height="194" rx="10"/>
+      <rect class="box" x="30" y="262" width="170" height="70" rx="8"/>
+      <text x="115" y="302" text-anchor="middle" font-weight="600">Game starts</text>
+      <path class="arrow" d="M200,297 L250,297"/>
+      <rect class="box-accent" x="255" y="262" width="190" height="70" rx="8"/>
+      <text x="350" y="290" text-anchor="middle" font-weight="600">GraphicsOptions</text>
+      <text x="350" y="311" text-anchor="middle" class="muted" font-size="13">saved choices</text>
+      <path class="arrow" d="M445,280 L520,268"/>
+      <path class="arrow" d="M445,314 L520,342"/>
+      <rect class="box-auto" x="525" y="248" width="180" height="46" rx="8"/>
+      <text x="615" y="276" text-anchor="middle" font-weight="600" class="t-auto">Auto</text>
+      <rect class="box" x="525" y="320" width="180" height="46" rx="8"/>
+      <text x="615" y="348" text-anchor="middle" font-weight="600">A fixed preset</text>
+      <path class="arrow" d="M705,271 L755,290"/>
+      <path class="arrow" d="M705,343 L755,322"/>
+      <rect class="box" x="760" y="262" width="150" height="70" rx="8"/>
+      <text x="835" y="286" text-anchor="middle" font-weight="600" font-size="14">Quality level</text>
+      <text x="835" y="304" text-anchor="middle" font-size="13">+ FPS limit</text>
+      <text x="835" y="321" text-anchor="middle" font-size="13">+ resolution</text>
+      <text x="40" y="398" class="muted" font-size="13">Runtime cuts (unlit materials, skybox, point/spot lights, fog, particles) follow the active preset's settings.</text>
+      <text x="40" y="418" class="muted" font-size="13">Auto: drops one preset if the frame rate stays low.</text>
+    </svg>
+  </figure>
+</section>
+
+<section id="presets">
+  <h2>Presets</h2>
+  <div class="presets">
+    <div class="preset p-vlow">
+      <h3>Very Low</h3>
+      <ul>
+        <li>Render scale 0.25, quarter-res textures</li>
+        <li>No shadows, HDR, MSAA, post-processing, render features, depth or opaque texture</li>
+        <li>Runtime: unlit materials, no point/spot lights, 25% particles, no sky or fog</li>
+      </ul>
+    </div>
+    <div class="preset p-low">
+      <h3>Low</h3>
+      <ul>
+        <li>Render scale 0.7, half-res textures</li>
+        <li>Hard shadows 1024, 30 m, 1 cascade; 2 lights per object</li>
+        <li>No HDR, MSAA or opaque texture; post-processing kept</li>
+        <li>Runtime: 50% particles</li>
+      </ul>
+    </div>
+    <div class="preset p-med">
+      <h3>Medium</h3>
+      <ul>
+        <li>Starts with the base level's own values (Standalone default unless set)</li>
+        <li>Tunable like the others; <b>Read from base level</b> resets it</li>
+        <li>Default on every platform</li>
+      </ul>
+    </div>
+    <div class="preset p-high">
+      <h3>High</h3>
+      <ul>
+        <li>MSAA 4×, 64-bit HDR</li>
+        <li>4096 shadows, 4 soft cascades, 150 m</li>
+        <li>8 lights per object with shadows</li>
+        <li>16× anisotropic, longer LOD and terrain</li>
+      </ul>
+    </div>
+  </div>
+  <p>Every preset has the same settings in the window, saved in <code>ProjectSettings/ThakaGraphicsPresets.json</code>:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Group</th><th>Settings</th></tr>
+    <tr><td>Rendering</td><td>Render scale, MSAA, HDR, texture resolution, anisotropic filtering, LOD bias</td></tr>
+    <tr><td>Shadows</td><td>On/off, soft, resolution, distance, cascades</td></tr>
+    <tr><td>Lights</td><td>Additional lights (off, per pixel, per vertex), lights per object, their shadows and atlas</td></tr>
+    <tr><td>Renderer (URP)</td><td>Post-processing; toggles: <b>disable render features</b>, <b>disable depth texture</b>, disable opaque texture</td></tr>
+    <tr><td>Runtime cuts</td><td>Toggles: <b>unlit materials</b>, <b>skybox to solid color</b>, no point/spot lights, fog off; particle count</td></tr>
+    <tr><td>Other</td><td>Terrain and other quality settings: unchanged, lowest or highest</td></tr>
+  </table></div>
+  <p><b>Reset to defaults</b> under each preset restores the values above. A preset that changes its renderer (post-processing or render features) gets its own renderer copy; the others share the base renderer.</p>
+</section>
+
+<section id="auto">
+  <h2>Auto</h2>
+  <div class="two">
+    <div class="card"><h3>1 · Measure</h3>GPU test (&lt;1 s, cached per hardware), video memory, RAM, CPU threads, battery.</div>
+    <div class="card"><h3>2 · Score 0–1</h3>GPU test sets it; memory and CPU can only lower it. Battery −0.1.</div>
+  </div>
+  <figure>
+    <svg viewBox="0 0 900 150" role="img" aria-label="Score bar from 0 to 1 split by three cutoffs into Very Low, Low, Medium and High. Example score 0.61 is Medium.">
+      <text x="20" y="22" font-weight="700" font-size="14">3 · Pick by cutoffs</text>
+      <rect class="seg-vlow" x="40" y="50" width="205" height="34" rx="6" opacity=".85"/>
+      <rect class="seg-low" x="245" y="50" width="205" height="34" opacity=".85"/>
+      <rect class="seg-med" x="450" y="50" width="205" height="34" opacity=".85"/>
+      <rect class="seg-high" x="655" y="50" width="205" height="34" rx="6" opacity=".85"/>
+      <text x="142" y="72" text-anchor="middle" font-weight="700" style="fill:#fff">Very Low</text>
+      <text x="347" y="72" text-anchor="middle" font-weight="700" style="fill:#fff">Low</text>
+      <text x="552" y="72" text-anchor="middle" font-weight="700" style="fill:#fff">Medium</text>
+      <text x="757" y="72" text-anchor="middle" font-weight="700" style="fill:#fff">High</text>
+      <text x="40" y="104" text-anchor="middle" class="muted" font-size="13">0</text>
+      <text x="245" y="104" text-anchor="middle" class="muted" font-size="13">cutoff 1</text>
+      <text x="450" y="104" text-anchor="middle" class="muted" font-size="13">cutoff 2</text>
+      <text x="655" y="104" text-anchor="middle" class="muted" font-size="13">cutoff 3</text>
+      <text x="860" y="104" text-anchor="middle" class="muted" font-size="13">1</text>
+      <line class="tick" x1="540" y1="40" x2="540" y2="94"/>
+      <text x="540" y="130" text-anchor="middle" font-size="13">RTX 3050 + i7-11700 → 0.61 → Medium</text>
+    </svg>
+  </figure>
+  <p><b>4 · Watch:</b> first 10 min, below 85% of target FPS for 3 checks → one preset lower (remembered).</p>
+  <p>Cutoffs are the scores where each level starts, from the second level up: with Very Low, Low, Medium and High that's 3 values, for Low, Medium and High. A machine below the first gets Very Low. No cutoffs = even split (0.25, 0.5, 0.75); a list of the wrong length is ignored the same way, with a warning. The settings asset shows one slider per level and the resulting ranges. Picking a preset turns Auto off.</p>
+</section>
+
+<section id="setup">
+  <h2>Setup</h2>
+  <ol class="steps">
+    <li>Import <code>ThakaGraphics.unitypackage</code>.</li>
+    <li><b>Tools › Thaka Graphics › Graphics Settings Window › Generate presets</b>.</li>
+    <li>Commit <code>Assets/ThakaGraphics_Generated/</code> and <code>ProjectSettings/QualitySettings.asset</code>.</li>
+    <li>Optional: <b>Create settings asset</b> to tune FPS choices, cutoffs, watcher.</li>
+    <li>Link your own menu in the window's <b>Menu UI</b> section, add <code>Samples/GraphicsMenu/GraphicsMenu.prefab</code>, or bind your UI to <code>GraphicsOptions</code>.</li>
+  </ol>
+  <div class="callout warn">Regenerate after adding scenes or materials, and after changing preset settings. Unlit materials only cover materials in build scenes and <code>Resources</code>.</div>
+</section>
+
+<section id="existing">
+  <h2>Existing settings code</h2>
+  <ul>
+    <li>Remove code that sets the quality level, <code>vSyncCount</code>, <code>targetFrameRate</code> or resolution. Two systems fight.</li>
+    <li>Point the menu at <code>GraphicsOptions</code>; keep your UI and labels.</li>
+    <li>Old saved "High" now means the top preset. Old choices reset once.</li>
+    <li>Updating from the three-preset version: <b>Regenerate</b>. The old Low settings become Very Low, and players' saved presets keep their meaning.</li>
+  </ul>
+<pre><code>using Thaka.Graphics;
+
+graphicsSelector.OnValueChanged += i => { GraphicsOptions.PresetIndex = i; GraphicsOptions.Apply(); };
+graphicsSelector.SetOptions(GraphicsOptions.Presets.Select(MyLabel).ToList());
+graphicsSelector.SetValueWithoutNotify(GraphicsOptions.PresetIndex);
+GraphicsOptions.Changed += Refresh;   // e.g. Auto lowered the preset</code></pre>
+</section>
+
+<section id="menu">
+  <h2>Menu</h2>
+  <figure>
+    <svg viewBox="0 0 900 140" role="img" aria-label="Menu writes pending values; Apply applies and saves; DiscardChanges reverts.">
+      <defs><marker id="arrowhead2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <rect class="box" x="20" y="40" width="190" height="60" rx="8"/>
+      <text x="115" y="75" text-anchor="middle" font-weight="600">Menu UI</text>
+      <path d="M210,70 L320,70" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#arrowhead2)"/>
+      <text x="265" y="60" text-anchor="middle" class="muted" font-size="12">…Index = i</text>
+      <rect class="box-accent" x="325" y="40" width="200" height="60" rx="8"/>
+      <text x="425" y="75" text-anchor="middle" font-weight="600">Pending</text>
+      <path d="M525,70 L640,70" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#arrowhead2)"/>
+      <text x="582" y="60" text-anchor="middle" class="muted" font-size="12">Apply()</text>
+      <rect class="box-high" x="645" y="40" width="235" height="60" rx="8"/>
+      <text x="762" y="75" text-anchor="middle" font-weight="600">Applied + saved</text>
+      <path d="M700,104 C640,135 480,135 440,104" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#arrowhead2)"/>
+      <text x="570" y="134" text-anchor="middle" class="muted" font-size="12">DiscardChanges()</text>
+    </svg>
+  </figure>
+  <h3>Your own menu, no code</h3>
+  <ol class="steps">
+    <li>Open <b>Tools › Thaka Graphics › Graphics Settings Window › Menu UI</b>.</li>
+    <li>Select your menu's root object and press <b>Use selection</b>.</li>
+    <li><b>Add Graphics Menu and find controls</b>: the <code>GraphicsMenu</code> component is added and fills its fields from the controls' names, button captions and row labels.</li>
+    <li>Drag in anything it missed. Every field is optional; TextMeshPro and uGUI dropdowns and texts both work.</li>
+    <li>Remove your old settings scripts from the linked controls. Menu UI warns about any other script or Inspector event on them: an old quality dropdown would refill the options and set the level from the new preset indexes.</li>
+  </ol>
+  <p>Without an Apply button, each change applies as soon as it's picked. The component can also be added by hand (<b>Add Component › Thaka Graphics › Graphics Menu</b>).</p>
+  <h3>Code</h3>
+<pre><code>dropdown.AddOptions(GraphicsOptions.PresetLabels);   // "Auto (Medium)", "Very Low", "Low", "Medium", "High"
+dropdown.SetValueWithoutNotify(GraphicsOptions.PresetIndex);
+dropdown.onValueChanged.AddListener(i => GraphicsOptions.PresetIndex = i);
+applyButton.onClick.AddListener(GraphicsOptions.Apply);</code></pre>
+  <p>Full example: <code>Runtime/UI/GraphicsMenu.cs</code>.</p>
+</section>
+
+<section id="api">
+  <h2>API</h2>
+  <div class="table-wrap"><table>
+    <tr><th>GraphicsOptions</th><th></th></tr>
+    <tr><td><code>Presets</code> <code>PresetLabels</code> <code>Preset</code> <code>PresetIndex</code></td><td>Auto, Very Low, Low, Medium, High</td></tr>
+    <tr><td><code>ActivePreset</code></td><td>Running now (also under Auto)</td></tr>
+    <tr><td><code>Resolutions</code> <code>ResolutionLabels</code> <code>Resolution</code> <code>ResolutionIndex</code></td><td>Largest first, ≥ min height</td></tr>
+    <tr><td><code>NativeResolution</code></td><td>Screen size</td></tr>
+    <tr><td><code>IsResolutionSupported</code></td><td>False on mobile, WebGL, consoles</td></tr>
+    <tr><td><code>FullScreenModes</code> <code>…Labels</code> <code>…Index</code></td><td>Fullscreen (Windows), Borderless, Windowed</td></tr>
+    <tr><td><code>FpsLimits</code> <code>FpsLimitLabels</code> <code>FpsLimit</code> <code>FpsLimitIndex</code></td><td>Frame rates or <code>FrameRateLimit.Unlimited</code></td></tr>
+    <tr><td><code>Apply()</code> · <code>DiscardChanges()</code> · <code>ResetToDefaults()</code></td><td>Apply + save · revert · Auto, native, default FPS</td></tr>
+    <tr><td><code>HasUnappliedChanges</code> · <code>Changed</code></td><td>Pending differs · any change</td></tr>
+    <tr><td><code>ApplySaved()</code> · <code>ClearSaved()</code></td><td>Runs at startup · forget choices</td></tr>
+  </table></div>
+  <div class="table-wrap"><table>
+    <tr><th>Other</th><th></th></tr>
+    <tr><td><code>GraphicsPreset</code></td><td>Auto −1, VeryLow 0, Low 1, Medium 2, High 3</td></tr>
+    <tr><td><code>GraphicsPresets</code></td><td><code>NameOf</code> <code>LevelOf</code> <code>PresetOf</code> <code>AreGenerated</code></td></tr>
+    <tr><td><code>FrameRateLimit</code></td><td><code>Unlimited</code> <code>Label</code> <code>Apply</code></td></tr>
+    <tr><td><code>Recommender</code></td><td><code>RecommendedPreset</code> <code>Current</code> <code>LevelLowered</code> <code>ForgetSavedResults()</code></td></tr>
+    <tr><td><code>PresetCuts</code></td><td><code>IsActive</code>; <code>Refresh()</code> after spawning</td></tr>
+    <tr><td><code>GraphicsMenu</code></td><td>Component linking dropdowns and buttons to <code>GraphicsOptions</code></td></tr>
+  </table></div>
+</section>
+
+<section id="settings">
+  <h2>Settings asset</h2>
+  <p><code>Assets/ThakaGraphicsSettings/Resources/ThakaGraphicsSettings.asset</code> (optional).</p>
+  <div class="table-wrap"><table>
+    <tr><th>Field</th><th>Default</th></tr>
+    <tr><td><code>applyOnStartup</code></td><td>on</td></tr>
+    <tr><td><code>fpsLimits</code></td><td>30, 60, 120, 144, Unlimited</td></tr>
+    <tr><td><code>defaultFpsLimit</code></td><td>60</td></tr>
+    <tr><td><code>minimumResolutionHeight</code></td><td>720</td></tr>
+    <tr><td><code>levelCutoffs</code></td><td>empty (even split). Otherwise one score per level above the lowest, in order: where Low, Medium and High start</td></tr>
+    <tr><td><code>runGpuTest</code> · <code>passesForZero</code> · <code>passesForFull</code></td><td>on · 0.25 · 25</td></tr>
+    <tr><td><code>gpuOverrides</code></td><td>empty</td></tr>
+    <tr><td><code>watchFrameRate</code> · <code>targetFps</code> · <code>watchMinutes</code></td><td>on · 60 · 10</td></tr>
+    <tr><td><code>checkSeconds</code> · <code>slowChecksToLower</code> · <code>slowFpsFraction</code></td><td>5 · 3 · 0.85</td></tr>
+  </table></div>
+</section>
+
+<section id="calibration">
+  <h2>Calibration</h2>
+  <ol class="steps">
+    <li>Run builds on weak to strong machines with <code>-graphics-calibrate</code> (<code>-graphics-calibrate-delay &lt;s&gt;</code>, <code>-graphics-calibrate-quit</code>).</li>
+    <li>Put the reports in one folder, then <b>Load reports</b> in the window.</li>
+    <li><b>Use suggested cutoffs</b> (needs the settings asset). Each level's cutoff goes between the strongest machine that missed the target FPS on it and the weakest one that held it.</li>
+    <li>Fine-tune them with the sliders in the settings asset; they must not go down from one level to the next.</li>
+  </ol>
+</section>
+
+<section id="files">
+  <h2>Files</h2>
+  <div class="two">
+    <div class="card">
+<pre><code>Assets/ThakaGraphics/             package
+Assets/ThakaGraphics_Generated/   commit
+  PresetRecord.asset              for Revert
+  *_VeryLow, *_Low, *_Medium,
+  *_High                          URP copies
+  Materials/                      unlit copies
+  Resources/                      runtime cuts
+ProjectSettings/
+  QualitySettings.asset           Very Low, Low, Medium, High
+  ThakaGraphicsPresets.json       preset options</code></pre>
+    </div>
+    <div class="card">
+      <b>PlayerPrefs</b>
+      <ul>
+        <li><code>Thaka.Graphics.Options</code>: menu choices</li>
+        <li><code>Thaka.Graphics.Fingerprint</code> · <code>GpuTestPasses</code>: GPU test cache</li>
+        <li><code>Thaka.Graphics.LoweredTo</code>: Auto's lowering</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="notes">
+  <h2>Notes</h2>
+  <ul>
+    <li>VSync is always off; the FPS limit is reapplied after every preset change.</li>
+    <li>Mobile: Unlimited = screen refresh rate. Calibrate on phones before trusting Auto.</li>
+    <li>In <code>Thaka.*</code> namespaces write <code>UnityEngine.Graphics</code>.</li>
+    <li>Generate saves the project. Discard materials that Play-mode scripts changed.</li>
+    <li>Nothing runs in batch mode or on servers.</li>
+    <li>Next: UPM package from git (<code>Packages/com.thaka.graphics</code>, <code>Samples~</code>).</li>
+  </ul>
+</section>
+</main>
+</div>
+<script>
+function toggleTheme() {
+  var root = document.documentElement;
+  var dark = root.getAttribute('data-theme') === 'dark' ||
+    (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  root.setAttribute('data-theme', dark ? 'light' : 'dark');
+}
+</script>
+</body>
+</html>

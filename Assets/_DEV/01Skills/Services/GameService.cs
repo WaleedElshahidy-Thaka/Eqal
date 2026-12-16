@@ -7,7 +7,7 @@ using UnityEngine.Networking;
 
 public class GameService : IGameService
 {
-    private const string BASE_URL   = "https://dev.01skills.com/api/v2";
+    internal const string BASE_URL  = "https://dev.01skills.com/api/v2"; // shared with UserProgressApi
     private const string CONFIGS_URL = BASE_URL + "/games/configs";
     private const string START_URL   = BASE_URL + "/games/start";
     private const string END_URL     = BASE_URL + "/games/end";

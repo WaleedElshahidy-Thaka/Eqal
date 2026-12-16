@@ -16,22 +16,22 @@ public class LobbyBridge : MonoBehaviour
     void OnMatchFinished(MatchResult result)
     {
         if (!reportScoreOnMatchEnd) return;
-        if (!AuthTokenStore.Instance.HasToken)
+        // Only a real account: a guest has no token, and the server doesn't know the admin's.
+        if (!GameLaunch.HasAccount)
         {
-            Debug.Log("[LobbyBridge] No token - match result not reported.");
+            Debug.Log($"[LobbyBridge] {(GameLaunch.IsAdmin ? "Admin" : "Guest")} - match result not reported.");
             return;
         }
 
         var local = PlayerRoster.Local;
         int score = local != null && local.HasState ? local.Score : 0;
         StartCoroutine(Services.Game.EndGame(AuthTokenStore.Instance.Token, score, r =>
-            Debug.Log($"[LobbyBridge] /games/end score={score} -> {(r != null && r.Success ? "ok" : "failed")}")));
+        {
+            Debug.Log($"[LobbyBridge] /games/end score={score} -> {(r != null && r.Success ? "ok" : "failed")}");
+            if (r != null && r.ResponseCode == 401) MatchEnergyGate.LeaveToLobby("Session expired (401 on /games/end)");
+        }));
     }
 
-    public void ReturnToLobby()
-    {
-        Time.timeScale = 1f;
-        if (LobbyReturn.TrySwitch()) return;
-        AppHandoff.Quit();   // no lobby to return to: leave, as the button did before
-    }
+    // BackToGameBTN on the matchmaking screen (onBack). No lobby to return to: quits, as before.
+    public void ReturnToLobby() => GameLaunch.ReturnToLobby();
 }

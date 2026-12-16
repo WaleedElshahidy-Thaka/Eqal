@@ -1,0 +1,135 @@
+textID,English,Arabic,Status,Context,Notes
+menu_play,PLAY,العب,test,Kit test scene (Assets/LocalizationKit/LocalizationTest.unity),
+results_score,Score: {0},النتيجة: {0},test,Kit test scene (Assets/LocalizationKit/LocalizationTest.unity),{0} = points
+btn_game_rules,Game Rules,قواعد اللعبة,draft,Button on the matchmaking / lobby / pause screens; opens How To Play,
+btn_back,BACK,رجوع,draft,Back button (How To Play / Options),
+btn_return_main_menu,RETURN TO MAIN MENU,العودة إلى القائمة الرئيسية,draft,Results screen button,
+mm_mode,MODE,النمط,draft,Matchmaking screen: match info title,
+mm_mode_ffa,FREE FOR ALL,الكل ضد الكل,draft,Matchmaking screen: game mode name,
+mm_robots,ROBOTS,الروبوتات,draft,Matchmaking screen: match info title (number of robots),
+mm_round,ROUND,الجولة,draft,Matchmaking screen: match info title (round length),
+mm_round_value,150s,١٥٠ ث,draft,Matchmaking screen: round length shown under ROUND,Fixed text in the scene; update if the round length changes
+mm_round_seconds,{0}s,{0} ث,draft,Matchmaking screen: round length when filled from code,{0} = seconds
+mm_find_match,FIND MATCH,ابحث عن مباراة,draft,Matchmaking screen: main button,
+lobby_title,LOBBY,الردهة,draft,Lobby: player list title,
+lobby_leave,LEAVE LOBBY,مغادرة الردهة,draft,Lobby: button,
+lobby_waiting_players,WAITING FOR PLAYERS,بانتظار اللاعبين,draft,Lobby: robot icons panel title,
+lobby_player_found,PLAYER FOUND!,تم العثور على لاعب!,draft,Lobby: robot icons panel title,
+lobby_all_ready,ALL PLAYERS READY!,جميع اللاعبين جاهزون!,draft,Lobby: robot icons panel title,
+lobby_joining_in,JOINING LOBBY IN,الانضمام إلى الردهة خلال,draft,Lobby: countdown title,Followed by lobby_seconds
+lobby_seconds,{0} SEC,{0} ث,draft,Lobby: countdown value,{0} = seconds
+lobby_searching,SEARCHING,جارٍ البحث,draft,Lobby: search timer title,
+lobby_search_seconds,{0}s,{0} ث,draft,Lobby: seconds searched,{0} = seconds
+lobby_start_with_bots,START WITH<br>BOTS,ابدأ مع الروبوتات,draft,Lobby: button when playing alone,<br> is a line break in English
+lobby_ready,READY,جاهز,draft,Lobby: vote button,
+lobby_waiting_vote,WAITING FOR OTHER PLAYERS TO VOTE,بانتظار تصويت اللاعبين الآخرين,draft,Lobby: vote button after voting,
+lobby_finding_player,FINDING PLAYER ...,جارٍ البحث عن لاعب...,draft,Lobby: empty player row,
+lobby_host,HOST,المضيف,draft,Lobby: badge beside the host's name in the player list,
+level_label,LV. {0},م. {0},draft,"Player level tag (lobby, name tags, results)",{0} = level
+player_default,PLAYER,لاعب,draft,Name shown when a player has no name (upper case),
+player_default_feed,Player,لاعب,draft,Name in the event feed when a player has no name,
+tag_bot,BOT,روبوت,draft,Tag on a computer player (results rows / lobby seats),
+tag_you,YOU,أنت,draft,Tag on your own row in the results,
+hud_get_ready,GET READY,استعد,draft,In-game timer title before the countdown,
+hud_starts_in,STARTS IN,يبدأ خلال,draft,In-game timer title during 3-2-1,
+hud_time,TIME,الوقت,draft,In-game timer title,
+hud_scoreboard,PLAYER SCOREBOARD,لوحة نتائج اللاعبين,draft,In-game scoreboard title,
+hud_power_up,Power Up,القدرة,draft,In-game power-up panel title,
+hud_streak,Streak,السلسلة,draft,In-game streak panel title (points since you took the Crown),
+hud_drift,DRIFT,انجراف,draft,In-game drift bar title,
+score_pts,{0} pts,{0} نقطة,draft,In-game scoreboard row score,{0} = points
+pu_overdrive,Overdrive,الدفع الأقصى,draft,In-game: name of the held power-up,
+pu_grapple,GrappleField,حقل الخطّاف,draft,In-game: name of the held power-up,
+pu_damper,DamperField,حقل التخميد,draft,In-game: name of the held power-up,
+pu_oil,OilSlick,بقعة زيت,draft,In-game: name of the held power-up,
+pu_repulse,RepulsePulse,نبضة الدفع,draft,In-game: name of the held power-up,
+drift_idle,DRIFT,انجراف,draft,Drift bar label while charging,
+drift_window,BOOST {0}!,تعزيز {0}!,draft,Drift bar label while a boost window is open,{0} = stage 1-3
+drift_multiplier,{0}X,{0}X,draft,Drift boost multiplier,{0} = 1-3
+dist_m,{0} m,{0} م,draft,Distance on the player markers,{0} = metres
+marker_crown,EQAL,العقال,draft,Badge on the Crown holder's marker,
+feed_crown_spawned,The EQAL has spawned!,ظهر العقال!,draft,Event feed line,
+feed_captured,{0} has captured the EQAL,{0} استحوذ على العقال,draft,Event feed line,{0} = player name (coloured)
+feed_stolen,{0} has stolen the EQAL,{0} سرق العقال,draft,Event feed line,{0} = player name (coloured)
+feed_recaptured,{0} has recaptured the EQAL,{0} استعاد العقال,draft,Event feed line,{0} = player name (coloured)
+feed_took_lead,{0} took the lead!,{0} تصدّر الترتيب!,draft,Event feed line,{0} = player name (coloured)
+feed_dropped_oil,{0} dropped an Oil Slick,{0} أسقط بقعة زيت,draft,Event feed line,{0} = player name (coloured)
+feed_fired_repulse,{0} fired a Repulse Pulse,{0} أطلق نبضة دفع,draft,Event feed line,{0} = player name (coloured)
+feed_player_left,{0} has left the match,{0} غادر المباراة,draft,Event feed line: a player left mid-match (a bot took their car),{0} = player name (coloured)
+banner_crown_captured,EQAL CAPTURED!,استحوذت على العقال!,draft,Centre banner (about you),
+banner_crown_stolen,EQAL STOLEN!,سُرق العقال منك!,draft,Centre banner (about you),
+banner_you_lead,YOU TOOK THE LEAD!,أصبحت في الصدارة!,draft,Centre banner (about you),
+banner_you,YOU,أنت,draft,Event panel - the 'you' name,
+banner_you_captured,{0} : CAPTURED THE EQAL,{0} : استحوذت على العقال,draft,Event panel (you captured),{0} = banner_you (coloured)
+banner_stole_from_you,{0} : STOLE THE EQAL,{0} : سرق العقال,draft,Event panel (stolen from you),{0} = thief's name (coloured)
+bot_name,Bot {0},روبوت {0},draft,Bot display name,{0} = bot number (Arabic digits in Arabic)
+pause_title,PAUSED,إيقاف مؤقت,draft,Pause menu title,
+pause_options,OPTIONS,الإعدادات,draft,Pause menu: button and Options page title,
+pause_how_to_play,HOW TO PLAY,طريقة اللعب,draft,Pause menu: How To Play page title,
+pause_sub_running,THE MATCH IS STILL RUNNING FOR EVERYONE,المباراة مستمرة للجميع,draft,Pause menu subtitle (online),
+pause_sub_paused,THE MATCH IS PAUSED,المباراة متوقفة مؤقتًا,draft,Pause menu subtitle (alone with bots),
+pause_resume,RESUME,متابعة,draft,Pause menu button,
+pause_exit_main_menu,EXIT TO MAIN MENU,الخروج إلى القائمة الرئيسية,draft,Pause menu button,
+opt_audio,AUDIO,الصوت,draft,Options page section title,
+opt_music,MUSIC,الموسيقى,draft,Options page: volume row,
+opt_sfx,SOUND EFFECTS,المؤثرات الصوتية,draft,Options page: volume row,
+res_victory,VICTORY,فوز!,draft,Results title when you won,
+res_defeat,SO CLOSE,كدت تفوز,draft,Results title when you didn't win,
+res_draw,DRAW!,تعادل!,draft,Results title on a draw,
+res_sub_victory,YOU HELD THE EQAL THE LONGEST,احتفظت بالعقال أطول مدة,draft,Results subtitle,
+res_sub_victory_tie,TIED ON POINTS • YOU HELD THE EQAL LONGER,تعادل في النقاط • احتفظت بالعقال مدة أطول,draft,Results subtitle,
+res_sub_defeat,{0} POINTS OFF THE WIN • BETTER LUCK NEXT TIME,ينقصك {0} نقطة للفوز • حظًا أوفر في المرة القادمة,draft,Results subtitle,{0} = points between you and the winner
+res_sub_defeat_tie,TIED ON POINTS • LOST ON POSSESSION TIME,تعادل في النقاط • خسرت بزمن الاستحواذ,draft,Results subtitle,
+res_sub_draw,TOP SCORE SHARED,تقاسم أعلى نتيجة,draft,Results subtitle,
+res_final_standings,FINAL STANDINGS,الترتيب النهائي,draft,Results: standings header,
+res_possession,POSSESSION,الاستحواذ,draft,Results: standings column (time holding the Crown),
+res_score,SCORE,النقاط,draft,Results: standings column,
+res_pts,PTS,نقطة,draft,Results row: small label after the score,
+res_longest_hold,LONGEST HOLD,أطول احتفاظ,draft,Results award card,
+res_most_steals,MOST STEALS,أكثر سرقات,draft,Results award card,
+res_most_slams,MOST SLAMS,أكثر اصطدامات,draft,Results award card,
+res_distance,DISTANCE DRIVEN,المسافة المقطوعة,draft,Results award card,
+res_km,{0:0.0} KM,{0:0.0} كم,draft,Results: distance in kilometres,{0} = kilometres
+res_m,{0} M,{0} م,draft,Results: distance under a kilometre,{0} = metres
+htp_controls,CONTROLS,التحكم,draft,How To Play: section title,
+htp_ctrl_accelerate,Accelrate,تسارع,draft,How To Play: control (W),English spelling kept as in the scene
+htp_ctrl_brake,Brake and reverse,فرملة ورجوع للخلف,draft,How To Play: control (S),
+htp_ctrl_steer,Steer,توجيه,draft,How To Play: control (A / D),
+htp_ctrl_drift,"Hop, then hold to drift ","اقفز واضغط مطولًا للانجراف",draft,How To Play: control (SPACE),
+htp_ctrl_boost,"Boost, when a stage lights up","تعزيز السرعة عند إضاءة مرحلة",draft,How To Play: control (SHIFT),
+htp_ctrl_powerup,Use power-up,استخدم القدرة,draft,How To Play: control (F),
+htp_ctrl_pause,Pause,إيقاف مؤقت,draft,How To Play: control (ESC),
+htp_rules,THE RULES,القواعد,draft,How To Play: section title,
+htp_rule_1,"Six robots, ninety seconds, one EQAL.","ستة روبوتات، تسعون ثانية، عقال واحد.",draft,How To Play: rule 1,English says ninety seconds; the matchmaking screen says 150s
+htp_rule_2,"The EQAL spawns a few seconds in. A
+beacon shows where.","يظهر العقال بعد ثوانٍ من البداية، وتدل منارة على مكانه.",draft,How To Play: rule 2,English kept as in the scene
+htp_rule_3,"You score for every second you hold it.
+Nothing else scores.","تكسب نقاطًا عن كل ثانية تحمل فيها العقال. لا شيء آخر يمنح نقاطًا.",draft,How To Play: rule 3,
+htp_rule_4,"Points are banked instantly — losing the EQAL costs you income, not your score.","تُحفظ النقاط فورًا، وخسارة العقال لا تُنقصها.",draft,How To Play: rule 4,
+htp_rule_5,"Bump the holder hard enough and the
+EQAL is yours.","اصدم حامل العقال بقوة كافية ويصبح العقال لك.",draft,How To Play: rule 5,
+htp_rule_6,"Highest score when the timer hits zero
+wins.","صاحب أعلى نقاط عند انتهاء الوقت هو الفائز.",draft,How To Play: rule 6,
+htp_powerups,POWER - UPS,القدرات,draft,How To Play: section title,
+htp_pu_overdrive,OVERDRIVE,الدفع الأقصى,draft,How To Play: power-up name,
+htp_pu_overdrive_desc,Fires a boost on demand. Hits harder while it lasts,يطلق دفعة سرعة عند الطلب. ضرباتك أقوى طوال مدتها.,draft,How To Play: power-up description,
+htp_pu_grapple,GRAPPLE FIELD,حقل الخطّاف,draft,How To Play: power-up name,
+htp_pu_grapple_desc,Your steal reach extends past your chassis.Only works when chasing,يمتد مدى السرقة إلى ما بعد هيكلك. يعمل فقط أثناء المطاردة.,draft,How To Play: power-up description,
+htp_pu_damper,DAMPER FIELD,حقل التخميد,draft,How To Play: power-up name,
+htp_pu_damper_desc,"Hits still push you, but cannot take
+the EQAL. Opponents see the ring.","الضربات تدفعك، لكنها لا تستطيع أخذ العقال منك. يرى الخصوم الحلقة.",draft,How To Play: power-up description,
+htp_pu_oil,OIL SLICK,بقعة زيت,draft,How To Play: power-up name,
+htp_pu_oil_desc,"Drops a slippery patch behind you.
+Anyone candrive around it.","تُسقط بقعة زلقة خلفك. يمكن لأي أحد الالتفاف حولها.",draft,How To Play: power-up description,
+htp_pu_repulse,REPULSEPULSE,نبضة الدفع,draft,How To Play: power-up name,
+htp_pu_repulse_desc,"Shoves everyone nearby, equally.
+Charges up visibly first.","تدفع كل من حولك بالتساوي. تُشحن بشكل مرئي أولًا.",draft,How To Play: power-up description,
+logo_mm_lobby,MATCHMAKING LOBBY,ردهة المباريات,draft,"Under the GLOWTAG logo on the matchmaking screen and in the lobby (Arabic only: the English is drawn in the logo art)",
+logo_match_results,MATCH RESULTS,نتائج المباراة,draft,"Under the GLOWTAG logo on the results screen (Arabic only: the English is drawn in the logo art)",
+htp_gamepad,"Gamepad: right trigger accelerate · left trigger brake · left stick steer · A drift · right shoulder boost · left shoulder power-up","يد التحكم: الزناد الأيمن للتسارع · الزناد الأيسر للفرملة · العصا اليسرى للتوجيه · A للانجراف · الكتف الأيمن للتعزيز · الكتف الأيسر للقدرة",draft,"How To Play: gamepad line under the panels (Arabic only: the English is drawn in an image)",
+pause_menu_subtitle,CONTROLS • RULES • POWER-UPS,التحكم • القواعد • القدرات,draft,"Pause menu: line under the title (Arabic only: the English is drawn in an image)",
+host_left_title,HOST LEFT THE MATCH,غادر المضيف المباراة,draft,Host Left overlay: title,
+host_left_bot,A bot will take over.,سيتولى روبوت القيادة بدلًا منه.,draft,Host Left overlay: first line,
+host_left_waiting,Reconnecting players...,جارٍ إعادة اتصال اللاعبين...,draft,Host Left overlay: second line while players reconnect,
+host_left_resuming,Resuming in..,الاستئناف خلال..,draft,Host Left overlay: second line during the 3-2-1,
+host_left_count,{0},{0},draft,Host Left overlay: big countdown number,{0} = seconds (Arabic digits in Arabic)

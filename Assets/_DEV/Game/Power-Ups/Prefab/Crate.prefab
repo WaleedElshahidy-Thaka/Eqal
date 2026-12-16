@@ -350,7 +350,7 @@ MonoBehaviour:
   crate: {fileID: 6926260543957299280}
   loopSource: {fileID: 5996214038640704549}
   oneShotSource: {fileID: 2832660084852455705}
-  idleLoop: {fileID: 8300000, guid: e3cceacc109a89841a436e99c41365e7, type: 3}
+  idleLoop: {fileID: 0}
   armClip: {fileID: 8300000, guid: 9b39cc9fe9bcc3840ace69682bc77360, type: 3}
   idleVolume: 0.3
   armVolume: 0.7
@@ -5488,7 +5488,7 @@ AudioSource:
   m_GameObject: {fileID: 3253193840159274571}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 5786746817103196506, guid: 99cb99d63b099bd43807c0eee1bfbe4b, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -5585,7 +5585,7 @@ AudioSource:
   m_GameObject: {fileID: 3253193840159274571}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 5786746817103196506, guid: 99cb99d63b099bd43807c0eee1bfbe4b, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -5806,7 +5806,7 @@ AudioSource:
   m_GameObject: {fileID: 3920184544608907708}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 5786746817103196506, guid: 99cb99d63b099bd43807c0eee1bfbe4b, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0

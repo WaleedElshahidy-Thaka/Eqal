@@ -26,16 +26,15 @@ public class MatchMakingUI : MonoBehaviour
     [SerializeField] Button backButton;
     [Tooltip("GameRulesBTN: opens the shared HOW TO PLAY pop-up.")]
     [SerializeField] Button gameRulesButton;
-    [Tooltip("What the back arrow does. Empty = it quits the game (stops Play mode in the editor).")]
+    [Tooltip("What the back arrow does. Empty = back to 01 Skills (GameLaunch.ReturnToLobby).")]
     [SerializeField] UnityEvent onBack;
 
     [Header("Match info")]
     [SerializeField] TMP_Text robotsText;
     [SerializeField] TMP_Text roundText;
     [SerializeField] TMP_Text modeText;
-    [Tooltip("{0} = the match length in seconds, read from the CrownMatchState prefab.")]
-    [SerializeField] string roundFormat = "{0}s";
-    [SerializeField] string modeName = "FREE FOR ALL";
+    // Text: mm_round_seconds ({0} = the match length read from the CrownMatchState prefab) and mm_mode_ffa
+    // in GameLocalization.csv.
     [Tooltip("The prefab in a Resources folder that carries MatchTimerState (its Duration Seconds is the round length).")]
     [SerializeField] string matchStatePrefab = "CrownMatchState";
 
@@ -106,25 +105,21 @@ public class MatchMakingUI : MonoBehaviour
             onBack.Invoke();
             return;
         }
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
-        Application.Quit();
-#endif
+        GameLaunch.ReturnToLobby(); // nothing hooked: still go back to 01 Skills, never to the desktop
     }
 
     // ROBOTS = seats per match, ROUND = the match length on the prefab, MODE = the mode name.
     void FillInfo()
     {
-        if (robotsText != null) robotsText.text = MatchmakingConfig.MaxPlayers.ToString();
-        if (modeText != null) modeText.text = modeName;
+        UIText.Set(robotsText, UIText.Number("{0}", MatchmakingConfig.MaxPlayers));
+        UIText.SetKey(modeText, "mm_mode_ffa");
 
         if (roundText != null)
         {
             var prefab = Resources.Load<GameObject>(matchStatePrefab);
             var timer = prefab != null ? prefab.GetComponent<MatchTimerState>() : null;
             int seconds = timer != null ? Mathf.RoundToInt(timer.ConfiguredDurationSeconds) : 90;
-            roundText.text = (roundFormat ?? "{0}").Replace("{0}", seconds.ToString());
+            UIText.SetFormat(roundText, "mm_round_seconds", seconds);
         }
     }
 

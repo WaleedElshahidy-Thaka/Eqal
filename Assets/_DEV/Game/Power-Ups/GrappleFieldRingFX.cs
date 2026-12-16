@@ -9,6 +9,7 @@ using UnityEngine;
 //   Holder in reach   -> ring turns hot and pulses (GrappleField.IsInStealRange, the same check the steal uses)
 //   Last second       -> flickers, so the holder knows it's about to end
 //   Grapple ends      -> ring shrinks away, renderer switched off (zero cost while idle)
+//   Ended by capture  -> gold burst instead: the ring flashes, expands and fades out
 //
 // Networking: adds nothing. It follows GrappleField.IsActive (already [Networked]) and the replicated
 // Crown HolderId. The highlight is cosmetic; the State Authority still decides every steal.
@@ -35,6 +36,15 @@ public class GrappleFieldRingFX : MonoBehaviour
     [SerializeField] bool flickerBeforeEnd = true;
     [SerializeField, Min(0f)] float flickerSeconds = 1f;
 
+    [Header("Capture finish")]
+    [Tooltip("When the field ends because this car took the Crown: gold flash, ring expands and fades.")]
+    [SerializeField] bool burstOnCapture = true;
+    [SerializeField, Min(0.05f)] float burstSeconds = 0.6f;
+    [Tooltip("Final size, x the steal diameter.")]
+    [SerializeField, Min(1f)] float burstExpand = 1.5f;
+    [Tooltip("Peak brightness, x normal.")]
+    [SerializeField, Min(1f)] float burstFlash = 2.5f;
+
     static readonly int RevealId = Shader.PropertyToID("_Reveal");
     static readonly int AlertId = Shader.PropertyToID("_Alert");
     static readonly int IntensityId = Shader.PropertyToID("_Intensity");
@@ -46,6 +56,8 @@ public class GrappleFieldRingFX : MonoBehaviour
     bool wasActive;
     float activeSince;
     float lastDiameter = -1f;
+    bool wasHolderWhileActive;
+    float burstT = -1f;    // <0 = no burst playing, else 0..1
 
     // Cached holder lookup, refreshed only when the Crown changes hands.
     NetworkId cachedHolderId;
@@ -72,8 +84,15 @@ public class GrappleFieldRingFX : MonoBehaviour
         if (ring == null || mat == null) return;
 
         bool active = grapple != null && grapple.Object != null && grapple.Object.IsValid && grapple.IsActive;
-        if (active && !wasActive) activeSince = Time.time;
+        bool isHolder = (active || wasActive) && IsHolderNow();
+
+        if (active && !wasActive) { activeSince = Time.time; burstT = -1f; }
+        if (!active && wasActive && burstOnCapture && isHolder && !wasHolderWhileActive)
+            burstT = 0f; // ended by a capture -> burst instead of shrink
+        if (active) wasHolderWhileActive = isHolder;
         wasActive = active;
+
+        if (burstT >= 0f) { PlayBurst(); return; }
 
         shown = Mathf.MoveTowards(shown, active ? 1f : 0f, Time.deltaTime / (active ? growSeconds : shrinkSeconds));
 
@@ -126,6 +145,35 @@ public class GrappleFieldRingFX : MonoBehaviour
         if (cachedHolderBox == null || !cachedHolderBox.enabled) return false;
 
         return grapple.IsInStealRange(cachedHolderBox);
+    }
+
+    void PlayBurst()
+    {
+        burstT += Time.deltaTime / burstSeconds;
+        if (burstT >= 1f)
+        {
+            burstT = -1f; shown = 0f; alert = 0f; lastDiameter = -1f;
+            ring.enabled = false;
+            return;
+        }
+
+        float k = burstT;
+        float d = 2f * grapple.StealRadius * Mathf.Lerp(1f, burstExpand, EaseOutCubic(k)); // fast out, settles
+        ring.transform.localScale = new Vector3(d, d, 1f);
+        lastDiameter = -1f; // UpdateSize re-applies the real size next time
+
+        float fade = 1f - k * k;                  // holds bright, then drops
+        float flash = Mathf.Lerp(burstFlash, 1f, k);
+        if (!ring.enabled) ring.enabled = true;
+        mat.SetFloat(RevealId, 1f);
+        mat.SetFloat(AlertId, 1f);                // gold
+        mat.SetFloat(IntensityId, baseIntensity * flash * fade);
+    }
+
+    bool IsHolderNow()
+    {
+        var crown = CrownMatchState.Instance;
+        return crown != null && grapple != null && grapple.Object != null && crown.IsHolder(grapple.Object);
     }
 
     static float EaseOutCubic(float k)

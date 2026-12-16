@@ -1,0 +1,6 @@
+textID,English,Arabic,Status,Context,Notes
+menu_play,PLAY,العب,approved,Main menu: big button that starts a match,
+menu_settings,Settings,الإعدادات,approved,Main menu: opens the settings screen,
+results_score,Score: {0},النتيجة: {0},approved,Results screen: the player's points,{0} = points
+results_time,Time: {0} s,الوقت: {0} ث,draft,Results screen: match length,{0} = seconds
+error_no_connection,No internet connection. Check your network and try again.,لا يوجد اتصال بالإنترنت. تحقق من الشبكة وحاول مرة أخرى.,draft,Pop-up when the server can't be reached,

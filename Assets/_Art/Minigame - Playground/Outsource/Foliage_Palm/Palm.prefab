@@ -65,7 +65,7 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
   m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
+  m_MeshLodSelectionBias: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -113,7 +113,7 @@ LODGroup:
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 4558423901202940535, guid: 48ad0b81689d9094ba3a88908f55b9f5, type: 3}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!65 &6865050461644773700
 BoxCollider:
   m_ObjectHideFlags: 0

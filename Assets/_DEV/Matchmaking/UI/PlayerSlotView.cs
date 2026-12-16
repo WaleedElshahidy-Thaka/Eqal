@@ -13,33 +13,37 @@ public class PlayerSlotView : MonoBehaviour
     [SerializeField] TMP_Text playerNameText;
     [SerializeField] Image statusIcon;
 
+    [Header("Host badge (text: lobby_host in GameLocalization.csv)")]
+    [SerializeField] GameObject hostBadge;     // background + label, beside the name; lobby rows only
+    [SerializeField] TMP_Text hostBadgeText;
+
     [Header("Status icons")]
     [SerializeField] Sprite readySprite;    // the tick
     [SerializeField] Sprite waitingSprite;  // the spinner ring
     [SerializeField] float spinnerDegreesPerSecond = 270f;
 
-    [Header("Empty slot")]
-    [SerializeField] string emptyText = "FINDING PLAYER ...";
+    [Header("Empty slot (text: lobby_finding_player in GameLocalization.csv)")]
     [SerializeField] Color emptyFrameColor = new Color(0.35f, 0.38f, 0.48f, 1f);
     [SerializeField] Color emptyTextColor = new Color(1f, 1f, 1f, 0.85f);
 
     bool spinning;
 
-    public void ShowPlayer(string playerName, int level, Color seatColor, bool ready, bool isLocal)
+    public void ShowPlayer(string playerName, int level, Color seatColor, bool ready, bool isLocal, bool isHost = false)
     {
         if (frame != null) frame.color = seatColor;
+        SetHostBadge(isHost);
 
         if (levelText != null)
         {
             // No level system yet: hide the level rather than show a fake one.
             bool hasLevel = level >= 0;
             levelText.gameObject.SetActive(hasLevel);
-            if (hasLevel) levelText.text = $"LV. {level}";
+            if (hasLevel) UIText.SetFormat(levelText, "level_label", level);
         }
 
         if (playerNameText != null)
         {
-            playerNameText.text = string.IsNullOrEmpty(playerName) ? "PLAYER" : playerName.ToUpperInvariant();
+            UIText.Set(playerNameText, string.IsNullOrEmpty(playerName) ? UIText.Get("player_default") : playerName.ToUpperInvariant());
             playerNameText.color = Color.white;
             playerNameText.fontStyle = isLocal ? FontStyles.Bold | FontStyles.UpperCase : FontStyles.UpperCase;
         }
@@ -62,13 +66,21 @@ public class PlayerSlotView : MonoBehaviour
 
         if (playerNameText != null)
         {
-            playerNameText.text = emptyText;
+            UIText.SetKey(playerNameText, "lobby_finding_player");
             playerNameText.color = emptyTextColor;
             playerNameText.fontStyle = FontStyles.UpperCase;
         }
 
         if (statusIcon != null) statusIcon.gameObject.SetActive(false);
+        SetHostBadge(false);
         spinning = false;
+    }
+
+    void SetHostBadge(bool show)
+    {
+        if (hostBadge == null) return;
+        if (hostBadge.activeSelf != show) hostBadge.SetActive(show);
+        if (show && hostBadgeText != null) UIText.SetKey(hostBadgeText, "lobby_host");
     }
 
     void Update()

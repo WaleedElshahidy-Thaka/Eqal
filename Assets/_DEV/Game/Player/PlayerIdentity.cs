@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-// This client's identity. There is no sign-in yet, so the display name is the OS user name
-// (replace LocalDisplayName's source once the launcher's --token identity is wired in).
+// This client's identity. The display name is the one 01 Skills sent (--playerName, via LobbyArgsReader),
+// else GameLaunch.PlayerName ("Guest").
 public static class PlayerIdentity
 {
     const int MaxLength = 20;
@@ -15,7 +15,7 @@ public static class PlayerIdentity
     {
         get
         {
-            string name = string.IsNullOrWhiteSpace(overrideName) ? Environment.UserName : overrideName;
+            string name = string.IsNullOrWhiteSpace(overrideName) ? GameLaunch.PlayerName : overrideName;
             if (string.IsNullOrWhiteSpace(name)) name = "Player";
             if (name.Length > MaxLength) name = name.Substring(0, MaxLength);
 #if UNITY_EDITOR

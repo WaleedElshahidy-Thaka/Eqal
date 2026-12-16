@@ -55,8 +55,9 @@ public class InGameUI : MonoBehaviour
     [SerializeField] TMP_Text keyPromptText;
     [Tooltip("Optional: the held item's name next to the key prompt (\"Overdrive\").")]
     [SerializeField] TMP_Text powerUpNameText;
-    [Tooltip("In PowerUpType order, like the sprites.")]
-    [SerializeField] string[] itemNames = { "Overdrive", "Grapple Field", "Damper Field", "Oil Slick", "Repulse Pulse" };
+
+    // Sheet keys of the item names, in PowerUpType order like the sprites. Text: GameLocalization.csv.
+    static readonly string[] ItemNameKeys = { "pu_overdrive", "pu_grapple", "pu_damper", "pu_oil", "pu_repulse" };
 
     [Header("Power-up section fade")]
     [Tooltip("CanvasGroups that light up while you have a power-up, e.g. the item name (Power-UpTitle) or the whole " +
@@ -75,8 +76,6 @@ public class InGameUI : MonoBehaviour
 
     [Header("Streak (yours only)")]
     [SerializeField] TMP_Text streakScoreText;
-    [Tooltip("{0} = points earned in your current streak.")]
-    [SerializeField] string streakFormat = "{0}";
     [Tooltip("Off: always shown (0 while you don't hold the Crown). On: only shown while you hold it.")]
     [SerializeField] bool hideWhenNotHolding = false;
 
@@ -107,7 +106,7 @@ public class InGameUI : MonoBehaviour
         group = GetComponent<CanvasGroup>();
         if (timerContent != null) timerBaseScale = timerContent.localScale;
         if (powerUpIcon != null) iconBaseScale = powerUpIcon.rectTransform.localScale;
-        if (keyPromptText != null) keyPromptText.text = keyPrompt;
+        UIText.Set(keyPromptText, keyPrompt); // a key name (F): the same in every language
         CollectRows();
         ApplyVisible(false, animate: false);
     }
@@ -184,15 +183,15 @@ public class InGameUI : MonoBehaviour
         if (timer.InIntro)
         {
             // Under the start fade, before the 3-2-1.
-            SetText(timerTitle, "GET READY");
-            SetText(timerText, "");
+            UIText.SetKey(timerTitle, "hud_get_ready");
+            UIText.Set(timerText, "");
             return;
         }
 
         if (timer.InCountdown)
         {
-            SetText(timerTitle, "STARTS IN");
-            SetText(timerText, Mathf.CeilToInt(timer.CountdownSecondsRemaining).ToString());
+            UIText.SetKey(timerTitle, "hud_starts_in");
+            UIText.Set(timerText, UIText.Number("{0}", Mathf.CeilToInt(timer.CountdownSecondsRemaining)));
             SetColor(timerText, timerNormalColor);
             return;
         }
@@ -200,8 +199,8 @@ public class InGameUI : MonoBehaviour
         int seconds = Mathf.CeilToInt(timer.SecondsRemaining);
         bool final = seconds <= finalSeconds;
 
-        SetText(timerTitle, "TIME");
-        SetText(timerText, padMinutes ? $"{seconds / 60:00}:{seconds % 60:00}" : $"{seconds / 60}:{seconds % 60:00}");
+        UIText.SetKey(timerTitle, "hud_time");
+        UIText.Set(timerText, UIText.Number(padMinutes ? "{0:00}:{1:00}" : "{0}:{1:00}", seconds / 60, seconds % 60));
         SetColor(timerText, final ? timerFinalColor : timerNormalColor);
 
         // One pulse per second in the final stretch.
@@ -213,7 +212,7 @@ public class InGameUI : MonoBehaviour
 
     void RefreshScoreboard()
     {
-        SetText(scoreboardTitle, "PLAYER SCOREBOARD");
+        UIText.SetKey(scoreboardTitle, "hud_scoreboard");
 
         sorted.Clear();
         var cars = PlayerRoster.Active;
@@ -236,7 +235,7 @@ public class InGameUI : MonoBehaviour
             var car = sorted[i];
             bool hasCrown = crown != null && crown.IsHolder(car.Object);
 
-            rows[i].Show(i + 1, car.DisplayName.ToString(), car.Score, leaderScore - car.Score,
+            rows[i].Show(i + 1, PlayerNames.Of(car), car.Score, leaderScore - car.Score,
                          SeatColor(car.Slot), car == local, hasCrown);
 
             // Moved up: bounce the row. FD-01 - "the animation is the feedback".
@@ -272,7 +271,7 @@ public class InGameUI : MonoBehaviour
         // again - sets the name and snaps the groups straight to full alpha.
         if (shown != PowerUpType.None && shown != lastShownItem)
         {
-            if (powerUpNameText != null) powerUpNameText.text = ItemName(shown);
+            UIText.Set(powerUpNameText, ItemName(shown));
             SetPowerUpGroupsAlpha(1f);
         }
         lastShownItem = shown;
@@ -338,10 +337,10 @@ public class InGameUI : MonoBehaviour
         }
     }
 
-    string ItemName(PowerUpType item)
+    static string ItemName(PowerUpType item)
     {
         int index = (int)item - 1; // None = 0
-        return itemNames != null && index >= 0 && index < itemNames.Length ? itemNames[index] : "";
+        return index >= 0 && index < ItemNameKeys.Length ? UIText.Get(ItemNameKeys[index]) : "";
     }
 
     Sprite ItemSprite(PowerUpType item)
@@ -380,9 +379,7 @@ public class InGameUI : MonoBehaviour
         if (hideWhenNotHolding) SetActive(streakScorePanel, holding, true);
 
         int streak = holding ? Mathf.Max(0, local.Score - streakStartScore) : 0;
-        // Plain replace, not string.Format: a typo in the inspector text (or an old value like
-        // "+{0} {1}s") must not throw every frame and freeze the HUD.
-        SetText(streakScoreText, (streakFormat ?? "{0}").Replace("{0}", streak.ToString()));
+        UIText.Set(streakScoreText, UIText.Number("{0}", streak));
     }
 
     // ─── Pulses ──────────────────────────────────────────────────────────
@@ -443,11 +440,6 @@ public class InGameUI : MonoBehaviour
     static void Punch(GameObject go)
     {
         if (go != null && go.TryGetComponent(out UITransition transition)) transition.Punch();
-    }
-
-    static void SetText(TMP_Text label, string value)
-    {
-        if (label != null && label.text != value) label.text = value;
     }
 
     static void SetColor(TMP_Text label, Color color)

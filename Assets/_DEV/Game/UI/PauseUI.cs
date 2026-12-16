@@ -6,7 +6,7 @@ using UnityEngine.UI;
 using TMPro;
 
 // The in-match pause menu (PauseUI) from the mockups: PAUSED with Resume / How to play / Options /
-// Exit to main menu / Exit to desktop, and the OPTIONS page with music and sound-effects volume.
+// Exit to main menu, and the OPTIONS page with music and sound-effects volume.
 //
 // It's an online match, so nothing actually pauses: "THE MATCH IS STILL RUNNING FOR EVERYONE".
 // While the menu is open this player's car gets no input (PlayerInputSampler) and coasts.
@@ -38,21 +38,15 @@ public class PauseUI : MonoBehaviour
 
     [Header("Title")]
     [SerializeField] TMP_Text titleText;
+    [Tooltip("pause_sub_running; pause_sub_paused when you're the only player (everyone else is a bot) and the match really pauses.")]
     [SerializeField] TMP_Text subtitleText;
-    [SerializeField] string pausedTitle = "PAUSED";
-    [SerializeField] string optionsTitle = "OPTIONS";
-    [SerializeField] string howToPlayTitle = "HOW TO PLAY";
-    [SerializeField] string subtitle = "THE MATCH IS STILL RUNNING FOR EVERYONE";
-    [Tooltip("Shown instead when you're the only player (everyone else is a bot): the match really pauses.")]
-    [SerializeField] string pausedSubtitle = "THE MATCH IS PAUSED";
+    // Titles: pause_title / pause_options / pause_how_to_play in GameLocalization.csv.
 
     [Header("Buttons")]
     [SerializeField] Button resumeButton;
     [SerializeField] Button howToPlayButton;
     [SerializeField] Button optionsButton;
     [SerializeField] Button exitToMainMenuButton;
-    [Tooltip("Optional - the mockup has it, the hierarchy may not yet.")]
-    [SerializeField] Button exitToDesktopButton;
     [Tooltip("Settings/BackBTN.")]
     [SerializeField] Button optionsBackButton;
     [Tooltip("BackToGameBTN, the arrow in the top left: Back from any page.")]
@@ -139,17 +133,6 @@ public class PauseUI : MonoBehaviour
         flowController.LeaveMatch();
     }
 
-    void ExitToDesktop()
-    {
-        GameAudioSettings.Save();
-        if (LobbyReturn.TrySwitch()) return;   // launched from the 01Skills lobby: go back to it
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
-        Application.Quit();
-#endif
-    }
-
     // ─── Pages ───────────────────────────────────────────────────────────
 
     void Show(Page next, bool animate = true)
@@ -170,9 +153,8 @@ public class PauseUI : MonoBehaviour
         SetActive(optionsPage, next == Page.Options, animate);
         SetActive(howToPlayPage, next == Page.HowToPlay, animate);
 
-        if (titleText != null)
-            titleText.text = next == Page.Options ? optionsTitle : next == Page.HowToPlay ? howToPlayTitle : pausedTitle;
-        if (subtitleText != null) subtitleText.text = SoloWithBots() ? pausedSubtitle : subtitle;
+        UIText.SetKey(titleText, next == Page.Options ? "pause_options" : next == Page.HowToPlay ? "pause_how_to_play" : "pause_title");
+        UIText.SetKey(subtitleText, SoloWithBots() ? "pause_sub_paused" : "pause_sub_running");
 
         // Gamepad / keyboard navigation starts on the page's first button.
         Button first = next == Page.Main ? resumeButton : next == Page.Options ? optionsBackButton : backArrowButton;

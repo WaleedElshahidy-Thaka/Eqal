@@ -28,8 +28,6 @@ public class DriftMeterUI : MonoBehaviour
     [Tooltip("The 1X / 2X / 3X text. Shown only while a boost window is open: 1X in stage 1's window, " +
              "2X in stage 2's, 3X in stage 3's. Give it a UITransition (Pop) to pop in and out.")]
     [SerializeField] TMP_Text boostMultiplierText;
-    [Tooltip("{0} = the stage whose window is open.")]
-    [SerializeField] string boostMultiplierFormat = "{0}X";
 
     [Header("Flag")]
     [Tooltip("The flag on the bar (the boost line). The fill reaches it exactly when the stage is reached, " +
@@ -84,10 +82,8 @@ public class DriftMeterUI : MonoBehaviour
     [SerializeField] bool hideFillWhenNotDrifting = true;
     [SerializeField, Min(0.01f)] float fillFadeSeconds = 0.15f;
 
-    [Header("Text")]
-    [SerializeField] string idleText = "DRIFT";
-    [Tooltip("{0} = the stage whose window is open.")]
-    [SerializeField] string windowText = "BOOST {0}!";
+    // Label text: drift_idle, and drift_window while a boost window is open ({0} = the stage).
+    // Multiplier: drift_multiplier ({0} = the stage). All in GameLocalization.csv.
 
     float shownValue;
     int shownStage = -1;
@@ -227,18 +223,14 @@ public class DriftMeterUI : MonoBehaviour
         if (boostMultiplierText != null)
         {
             bool showMultiplier = move.DriftWindowStage > 0;
-            if (showMultiplier)
-            {
-                string m = (boostMultiplierFormat ?? "{0}").Replace("{0}", move.DriftWindowStage.ToString());
-                if (boostMultiplierText.text != m) boostMultiplierText.text = m;
-            }
+            if (showMultiplier) UIText.SetFormat(boostMultiplierText, "drift_multiplier", move.DriftWindowStage);
             SetShown(boostMultiplierText.gameObject, showMultiplier);
         }
 
         if (label != null)
         {
-            string text = window ? (windowText ?? "{0}").Replace("{0}", move.DriftWindowStage.ToString()) : idleText;
-            if (label.text != text) label.text = text;
+            if (window) UIText.SetFormat(label, "drift_window", move.DriftWindowStage);
+            else UIText.SetKey(label, "drift_idle");
         }
     }
 

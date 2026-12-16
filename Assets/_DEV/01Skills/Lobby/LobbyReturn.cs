@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Hands control back to the 01Skills lobby: relaunches it with the token, the player's robot and skin
+// Hands control back to the 01Skills lobby: relaunches it with the player's robot and skin
 // (quoted, so the player keeps their choice) and the games manifest, then quits once it's drawn.
 // Shared by PlayerHandler.ReturnToLobby and LobbyBridge.ReturnToLobby.
 public static class LobbyReturn
@@ -9,8 +9,9 @@ public static class LobbyReturn
 
     public static string BuildArguments()
     {
-        // --launcher=false: already authenticated, so the lobby skips its intro.
-        string arguments = $"--launcher=false --token={AuthTokenStore.Instance.Token}";
+        // --launcher=false: already authenticated, so the lobby skips its intro. The token is never sent back
+        // (security add-on 2026-11-26): 01 Skills still has it, and a command line is readable by any program.
+        string arguments = "--launcher=false";
 
         // The lobby rebuilds itself on this path: anything not passed is gone, and the player would
         // find their robot reset to the default.

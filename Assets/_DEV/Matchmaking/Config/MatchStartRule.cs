@@ -10,9 +10,9 @@
 // "elapsed" is the search timer: your own while alone, the lobby's shared timer once together.
 public static class MatchStartRule
 {
-    // The choice (bots / ready) is available.
+    // The choice (bots / ready) is available. A guest (offline, bots only) gets it at once.
     public static bool ChoiceUnlocked(float elapsedSeconds) =>
-        elapsedSeconds >= MatchmakingConfig.BotOptionUnlockSeconds;
+        GameLaunch.IsGuest || elapsedSeconds >= MatchmakingConfig.BotOptionUnlockSeconds;
 
     // The timer has run out: start no matter what.
     public static bool TimeUp(float elapsedSeconds) =>

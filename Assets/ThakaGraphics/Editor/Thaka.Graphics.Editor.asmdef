@@ -1,0 +1,27 @@
+{
+    "name": "Thaka.Graphics.Editor",
+    "rootNamespace": "Thaka.Graphics.Editor",
+    "references": [
+        "Thaka.Graphics",
+        "Thaka.Graphics.UI",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.ugui",
+            "expression": "2.0.0",
+            "define": "THAKA_GRAPHICS_UGUI"
+        }
+    ],
+    "noEngineReferences": false
+}

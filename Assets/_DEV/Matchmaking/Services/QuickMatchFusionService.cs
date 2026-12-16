@@ -18,7 +18,6 @@ public class QuickMatchFusionService : IQuickMatchService
 {
     const int MigrationAttempts = 5;
     const int MigrationRetryMilliseconds = 1500;
-
     readonly QuickMatchRunnerFactory runnerFactory;
 
     NetworkRunner connectingRunner;
@@ -46,7 +45,9 @@ public class QuickMatchFusionService : IQuickMatchService
 
     public IEnumerator StartQuickMatch(string gameId, Action<StartQuickMatchResult> onResult)
     {
-        if (!HasAppId)
+        // A guest plays offline (GameMode.Single): no Photon connection, so no App ID needed.
+        bool offline = GameLaunch.IsGuest;
+        if (!offline && !HasAppId)
         {
             onResult?.Invoke(StartQuickMatchResult.Fail("Photon Fusion App ID isn't configured yet."));
             yield break;
@@ -57,7 +58,7 @@ public class QuickMatchFusionService : IQuickMatchService
         connectingRunner = runner;
 
         var args = runnerFactory.BaseArgs(gameId);
-        args.GameMode = GameMode.AutoHostOrClient;
+        args.GameMode = offline ? GameMode.Single : GameMode.AutoHostOrClient;
         args.IsVisible = true;
         args.IsOpen = true;
 
@@ -106,6 +107,11 @@ public class QuickMatchFusionService : IQuickMatchService
     {
         try
         {
+            // Mid-match, keep a still copy of the arena on screen while the old objects go away
+            // and the restored ones come in (HostLeftOverlay pauses on top of it).
+            // (Already showing if HostLeftOverlay saw the host go silent first: keep that one.)
+            if (MatchInProgress() && !FrozenWorld.IsShown) FrozenWorld.Capture(deadRunner);
+
             HostLost?.Invoke();
             activeSession?.Detach();
             activeSession = null;
@@ -127,6 +133,7 @@ public class QuickMatchFusionService : IQuickMatchService
                 {
                     activeSession = new FusionActiveQuickMatchSession(runner);
                     SessionRestored?.Invoke(activeSession);
+                    await ClearFrozenWorldWhenRestored();
                     return;
                 }
 
@@ -135,12 +142,39 @@ public class QuickMatchFusionService : IQuickMatchService
                 await Task.Delay(MigrationRetryMilliseconds);
             }
 
+            FrozenWorld.Clear();
             SessionFailed?.Invoke("Could not rejoin the match after the host left.");
         }
         catch (Exception e)
         {
             Debug.LogException(e);
+            FrozenWorld.Clear();
             SessionFailed?.Invoke(e.Message);
         }
+    }
+
+    static bool MatchInProgress()
+    {
+        var timer = MatchTimerState.Instance;
+        return timer != null && timer.Object != null && timer.Object.IsValid && !timer.Finished;
+    }
+
+    // The still copy goes the moment the restored cars exist (at once on the new host, once the
+    // first state arrives on the others), so the two are never on screen together for long.
+    // The old cars are destroyed by now, so any live entry in the roster is a restored one.
+    static async Task ClearFrozenWorldWhenRestored()
+    {
+        float giveUpAt = Time.realtimeSinceStartup + 15f;
+        while (FrozenWorld.IsShown && !AnyCarRestored() && Time.realtimeSinceStartup < giveUpAt)
+            await Task.Yield();
+        FrozenWorld.Clear();
+    }
+
+    static bool AnyCarRestored()
+    {
+        var cars = PlayerRoster.Active;
+        for (int i = 0; i < cars.Count; i++)
+            if (cars[i] != null) return true;
+        return false;
     }
 }

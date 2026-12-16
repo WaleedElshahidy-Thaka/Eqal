@@ -52,12 +52,32 @@ public class MatchmakingFlowController : MonoBehaviour
         MatchTimerState.MatchFinished -= OnMatchFinished;
     }
 
+    // Optional check before a new search starts (e.g. paying the match's energy: MatchEnergyGate).
+    // It calls proceed() when the search may start, or never (the player is leaving). None = search at once.
+    public static Action<Action> BeforeSearch;
+    bool searchCheckPending;
+
     // ─── Commands (UI buttons) ──────────────────────────────────────────
 
     public void FindMatch()
     {
-        if (Phase != MatchmakingPhase.Idle) return;
+        if (Phase != MatchmakingPhase.Idle || searchCheckPending) return;
 
+        if (BeforeSearch != null)
+        {
+            searchCheckPending = true;
+            BeforeSearch(() =>
+            {
+                searchCheckPending = false;
+                if (this != null && Phase == MatchmakingPhase.Idle) StartSearch();
+            });
+            return;
+        }
+        StartSearch();
+    }
+
+    void StartSearch()
+    {
         searchStartRealtime = Time.realtimeSinceStartup;
         searchRequested = false;
         SetPhase(MatchmakingPhase.Searching);

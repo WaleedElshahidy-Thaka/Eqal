@@ -52,8 +52,12 @@ public class PlayerCamera : MonoBehaviour
     PlayerMovement movement;     // our car, for its spin-out state
     float spinEndedAt = -999f;
     bool wasSpinning;
+    bool snapNextFollow;
 
-    bool InMatch => target != null && matchState != null && matchState.CanMove;
+    // Object.IsValid: between Despawned and Destroy (runner shutdown on a host migration) the car
+    // still exists but its networked state can't be read - treat it as gone, so the view holds.
+    bool InMatch => target != null && matchState != null && matchState.Object != null &&
+                    matchState.Object.IsValid && matchState.CanMove;
 
     // view: the interpolated render child (NetworkRigidbody's target), so the camera moves smoothly
     // between network ticks. Velocity still comes from the Rigidbody.
@@ -108,6 +112,9 @@ public class PlayerCamera : MonoBehaviour
         lobbySideCut |= backToLobby || intoMatch;
         if (!lobbySideCut || fade == null)
         {
+            // Back from a host migration: cut straight to the restored car (the game is paused
+            // under the HostLeftOverlay, time stopped), rather than gliding over once it resumes.
+            if (mode == Mode.Hold && desired == Mode.Follow) snapNextFollow = true;
             mode = desired;
             return;
         }
@@ -127,7 +134,8 @@ public class PlayerCamera : MonoBehaviour
         // about to give it back). Back in the lobby (Play Again), go to the lobby views - otherwise
         // the camera stayed frozen on the old match until the next car spawned.
         bool inLobby = flow != null && flow.Phase.IsPreMatch();
-        if (!inLobby && target == null && (mode == Mode.Follow || mode == Mode.Hold)) return Mode.Hold;
+        bool carGone = target == null || matchState == null || matchState.Object == null || !matchState.Object.IsValid;
+        if (!inLobby && carGone && (mode == Mode.Follow || mode == Mode.Hold)) return Mode.Hold;
         bool solo = useSoloView && (flow == null || flow.IsSoloView);
         return solo ? Mode.Solo : Mode.Lobby;
     }
@@ -172,6 +180,7 @@ public class PlayerCamera : MonoBehaviour
         Vector3 desiredPosition = pivot - followDirection * distance;
         Quaternion desiredRotation = Quaternion.LookRotation(followDirection, Vector3.up) * Quaternion.Euler(pitch, 0f, 0f);
 
+        if (snapNextFollow) { alpha = 1f; snapNextFollow = false; }
         transform.position = Vector3.Lerp(transform.position, desiredPosition, alpha);
         transform.rotation = Quaternion.Slerp(transform.rotation, desiredRotation, alpha);
     }

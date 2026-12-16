@@ -205,7 +205,7 @@ public class MatchmakingSessionState : NetworkBehaviour, IAfterHostMigration
     {
         var players = PlayerRoster.Active;
         for (int i = 0; i < players.Count; i++)
-            if (players[i].IsBot) players[i].HandToBot();
+            if (players[i].IsBot) players[i].HandToBot(announceLeft: true); // only players never back are announced
 
         Frozen = false;
         ResumeAtTick = 0;

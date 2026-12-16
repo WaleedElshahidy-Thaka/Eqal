@@ -13,20 +13,25 @@ public class PlayerNameTag : MonoBehaviour
 
     bool readyShown;
     int shownLevel = -1;
+    string shownName;
 
     void LateUpdate()
     {
         if (matchState == null || !matchState.HasState) return;
 
-        // Comparing NetworkString to string doesn't allocate; ToString only on change.
-        if (nameLabel != null && matchState.DisplayName != nameLabel.text)
-            nameLabel.text = matchState.DisplayName.ToString();
+        // Comparing NetworkString to string doesn't allocate; ToString only on change. Compared with the name
+        // last shown, not the label: an Arabic name is stored joined and reversed on the label.
+        if (nameLabel != null && (shownName == null || matchState.DisplayName != shownName))
+        {
+            shownName = matchState.DisplayName.ToString();
+            UIText.Set(nameLabel, PlayerNames.Display(shownName, matchState.IsBot));
+        }
 
         int level = PlayerLobbyProfile.DisplayLevel(PlayerLobbyProfile.LevelOf(matchState));
         if (levelLabel != null && level != shownLevel)
         {
             shownLevel = level;
-            levelLabel.text = PlayerLobbyProfile.LevelLabel(level);
+            UIText.Set(levelLabel, PlayerLobbyProfile.LevelLabel(level));
             if (!levelLabel.gameObject.activeSelf) levelLabel.gameObject.SetActive(true);
         }
 
