@@ -10,5 +10,7 @@ public struct PlayerNetInput : INetworkInput
     public NetworkBool Drift;  // Left Ctrl. OBSOLETE: not in the Driving Foundation; PlayerMovement ignores it.
     public NetworkBool Hop;    // Space / A-Cross, HELD: press = hop, held = slide, release = open the boost window
     public NetworkBool UsePowerUp;  // F: activate the carried power-up
-
+    // FD-11 Android only: while Hop is held, each stage boost fires on the tick its window opens.
+    // Set only by TouchInputSampler; keyboard and bots leave it false. Appended - keep it last.
+    public NetworkBool AutoBoost;
 }

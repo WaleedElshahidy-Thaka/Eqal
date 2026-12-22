@@ -114,6 +114,12 @@ public class PauseUI : MonoBehaviour
         else if (HowToPlayPopup.Instance != null) HowToPlayPopup.Instance.Open();
     }
 
+    // FD-11 touch pause button. Same as pressing Escape with the menu closed.
+    public void Open()
+    {
+        if (page == Page.Closed && MatchRunning()) Show(Page.Main);
+    }
+
     void Back()
     {
         if (page == Page.Options || page == Page.HowToPlay) Show(Page.Main);

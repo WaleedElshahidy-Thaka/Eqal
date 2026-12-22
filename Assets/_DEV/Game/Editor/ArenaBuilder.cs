@@ -24,8 +24,8 @@ static class ArenaBuilder
         var floor = GameObject.CreatePrimitive(PrimitiveType.Plane);
         floor.name = "Floor";
         floor.transform.position = Vector3.zero;
-        float planeScale = arena.FloorSize / 10f; // the plane primitive is 10 units across
-        floor.transform.localScale = new Vector3(planeScale, 1f, planeScale);
+        Vector2 size = arena.FloorSize; // the plane primitive is 10 units across
+        floor.transform.localScale = new Vector3(size.x / 10f, 1f, size.y / 10f);
         Undo.RegisterCreatedObjectUndo(floor, SetupUtils.UndoLabel);
     }
 
@@ -37,15 +37,16 @@ static class ArenaBuilder
         var wallsParent = new GameObject("Walls");
         Undo.RegisterCreatedObjectUndo(wallsParent, SetupUtils.UndoLabel);
 
-        float e = arena.HalfExtent;
+        Vector2 e = arena.HalfExtents;
         float h = arena.WallHeight;
         float t = arena.WallThickness;
-        float span = arena.FloorSize + t;
+        float spanX = arena.FloorSize.x + t; // north/south walls run along X
+        float spanZ = arena.FloorSize.y + t; // east/west walls run along Z
 
-        BuildWall(wallsParent.transform, "Wall_North", new Vector3(0f, h * 0.5f, e), new Vector3(span, h, t));
-        BuildWall(wallsParent.transform, "Wall_South", new Vector3(0f, h * 0.5f, -e), new Vector3(span, h, t));
-        BuildWall(wallsParent.transform, "Wall_East", new Vector3(e, h * 0.5f, 0f), new Vector3(t, h, span));
-        BuildWall(wallsParent.transform, "Wall_West", new Vector3(-e, h * 0.5f, 0f), new Vector3(t, h, span));
+        BuildWall(wallsParent.transform, "Wall_North", new Vector3(0f, h * 0.5f, e.y), new Vector3(spanX, h, t));
+        BuildWall(wallsParent.transform, "Wall_South", new Vector3(0f, h * 0.5f, -e.y), new Vector3(spanX, h, t));
+        BuildWall(wallsParent.transform, "Wall_East", new Vector3(e.x, h * 0.5f, 0f), new Vector3(t, h, spanZ));
+        BuildWall(wallsParent.transform, "Wall_West", new Vector3(-e.x, h * 0.5f, 0f), new Vector3(t, h, spanZ));
     }
 
     static void BuildWall(Transform parent, string name, Vector3 position, Vector3 scale)

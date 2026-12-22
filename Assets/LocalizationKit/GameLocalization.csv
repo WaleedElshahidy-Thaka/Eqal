@@ -133,3 +133,5 @@ host_left_bot,A bot will take over.,سيتولى روبوت القيادة بد�
 host_left_waiting,Reconnecting players...,جارٍ إعادة اتصال اللاعبين...,draft,Host Left overlay: second line while players reconnect,
 host_left_resuming,Resuming in..,الاستئناف خلال..,draft,Host Left overlay: second line during the 3-2-1,
 host_left_count,{0},{0},draft,Host Left overlay: big countdown number,{0} = seconds (Arabic digits in Arabic)
+touch_brake,BRAKE,فرامل,draft,Android touch BRAKE button label (FD-11),
+touch_reverse,REVERSE,رجوع,draft,Android touch BRAKE button sub-label: holding it reverses (FD-11),

@@ -224,6 +224,9 @@ public class MatchmakingFlowController : MonoBehaviour
     // The timer ran out: from here the session only exists to show results.
     void OnMatchFinished(MatchResult _) => matchFinished = true;
 
+    // True from the final whistle until the player leaves the results (Play Again / main menu).
+    public bool IsShowingResults => matchFinished;
+
     // ─── Per-frame transitions ──────────────────────────────────────────
 
     void Update()
@@ -238,24 +241,29 @@ public class MatchmakingFlowController : MonoBehaviour
         }
 
         if (UpdateFrozen()) return;
+
+        // Host: the match begins once the arena is loaded everywhere (MatchStarter waits for it), so
+        // keep asking while Starting. Does nothing on other machines or once the match is running.
+        if (Phase == MatchmakingPhase.Starting) TryBeginMatch();
+
         if (Phase == MatchmakingPhase.Idle || Phase == MatchmakingPhase.Starting) return;
         if (!EnsureSearchRequested()) return;
 
         if (Session.MatchStarting)
         {
-            if (Session is FusionActiveQuickMatchSession fusionSession)
-            {
-                MatchStarter.StartMatch(
-                    fusionSession.Runner,
-                    Session.LobbyCount,
-                    Session.BotCount);
-            }
             SetPhase(MatchmakingPhase.Starting);
+            TryBeginMatch();
             return;
         }
 
         if (UpdateFoundCountdown()) return;
         UpdateWaitingPhase();
+    }
+
+    void TryBeginMatch()
+    {
+        if (Session is FusionActiveQuickMatchSession fusionSession && Session.MatchStarting)
+            MatchStarter.TryBeginMatch(fusionSession.Runner, Session.LobbyCount, Session.BotCount);
     }
 
     void UpdateReconnecting()

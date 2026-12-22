@@ -1,10 +1,15 @@
 using UnityEngine.InputSystem;
 
-// Reads the keyboard into a PlayerNetInput. Called from Fusion's OnInput callback
-// (see QuickMatchRunnerFactory).
+// Reads the local controls into a PlayerNetInput. Called from Fusion's OnInput callback
+// (see QuickMatchRunnerFactory). Each platform has its own controls: keyboard on desktop,
+// FD-11 touch on Android (InputPlatform decides).
 public static class PlayerInputSampler
 {
-    public static PlayerNetInput Sample()
+    public static PlayerNetInput Sample() =>
+        InputPlatform.IsTouch ? TouchInputSampler.Sample() : SampleKeyboard();
+
+    // Desktop keyboard. Unchanged by FD-11.
+    static PlayerNetInput SampleKeyboard()
     {
         var data = new PlayerNetInput();
 

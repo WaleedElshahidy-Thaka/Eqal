@@ -242,6 +242,7 @@ public class PlayerMovement : NetworkBehaviour
             Collided = contactSinceLastTick || driveModel.TouchingWall, // ignored: contact never costs the slide
             SurfaceChargeFactor = 1f,        // TODO: read the surface's drift-charge channel when surfaces exist
             Tick = Runner.Tick.Raw,
+            AutoBoost = input.AutoBoost,     // FD-11 touch only; false for keyboard and bots
         };
         contactSinceLastTick = false;
 

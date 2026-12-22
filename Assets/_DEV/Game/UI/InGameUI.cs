@@ -225,24 +225,61 @@ public class InGameUI : MonoBehaviour
         int leaderScore = sorted.Count > 0 ? sorted[0].Score : 0;
         var crown = CrownMatchState.Instance;
         var local = PlayerRoster.Local;
+        int localRank = compactScoreboard ? sorted.IndexOf(local) : -1;
 
         for (int i = 0; i < rows.Count; i++)
         {
-            bool used = i < sorted.Count;
+            int rank = RankShownInRow(i, localRank);   // index into sorted, -1 = row unused
+            bool used = rank >= 0;
             if (rows[i].gameObject.activeSelf != used) rows[i].gameObject.SetActive(used);
             if (!used) continue;
 
-            var car = sorted[i];
+            var car = sorted[rank];
             bool hasCrown = crown != null && crown.IsHolder(car.Object);
 
-            rows[i].Show(i + 1, PlayerNames.Of(car), car.Score, leaderScore - car.Score,
+            rows[i].Show(rank + 1, PlayerNames.Of(car), car.Score, leaderScore - car.Score,
                          SeatColor(car.Slot), car == local, hasCrown);
 
             // Moved up: bounce the row. FD-01 - "the animation is the feedback".
             NetworkId id = car.Object.Id;
-            if (lastRank.TryGetValue(id, out int previous) && i < previous) Punch(rows[i].gameObject);
-            lastRank[id] = i;
+            if (lastRank.TryGetValue(id, out int previous) && rank < previous) Punch(rows[i].gameObject);
+            lastRank[id] = rank;
         }
+    }
+
+    // Full board: row i shows rank i. Compact (FD-11 touch): leader, second, and you if you're lower.
+    int RankShownInRow(int row, int localRank)
+    {
+        if (!compactScoreboard) return row < sorted.Count ? row : -1;
+        if (row < 2) return row < sorted.Count ? row : -1;
+        if (row == 2 && localRank >= 2) return localRank;
+        return -1;
+    }
+
+    // ─── FD-11 touch layout hooks (TouchHudLayout calls these on Android only) ─
+
+    bool compactScoreboard;
+
+    public void SetCompactScoreboard(bool compact) => compactScoreboard = compact;
+
+    // The power-up becomes a button on touch: draw the same slot (icon, name, reveal roll, effect blink)
+    // into the button instead of the desktop panel, which is hidden.
+    public void UseTouchPowerUpSlot(GameObject panel, Image icon, TMP_Text nameText, CanvasGroup[] groups)
+    {
+        if (powerUpPanel != null && powerUpPanel != panel)
+        {
+            if (powerUpPanel.TryGetComponent(out UITransition t)) t.SetVisibleImmediate(false);
+            powerUpPanel.SetActive(false);
+        }
+
+        powerUpPanel = panel;
+        powerUpIcon = icon;
+        powerUpNameText = nameText;
+        powerUpGroups = groups;
+        keyPromptText = null; // no key on touch
+        if (powerUpIcon != null) iconBaseScale = powerUpIcon.rectTransform.localScale;
+        lastShownItem = PowerUpType.None;
+        SetActive(powerUpPanel, visible, false);
     }
 
     // ─── Power-up slot ───────────────────────────────────────────────────

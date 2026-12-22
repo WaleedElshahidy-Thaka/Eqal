@@ -10,8 +10,17 @@ using UnityEditor;
 // old placeholder row.
 //
 // Every peer loads the same scene, so every peer agrees on the seats without any networking.
+//
+// Two kinds (Is Arena):
+//   arena - in each arena scene: where the cars start the match.
+//   lobby - in the base scene: where the real cars wait, hidden, before an arena is loaded.
+// While an arena is loaded its anchors win; otherwise the lobby's are used.
 public class StartAnchors : MonoBehaviour
 {
+    [Tooltip("On: an arena's match start spots. Off: the base scene's lobby parking spots, used only " +
+             "while no arena is loaded.")]
+    [SerializeField] private bool isArena = true;
+
     [Tooltip("Optional. Where the lobby camera sits for the 'everyone in their seat' shot. " +
              "Leave empty to frame the anchors automatically.")]
     [SerializeField] private Transform lobbyCamera;
@@ -23,8 +32,13 @@ public class StartAnchors : MonoBehaviour
     [Tooltip("Rough car footprint, for spotting anchors that overlap or clip a wall.")]
     [SerializeField] private Vector3 carSize = new Vector3(1.6f, 1f, 2.4f);
 
-    public static StartAnchors Instance { get; private set; }
+    public static StartAnchors Arena { get; private set; }
+    public static StartAnchors Lobby { get; private set; }
 
+    // The anchors in use: the loaded arena's, else the lobby's.
+    public static StartAnchors Instance => Arena != null ? Arena : Lobby;
+
+    public bool IsArena => isArena;
     public int Count => transform.childCount;
     public Transform LobbyCamera => lobbyCamera;
     public float SpawnHeight => spawnHeight;
@@ -32,11 +46,16 @@ public class StartAnchors : MonoBehaviour
     public Transform Anchor(int slot) =>
         slot >= 0 && slot < transform.childCount ? transform.GetChild(slot) : null;
 
-    void Awake() => Instance = this;
+    void Awake()
+    {
+        if (isArena) Arena = this;
+        else Lobby = this;
+    }
 
     void OnDestroy()
     {
-        if (Instance == this) Instance = null;
+        if (Arena == this) Arena = null;
+        if (Lobby == this) Lobby = null;
     }
 
     void OnValidate()

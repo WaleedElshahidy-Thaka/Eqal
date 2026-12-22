@@ -5,10 +5,22 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
+  - enabled: 1
+    path: Assets/_DEV/Game/Scenes/Game-Base.unity
+    guid: 3cb5ed9ecc7c3124c81c697b6e89094e
+  - enabled: 1
+    path: Assets/_DEV/Game/Scenes/Arenas/Arena-SunkenCourt.unity
+    guid: fce04f6afa7bb3248a41e421647e6e5a
+  - enabled: 1
+    path: Assets/_DEV/Game/Scenes/Arenas/Arena-Bazaar.unity
+    guid: b1d614794f90b6a418f6ff7d9ae0e975
+  - enabled: 0
+    path: Assets/_DEV/Game/Scenes/Game-SunkenCourt.unity
+    guid: 68578f2e89ce9db4392e93ba3ecc1da6
   - enabled: 0
     path: Assets/_DEV/Game/Scenes/Game.unity
     guid: 5b500f562c400b04791dd50f357f5464
-  - enabled: 1
+  - enabled: 0
     path: Assets/_DEV/Game/Scenes/Game-Arena.unity
     guid: 6fbe91b7ea5bb254da1af4126d1cf00c
   m_configObjects:

@@ -12,6 +12,9 @@ public class PlayerCamera : MonoBehaviour
 {
     enum Mode { Solo, Lobby, Follow, Hold }
 
+    // Farther than this from where the follow camera should be = the car was teleported; cut to it.
+    const float TeleportSnapDistance = 40f;
+
     [SerializeField] MatchmakingFlowController flow;
     [SerializeField] Transform previewCar;
     [SerializeField] ScreenFade fade;
@@ -179,6 +182,11 @@ public class PlayerCamera : MonoBehaviour
         Vector3 pivot = view.position + Vector3.up * height;
         Vector3 desiredPosition = pivot - followDirection * distance;
         Quaternion desiredRotation = Quaternion.LookRotation(followDirection, Vector3.up) * Quaternion.Euler(pitch, 0f, 0f);
+
+        // The car was moved far in one go (from the lobby parking onto its arena start spot): cut, don't
+        // glide across the map.
+        if ((transform.position - desiredPosition).sqrMagnitude > TeleportSnapDistance * TeleportSnapDistance)
+            snapNextFollow = true;
 
         if (snapNextFollow) { alpha = 1f; snapNextFollow = false; }
         transform.position = Vector3.Lerp(transform.position, desiredPosition, alpha);

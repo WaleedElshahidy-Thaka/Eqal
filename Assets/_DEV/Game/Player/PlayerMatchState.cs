@@ -30,6 +30,9 @@ public class PlayerMatchState : NetworkBehaviour, IAfterHostMigration
     [Networked] public int Steals { get; set; }            // Crown taken from another car
     [Networked] public int Slams { get; set; }             // contacts that spun the other car out
     [Networked] public float DistanceDriven { get; set; }  // metres, flat, while the clock runs
+    // The arena this player's machine has loaded (MatchmakingSessionState.ArenaIndex, 1-based; 0 = none).
+    // The host waits for every player before starting the match. Appended - keep it last.
+    [Networked] public int LoadedArena { get; set; }
 
 
     public bool IsFound => IsSearching && FoundTick != 0;
@@ -127,6 +130,13 @@ public class PlayerMatchState : NetworkBehaviour, IAfterHostMigration
     public void RPC_SetDisplayName(string name)
     {
         DisplayName = name;
+    }
+
+    // Sent by ArenaManager once the match's arena scene is loaded on this machine.
+    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
+    public void RPC_ReportArenaLoaded(int arenaIndex)
+    {
+        LoadedArena = arenaIndex;
     }
 
     // Solo only: honoured when exactly one player is searching.

@@ -46,8 +46,11 @@ public class QuickMatchRunnerFactory
     // Common to every StartGame. The connection token identifies the player across host migrations.
     public StartGameArgs BaseArgs(string gameId)
     {
+        // Additive, not Single: Fusion takes over the already-open base scene either way, but in Single
+        // mode it also unloads every other scene - which would throw away the arena loaded on top of it
+        // (ArenaManager) whenever a runner starts, e.g. on a host migration mid-match.
         var sceneInfo = new NetworkSceneInfo();
-        sceneInfo.AddSceneRef(SceneRef.FromIndex(SceneManager.GetActiveScene().buildIndex));
+        sceneInfo.AddSceneRef(SceneRef.FromIndex(SceneManager.GetActiveScene().buildIndex), LoadSceneMode.Additive);
 
         return new StartGameArgs
         {

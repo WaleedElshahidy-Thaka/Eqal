@@ -96,7 +96,9 @@ public static class DriftBoost
 
                     if (s.WindowTicksRemaining > 0)
                     {
-                        if (boostPressed)
+                        // FD-11 touch: with DRIFT held the stage fires on the tick its window opens. A window
+                        // opens once per stage per chain and closes when it fires, so each stage fires once.
+                        if (boostPressed || (i.AutoBoost && i.Hop))
                         {
                             // Fire that stage. Still sliding, reserve untouched - it keeps climbing.
                             StartBoost(ref s, s.WindowStage, i.ForwardSpeed, h, i.Tick);

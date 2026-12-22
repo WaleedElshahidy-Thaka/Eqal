@@ -19,6 +19,9 @@ public class MatchmakingSessionState : NetworkBehaviour, IAfterHostMigration
     [Networked] int ResumeAtTick { get; set; }            // 0 = still waiting for players
     // Solo with bots: the pause menu really pauses (PauseUI). Appended - keep it last.
     [Networked] public NetworkBool Paused { get; set; }
+    // The match's arena: ArenaManager index + 1 (0 = not chosen yet). Set once, at TriggerStart; every
+    // machine loads it locally. Appended - keep it last.
+    [Networked] public int ArenaIndex { get; set; }
 
     // Everything that moves or counts holds still: a host migration, or a solo pause.
     public bool Halted => Frozen || Paused;
@@ -71,6 +74,11 @@ public class MatchmakingSessionState : NetworkBehaviour, IAfterHostMigration
     public void TriggerStart(int botCount)
     {
         CloseSession();
+
+        // The arena every machine now loads (FD-12 Phase C: chosen from the players' picks instead).
+        var arenas = ArenaManager.Instance;
+        ArenaIndex = arenas != null ? arenas.ArenaForNewMatch + 1 : 0;
+
         MatchStarting = true;
 
         // Bots take the seats nobody is sitting in, so the field is always MaxPlayers (FD-07).

@@ -1104,7 +1104,18 @@ public sealed class BotBrain : NetworkBehaviour
         return false;
     }
 
-    static Vector3 ArenaCenter(HandlingValues v) => new Vector3(v.botArenaCenterX, 0f, v.botArenaCenterZ);
+    // The loaded arena's middle: the average of its start seats (they ring the arena, FD-06). The
+    // HandlingValues numbers are only a fallback for scenes without arena anchors - one fixed point
+    // can't serve several arenas.
+    static Vector3 ArenaCenter(HandlingValues v)
+    {
+        if (StartAnchors.Arena != null)
+        {
+            Vector3 c = LobbyLayout.RowCenter;
+            return new Vector3(c.x, 0f, c.z);
+        }
+        return new Vector3(v.botArenaCenterX, 0f, v.botArenaCenterZ);
+    }
 
     void SetMode(BotMode mode)
     {
