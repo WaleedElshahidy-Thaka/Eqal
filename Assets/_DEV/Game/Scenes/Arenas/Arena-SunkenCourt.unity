@@ -5,11 +5,11 @@ OcclusionCullingSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_OcclusionBakeSettings:
-    smallestOccluder: 8
-    smallestHole: 0.1
+    smallestOccluder: 5
+    smallestHole: 0.25
     backfaceThreshold: 100
-  m_SceneGUID: 6a0a46ffbab13cd4aa3f38981f7fab6b
-  m_OcclusionCullingData: {fileID: 36300000, guid: 363e8803ee5971a4d86334c3b6b25514, type: 2}
+  m_SceneGUID: 00000000000000000000000000000000
+  m_OcclusionCullingData: {fileID: 0}
 --- !u!104 &2
 RenderSettings:
   m_ObjectHideFlags: 0
@@ -25,9 +25,9 @@ RenderSettings:
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 0.64
   m_AmbientMode: 0
-  m_SubtractiveShadowColor: {r: 0.33572057, g: 0.41284555, b: 0.617, a: 1}
+  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
   m_SkyboxMaterial: {fileID: 2100000, guid: bba85dd593de08d4f8b347bff5ea97b5, type: 2}
-  m_HaloStrength: 0.4
+  m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
   m_HaloTexture: {fileID: 0}
@@ -37,7 +37,7 @@ RenderSettings:
   m_ReflectionBounces: 1
   m_ReflectionIntensity: 0.578
   m_CustomReflection: {fileID: 0}
-  m_Sun: {fileID: 1368739419}
+  m_Sun: {fileID: 0}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -68,7 +68,7 @@ LightmapSettings:
     m_TextureCompression: 1
     m_ReflectionCompression: 2
     m_MixedBakeMode: 2
-    m_BakeBackend: 1
+    m_BakeBackend: 2
     m_PVRSampling: 1
     m_PVRDirectSampleCount: 32
     m_PVRSampleCount: 512
@@ -85,16 +85,16 @@ LightmapSettings:
     m_PVREnvironmentMIS: 1
     m_PVRCulling: 1
     m_PVRFilteringGaussRadiusDirect: 1
-    m_PVRFilteringGaussRadiusIndirect: 5
-    m_PVRFilteringGaussRadiusAO: 2
+    m_PVRFilteringGaussRadiusIndirect: 1
+    m_PVRFilteringGaussRadiusAO: 1
     m_PVRFilteringAtrousPositionSigmaDirect: 0.5
     m_PVRFilteringAtrousPositionSigmaIndirect: 2
     m_PVRFilteringAtrousPositionSigmaAO: 1
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 0}
-  m_LightingSettings: {fileID: 4890085278179872738, guid: 064d6f5bb4794c04292fb2cede406575, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: 456cc3b8ad2770140bcc4e9d9d02b5d8, type: 2}
+  m_LightingSettings: {fileID: 4890085278179872738, guid: ce99ebc189e625940a8312468c760a87, type: 2}
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -118,7 +118,7 @@ NavMeshSettings:
     preserveTilesOutsideBounds: 0
     debug:
       m_Flags: 0
-  m_NavMeshData: {fileID: 23800000, guid: 10a98cf01b484d140aeb8c13d159f6f3, type: 2}
+  m_NavMeshData: {fileID: 0}
 --- !u!1001 &19327184
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -178,6 +178,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0.493
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
       propertyPath: m_Name
@@ -257,6 +261,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0.493
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
       propertyPath: m_Name
       value: Desert_Western_Ledge_Rock_Small_02_ulbdbeq_Low (3)
@@ -334,6 +342,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: caa96e62eb9be4543bc283ee39c36fd1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -3.747
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: caa96e62eb9be4543bc283ee39c36fd1, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: caa96e62eb9be4543bc283ee39c36fd1, type: 3}
       propertyPath: m_Name
@@ -413,6 +425,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8a3859c706ef5a04aad5eb77c7524377, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 8a3859c706ef5a04aad5eb77c7524377, type: 3}
       propertyPath: m_Name
       value: Desert_Western_Cliff_Layered_XXL_02_umdjfhfga_Low
@@ -485,7 +501,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 1
+  m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 133179981}
 --- !u!33 &93820247
@@ -692,7 +708,7 @@ MeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 93820244}
   m_Enabled: 1
-  m_CastShadows: 1
+  m_CastShadows: 0
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
@@ -716,7 +732,7 @@ MeshRenderer:
   m_StaticBatchRoot: {fileID: 0}
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
+  m_ScaleInLightmap: 0.1
   m_ReceiveGI: 1
   m_PreserveUVs: 0
   m_IgnoreNormalsForChartDetection: 0
@@ -792,6 +808,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 89e14e2431daf5549becb84310841275, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 1.354
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 89e14e2431daf5549becb84310841275, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 89e14e2431daf5549becb84310841275, type: 3}
       propertyPath: m_Name
@@ -875,6 +895,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
       propertyPath: m_Name
       value: Desert_Western_Ledge_Rock_Large_05_ulqtdhd_Low (1)
@@ -947,7 +971,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 1
+  m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 746262699}
 --- !u!33 &128681272
@@ -1125,7 +1149,7 @@ MeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 128681269}
   m_Enabled: 1
-  m_CastShadows: 1
+  m_CastShadows: 0
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
@@ -1149,7 +1173,7 @@ MeshRenderer:
   m_StaticBatchRoot: {fileID: 0}
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
+  m_ScaleInLightmap: 0.1
   m_ReceiveGI: 1
   m_PreserveUVs: 0
   m_IgnoreNormalsForChartDetection: 0
@@ -1398,7 +1422,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 1
+  m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 734747922}
 --- !u!33 &149120533
@@ -1576,7 +1600,7 @@ MeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 149120530}
   m_Enabled: 1
-  m_CastShadows: 1
+  m_CastShadows: 0
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
@@ -1600,7 +1624,7 @@ MeshRenderer:
   m_StaticBatchRoot: {fileID: 0}
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
+  m_ScaleInLightmap: 0.1
   m_ReceiveGI: 1
   m_PreserveUVs: 0
   m_IgnoreNormalsForChartDetection: 0
@@ -1671,7 +1695,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 1
+  m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 824935648}
 --- !u!33 &204978173
@@ -1849,7 +1873,7 @@ MeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 204978170}
   m_Enabled: 1
-  m_CastShadows: 1
+  m_CastShadows: 0
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
@@ -1873,7 +1897,7 @@ MeshRenderer:
   m_StaticBatchRoot: {fileID: 0}
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
+  m_ScaleInLightmap: 0.1
   m_ReceiveGI: 1
   m_PreserveUVs: 0
   m_IgnoreNormalsForChartDetection: 0
@@ -2029,10 +2053,10 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.123896584, y: 0.6961683, z: -0.6961676, w: -0.12389559}
   m_LocalPosition: {x: 91.4, y: 40.9, z: 145.4}
-  m_LocalScale: {x: 6.162059, y: 6.162059, z: 6.1620593}
+  m_LocalScale: {x: 6.162059, y: 6.162059, z: 6.162059}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1166710138}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 180, z: -20.182007}
 --- !u!1001 &314946064
 PrefabInstance:
@@ -2093,6 +2117,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: caa96e62eb9be4543bc283ee39c36fd1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -3.735
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: caa96e62eb9be4543bc283ee39c36fd1, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: caa96e62eb9be4543bc283ee39c36fd1, type: 3}
       propertyPath: m_Name
@@ -2166,7 +2194,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 1
+  m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 342602332}
 --- !u!33 &315572237
@@ -2344,7 +2372,7 @@ MeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 315572234}
   m_Enabled: 1
-  m_CastShadows: 1
+  m_CastShadows: 0
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
@@ -2368,7 +2396,7 @@ MeshRenderer:
   m_StaticBatchRoot: {fileID: 0}
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
+  m_ScaleInLightmap: 0.1
   m_ReceiveGI: 1
   m_PreserveUVs: 0
   m_IgnoreNormalsForChartDetection: 0
@@ -2832,6 +2860,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 96c4d0f4a7769184b9af66c1694075e4, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 96c4d0f4a7769184b9af66c1694075e4, type: 3}
       propertyPath: m_Name
       value: Desert_Western_Cliff_Layered_XL_02_uk5oded_Low (1)
@@ -2904,7 +2936,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 1
+  m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1466831375}
 --- !u!33 &509520589
@@ -3082,7 +3114,7 @@ MeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 509520586}
   m_Enabled: 1
-  m_CastShadows: 1
+  m_CastShadows: 0
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
@@ -3106,7 +3138,7 @@ MeshRenderer:
   m_StaticBatchRoot: {fileID: 0}
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
+  m_ScaleInLightmap: 0.1
   m_ReceiveGI: 1
   m_PreserveUVs: 0
   m_IgnoreNormalsForChartDetection: 0
@@ -3281,6 +3313,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 96c4d0f4a7769184b9af66c1694075e4, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 96c4d0f4a7769184b9af66c1694075e4, type: 3}
       propertyPath: m_Name
       value: Desert_Western_Cliff_Layered_XL_02_uk5oded_Low
@@ -3362,6 +3398,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
       propertyPath: m_Name
@@ -3478,6 +3518,92 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 931220664502234519, guid: a2385ce4fc53d6e4895d8f625cb18c8e, type: 3}
   m_PrefabInstance: {fileID: 635025194}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &654059088
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1926591714}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 25.164024
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 34.29353
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 25.164024
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -155.04424
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 13.9
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 90.694885
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.06344513
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.99798536
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -187.275
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+      propertyPath: m_Name
+      value: Desert_Western_Ledge_Rock_Large_05_ulqtdhd_Low (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+--- !u!4 &654059089 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+  m_PrefabInstance: {fileID: 654059088}
   m_PrefabAsset: {fileID: 0}
 --- !u!43 &734747922
 Mesh:
@@ -4352,13 +4478,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 852797208}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -10.97192, y: 7.74615, z: 33.6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1368739420}
-  m_Father: {fileID: 1166710138}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &875207937
 PrefabInstance:
@@ -4419,6 +4545,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 8a3859c706ef5a04aad5eb77c7524377, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8a3859c706ef5a04aad5eb77c7524377, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 8a3859c706ef5a04aad5eb77c7524377, type: 3}
       propertyPath: m_Name
@@ -4740,6 +4870,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 2.786
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
       propertyPath: m_Name
       value: Desert_Western_Ledge_Rock_Small_02_ulbdbeq_Low
@@ -4754,13 +4888,40 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1998932544}
+      addedObject: {fileID: 1051541354}
   m_SourcePrefab: {fileID: 100100000, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
 --- !u!4 &1051541352 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
   m_PrefabInstance: {fileID: 1051541351}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1051541353 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
+  m_PrefabInstance: {fileID: 1051541351}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &1051541354
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051541353}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4638029339473428525, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
 --- !u!1 &1091194323
 GameObject:
   m_ObjectHideFlags: 0
@@ -4847,12 +5008,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1091194323}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -271.1, y: 0, z: -233.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1166710138}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1103884579
 PrefabInstance:
@@ -4996,6 +5157,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -3.445
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8a3859c706ef5a04aad5eb77c7524377, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 8a3859c706ef5a04aad5eb77c7524377, type: 3}
       propertyPath: m_Name
       value: Desert_Western_Cliff_Layered_XXL_02_umdjfhfga_Low (2)
@@ -5074,6 +5239,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -12.298
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
       propertyPath: m_Name
       value: Desert_Western_Slope_Mud_Erosion_03_vepocat_Low (3)
@@ -5092,44 +5261,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
   m_PrefabInstance: {fileID: 1158279323}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1166710137
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1166710138}
-  m_Layer: 0
-  m_Name: Art
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1166710138
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1166710137}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1091194326}
-  - {fileID: 1277693943}
-  - {fileID: 852797209}
-  - {fileID: 1804208723}
-  - {fileID: 1926591714}
-  - {fileID: 1260657347}
-  - {fileID: 295716398}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1229136803
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5189,6 +5320,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -1.843
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
       propertyPath: m_Name
@@ -5267,6 +5402,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 96c4d0f4a7769184b9af66c1694075e4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 96c4d0f4a7769184b9af66c1694075e4, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 96c4d0f4a7769184b9af66c1694075e4, type: 3}
       propertyPath: m_Name
@@ -5440,6 +5579,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 2.056
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: caa96e62eb9be4543bc283ee39c36fd1, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: caa96e62eb9be4543bc283ee39c36fd1, type: 3}
       propertyPath: m_Name
       value: Desert_Western_Patch_Ground_Rock_Small_01_uk4qcgx_Low
@@ -5500,12 +5643,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1260657345}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -1.4411259, y: 22.386826, z: -12.123201}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1166710138}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1273173747
 GameObject:
@@ -5575,7 +5718,7 @@ Transform:
   - {fileID: 149120531}
   - {fileID: 93820245}
   - {fileID: 1910491234}
-  m_Father: {fileID: 1166710138}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1368739417
 GameObject:
@@ -5674,7 +5817,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 4
+  m_Lightmapping: 1
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -5806,6 +5949,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
       propertyPath: m_Name
       value: Desert_Western_Ledge_Rock_Large_05_ulqtdhd_Low (2)
@@ -5883,6 +6030,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 01b0db16be306ff4190e4b59f58b59cc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 4.972
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 01b0db16be306ff4190e4b59f58b59cc, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 01b0db16be306ff4190e4b59f58b59cc, type: 3}
       propertyPath: m_Name
@@ -6298,7 +6449,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 1
+  m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2106716121}
 --- !u!33 &1514696952
@@ -6476,7 +6627,7 @@ MeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1514696949}
   m_Enabled: 1
-  m_CastShadows: 1
+  m_CastShadows: 0
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
@@ -6500,7 +6651,7 @@ MeshRenderer:
   m_StaticBatchRoot: {fileID: 0}
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
+  m_ScaleInLightmap: 0.1
   m_ReceiveGI: 1
   m_PreserveUVs: 0
   m_IgnoreNormalsForChartDetection: 0
@@ -6576,6 +6727,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 96c4d0f4a7769184b9af66c1694075e4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 96c4d0f4a7769184b9af66c1694075e4, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 96c4d0f4a7769184b9af66c1694075e4, type: 3}
       propertyPath: m_Name
@@ -6655,6 +6810,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -1.689
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
       propertyPath: m_Name
       value: Desert_Western_Ledge_Rock_Small_02_ulbdbeq_Low (1)
@@ -6732,96 +6891,6 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -8.4, y: 0, z: -8.4}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1602962431
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1602962433}
-  - component: {fileID: 1602962432}
-  m_Layer: 0
-  m_Name: ArenaEnvironment
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1602962432
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1602962431}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62b85b15f57fece49b5085007c284163, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ArenaEnvironment
-  settings:
-    skybox: {fileID: 2100000, guid: bba85dd593de08d4f8b347bff5ea97b5, type: 2}
-    ambientMode: 0
-    ambientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
-    ambientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
-    ambientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
-    ambientLight: {r: 0.212, g: 0.227, b: 0.259, a: 1}
-    ambientIntensity: 0.64
-    ambientProbe:
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
-    fog: 1
-    fogColor: {r: 0.5742993, g: 0.5263059, b: 0.7529412, a: 1}
-    fogMode: 1
-    fogDensity: 0.013
-    fogStartDistance: 300
-    fogEndDistance: 3000
-    defaultReflectionMode: 0
-    reflectionIntensity: 0.578
-    customReflectionTexture: {fileID: 0}
-  sun: {fileID: 1368739419}
---- !u!4 &1602962433
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1602962431}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6922,6 +6991,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 2e5710c3e81e0f44f81de929ce22420e, type: 3}
       propertyPath: m_Name
       value: Desert_Western_Ledge_Rock_Large_05_ulqtdhd_Low (3)
@@ -6971,10 +7044,87 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7829299345009104462}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1717876104 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
-  m_PrefabInstance: {fileID: 1842562174}
+--- !u!1001 &1725398608
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1926591714}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 35.483715
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 35.483715
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 35.483715
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -127.3
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 16.2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 121.3
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.32855374
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.0062958365
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.9240657
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.19523165
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 21.405
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -220.508
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -7.198
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
+      propertyPath: m_Name
+      value: Desert_Western_Slope_Mud_Erosion_03_vepocat_Low (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
+--- !u!4 &1725398609 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3f51cdc33680cf94f96a4ea7a745c179, type: 3}
+  m_PrefabInstance: {fileID: 1725398608}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1736994421
 PrefabInstance:
@@ -7113,14 +7263,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1804208722}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -378, y: -23, z: -799}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 794022878}
   - {fileID: 1379774831}
-  m_Father: {fileID: 1166710138}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1813035794
 PrefabInstance:
@@ -7181,6 +7331,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 8a3859c706ef5a04aad5eb77c7524377, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8a3859c706ef5a04aad5eb77c7524377, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 8a3859c706ef5a04aad5eb77c7524377, type: 3}
       propertyPath: m_Name
@@ -7259,6 +7413,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: caa96e62eb9be4543bc283ee39c36fd1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -0.302
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: caa96e62eb9be4543bc283ee39c36fd1, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: caa96e62eb9be4543bc283ee39c36fd1, type: 3}
       propertyPath: m_Name
@@ -7420,6 +7578,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 1.8
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
       propertyPath: m_Name
       value: Desert_Western_Ledge_Rock_Small_02_ulbdbeq_Low (4)
@@ -7434,20 +7596,25 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1842562178}
+      addedObject: {fileID: 1842562177}
   m_SourcePrefab: {fileID: 100100000, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
 --- !u!4 &1842562175 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
   m_PrefabInstance: {fileID: 1842562174}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &1842562178
+--- !u!1 &1842562176 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
+  m_PrefabInstance: {fileID: 1842562174}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &1842562177
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1717876104}
+  m_GameObject: {fileID: 1842562176}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -7460,7 +7627,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 1
+  m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4638029339473428525, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
 --- !u!1001 &1870369334
@@ -7522,6 +7689,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 8a3859c706ef5a04aad5eb77c7524377, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8a3859c706ef5a04aad5eb77c7524377, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 8a3859c706ef5a04aad5eb77c7524377, type: 3}
       propertyPath: m_Name
@@ -7595,7 +7766,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 1
+  m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 356964781}
 --- !u!33 &1910491236
@@ -7773,7 +7944,7 @@ MeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1910491233}
   m_Enabled: 1
-  m_CastShadows: 1
+  m_CastShadows: 0
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
@@ -7797,7 +7968,7 @@ MeshRenderer:
   m_StaticBatchRoot: {fileID: 0}
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
+  m_ScaleInLightmap: 0.1
   m_ReceiveGI: 1
   m_PreserveUVs: 0
   m_IgnoreNormalsForChartDetection: 0
@@ -7869,7 +8040,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1926591713}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 66.1, y: 2.41, z: -21.83}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -7890,8 +8061,10 @@ Transform:
   - {fileID: 19327185}
   - {fileID: 28689949}
   - {fileID: 1229136804}
+  - {fileID: 1725398609}
   - {fileID: 1158279324}
   - {fileID: 603622497}
+  - {fileID: 654059089}
   - {fileID: 120674725}
   - {fileID: 1653299790}
   - {fileID: 1382302759}
@@ -7903,7 +8076,7 @@ Transform:
   - {fileID: 1407103226}
   - {fileID: 2140316595}
   - {fileID: 101032569}
-  m_Father: {fileID: 1166710138}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1965606827
 PrefabInstance:
@@ -7965,6 +8138,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -0.191
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 3dcfd320c2c709646ad5f7d3a01b61c2, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 3dcfd320c2c709646ad5f7d3a01b61c2, type: 3}
       propertyPath: m_Name
       value: Desert_Western_Cluster_Dirt_Small_01_ulbdbfg_Low
@@ -7983,33 +8160,96 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3dcfd320c2c709646ad5f7d3a01b61c2, type: 3}
   m_PrefabInstance: {fileID: 1965606827}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1998932541 stripped
+--- !u!1 &1976747751
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
-  m_PrefabInstance: {fileID: 1051541351}
-  m_PrefabAsset: {fileID: 0}
---- !u!64 &1998932544
-MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1998932541}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1976747753}
+  - component: {fileID: 1976747752}
+  m_Layer: 0
+  m_Name: ArenaEnvironment
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1976747752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1976747751}
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4638029339473428525, guid: b652a536d07b26c4c8d5aafb6ead5e35, type: 3}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62b85b15f57fece49b5085007c284163, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaEnvironment
+  settings:
+    skybox: {fileID: 2100000, guid: bba85dd593de08d4f8b347bff5ea97b5, type: 2}
+    ambientMode: 0
+    ambientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+    ambientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
+    ambientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+    ambientLight: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+    ambientIntensity: 0.64
+    ambientProbe:
+    - 0.04424946
+    - 0.017995909
+    - 0.0094896825
+    - 0.015274878
+    - 0.006790738
+    - 0.0037409265
+    - 0.0044530705
+    - -0.0030404972
+    - 0.0068349955
+    - 0.035816222
+    - 0.009212461
+    - 0.0045529855
+    - 0.0069664815
+    - 0.0029736385
+    - 0.0015634091
+    - 0.0030451475
+    - -0.002245363
+    - 0.0048876405
+    - 0.058538344
+    - 0.0050450917
+    - 0.0013060893
+    - 0.0030410397
+    - 0.0017233671
+    - 0.00031408863
+    - 0.002640714
+    - -0.0011218596
+    - 0.006395211
+    fog: 1
+    fogColor: {r: 0.5742993, g: 0.5263059, b: 0.7529412, a: 1}
+    fogMode: 1
+    fogDensity: 0.013
+    fogStartDistance: 300
+    fogEndDistance: 3000
+    defaultReflectionMode: 0
+    reflectionIntensity: 0.578
+    customReflectionTexture: {fileID: 0}
+  sun: {fileID: 1368739419}
+--- !u!4 &1976747753
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1976747751}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2011095979
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8497,6 +8737,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 89e14e2431daf5549becb84310841275, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 5.479
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 89e14e2431daf5549becb84310841275, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 89e14e2431daf5549becb84310841275, type: 3}
       propertyPath: m_Name
@@ -9274,10 +9518,16 @@ MonoBehaviour:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1166710138}
+  - {fileID: 1091194326}
+  - {fileID: 1277693943}
+  - {fileID: 852797209}
+  - {fileID: 1804208723}
+  - {fileID: 1926591714}
+  - {fileID: 1260657347}
+  - {fileID: 295716398}
   - {fileID: 1597535814}
   - {fileID: 1351595935564631599}
   - {fileID: 3633241399339930250}
   - {fileID: 3905095637429721473}
   - {fileID: 7829299345009104462}
-  - {fileID: 1602962433}
+  - {fileID: 1976747753}
