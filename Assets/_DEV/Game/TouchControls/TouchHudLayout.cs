@@ -65,6 +65,11 @@ public class TouchHudLayout : MonoBehaviour
         if (scaler != null && scaler.uiScaleMode == CanvasScaler.ScaleMode.ScaleWithScreenSize)
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
+        // The game draws under the camera cutout (no black bar, no status-bar gap); every screen's panels move into
+        // a safe-area container so none of them sits under it. Before RtlMirror runs (order -100), like the rest here.
+        var canvas = GetComponentInParent<Canvas>();
+        if (canvas != null) SafeAreaScreens.Install((RectTransform)canvas.rootCanvas.transform, transform);
+
         if (controlsGroup != null)
         {
             controlsGroup.alpha = 0f;
