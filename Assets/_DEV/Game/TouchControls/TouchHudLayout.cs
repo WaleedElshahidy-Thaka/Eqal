@@ -55,6 +55,14 @@ public class TouchHudLayout : MonoBehaviour
             gameObject.SetActive(false); // desktop: nothing here runs, the HUD stays exactly as built
             return;
         }
+        // Phones run from 4:3 tablets to 21:9. The canvas is built for 1920x1080 and its scaler matches width and
+        // height half-and-half, which on a 20:9 phone leaves only ~966 units of height (panels overlap) and on a
+        // 4:3 tablet only ~1660 units of width (How To Play is cut off). Expand always keeps at least 1920x1080
+        // units, so every screen fits; the extra room goes to the sides (wide phones) or top/bottom (tablets).
+        var scaler = GetComponentInParent<CanvasScaler>();
+        if (scaler != null && scaler.uiScaleMode == CanvasScaler.ScaleMode.ScaleWithScreenSize)
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+
         if (controlsGroup != null)
         {
             controlsGroup.alpha = 0f;
