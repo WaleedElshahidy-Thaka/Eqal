@@ -79847,56 +79847,6 @@ Transform:
   - {fileID: 1857416276}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2086990232
-GameObject:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2086990234}
-  - component: {fileID: 2086990233}
-  m_Layer: 0
-  m_Name: ProbeVolumePerSceneData
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2086990233
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2086990232}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a83d2f7ae04ab6f4f99b0d85377be998, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.ProbeVolumePerSceneData
-  serializedBakingSet: {fileID: 11400000, guid: 9f5caa8ba13099048a63b35fff9857ee, type: 2}
-  sceneGUID: 3cb5ed9ecc7c3124c81c697b6e89094e
-  obsoleteAsset: {fileID: 0}
-  obsoleteCellSharedDataAsset: {fileID: 0}
-  obsoleteCellSupportDataAsset: {fileID: 0}
-  obsoleteSerializedScenarios: []
---- !u!4 &2086990234
-Transform:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2086990232}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2088339409
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -80457,6 +80407,10 @@ PrefabInstance:
     - target: {fileID: 1002653257920743003, guid: 5755f9c8093f70447a56e034b993cded, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PauseUI, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1497853946606283017, guid: 5755f9c8093f70447a56e034b993cded, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.97117877
       objectReference: {fileID: 0}
     - target: {fileID: 2695099240401203184, guid: 5755f9c8093f70447a56e034b993cded, type: 3}
       propertyPath: m_Pivot.x
@@ -97306,7 +97260,6 @@ SceneRoots:
   - {fileID: 880910403}
   - {fileID: 1878135034}
   - {fileID: 1032512152}
-  - {fileID: 2086990234}
   - {fileID: 3203264418361566857}
   - {fileID: 1959758834}
   - {fileID: 5880155683147476114}

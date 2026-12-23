@@ -58,7 +58,8 @@ QualitySettings:
     terrainBillboardStart: 5
     terrainFadeLength: 5
     terrainMaxTrees: 0
-    excludedTargetPlatforms: []
+    excludedTargetPlatforms:
+    - Android
   - serializedVersion: 5
     name: Low
     pixelLightCount: 2
@@ -217,7 +218,8 @@ QualitySettings:
     terrainBillboardStart: 300
     terrainFadeLength: 20
     terrainMaxTrees: 2000
-    excludedTargetPlatforms: []
+    excludedTargetPlatforms:
+    - Android
   m_TextureMipmapLimitGroupNames: []
   m_PerPlatformDefaultQuality:
     Android: 2
