@@ -9,7 +9,7 @@ using UnityEngine.UI;
 //   - shows the controls only while the match HUD is up, and stops them while paused
 //   - draws the power-up slot into the POWER-UP button and hides the desktop power-up panel
 //   - hides the desktop DRIFT bar (all boost feedback is on the DRIFT button)
-//   - cuts the scoreboard to leader / second / you, and hides the event feed
+//   - shows the full scoreboard (or, with compactScoreboard on, only leader / second / you), and hides the event feed
 //   - nudges the streak panel left so the pause button has the top-right
 //   - excludes the controls from Android's back/navigation edge gestures during the round
 //
@@ -34,6 +34,8 @@ public class TouchHudLayout : MonoBehaviour
     [Header("Desktop HUD pieces moved or hidden on touch")]
     [SerializeField] GameObject driftMeterPanel;
     [SerializeField] RectTransform scoreboardPanel;
+    [Tooltip("Off: the full scoreboard, every player (as on desktop). On: leader, second and you only.")]
+    [SerializeField] bool compactScoreboard = false;
     [Tooltip("Scoreboard height with three rows (title + leader, second, you).")]
     [SerializeField, Min(0f)] float compactScoreboardHeight = 230f;
     [Tooltip("Hidden on touch; desktop keeps it.")]
@@ -70,7 +72,7 @@ public class TouchHudLayout : MonoBehaviour
         }
 
         // Positions first, before RtlMirror mirrors the HUD (see the class comment).
-        if (scoreboardPanel != null) CompactScoreboard();
+        if (compactScoreboard && scoreboardPanel != null) CompactScoreboard();
         HideEventFeed();
         if (streakPanel != null) streakPanel.anchoredPosition += streakPanelShift;
     }
@@ -79,7 +81,7 @@ public class TouchHudLayout : MonoBehaviour
     {
         if (inGameUI != null)
         {
-            inGameUI.SetCompactScoreboard(true);
+            inGameUI.SetCompactScoreboard(compactScoreboard);
             if (powerUpSlotRoot != null) inGameUI.UseTouchPowerUpSlot(powerUpSlotRoot, powerUpIcon, powerUpName, powerUpGroups);
         }
         HideDriftMeter();
