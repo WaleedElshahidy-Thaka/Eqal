@@ -78,8 +78,9 @@ public static class GameLaunch
         if (HasVolume) Volume = Mathf.Clamp01(v);
         AudioListener.volume = Volume;
 
-#if !UNITY_EDITOR
-        // Opened from its own folder, not from 01 Skills.
+#if UNITY_STANDALONE && !UNITY_EDITOR
+        // Opened from its own folder, not from 01 Skills. Desktop only: mobile builds have no 01 Skills launcher
+        // and start as a guest.
         if (string.IsNullOrEmpty(LobbyPath)) { Debug.LogWarning("[GameLaunch] Open Glow Tag from 01 Skills."); Application.Quit(); }
 #endif
     }
