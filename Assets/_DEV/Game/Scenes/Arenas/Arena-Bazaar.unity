@@ -1217,7 +1217,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.454, g: 0.71789986, b: 1, a: 1}
-  m_Intensity: 24
+  m_Intensity: 40.800003
   m_Range: 19.38
   m_SpotAngle: 111.74802
   m_InnerSpotAngle: 82.21785
@@ -3243,7 +3243,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.76600003, b: 0.76600003, a: 1}
-  m_Intensity: 3
+  m_Intensity: 5.1000004
   m_Range: 16.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -3741,6 +3741,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 7243702623886285572, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_B01 (3)
@@ -3784,6 +3788,10 @@ PrefabInstance:
     - target: {fileID: 8056127764463272382, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -9.106
+      objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4241,7 +4249,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 8
+  m_Intensity: 13.6
   m_Range: 26.7
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -5012,6 +5020,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 7243702623886285572, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_B01 (8)
@@ -5055,6 +5067,10 @@ PrefabInstance:
     - target: {fileID: 8056127764463272382, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -2.266
+      objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5241,7 +5257,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 9.43
+  m_Intensity: 16.031
   m_Range: 23.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -6256,7 +6272,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Intensity
-      value: 3
+      value: 5.1000004
       objectReference: {fileID: 0}
     - target: {fileID: 5124983128484355902, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6298,9 +6314,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6659,7 +6683,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 6.9
+  m_Intensity: 11.7300005
   m_Range: 10.55
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -7754,7 +7778,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 4
+  m_Intensity: 6.8
   m_Range: 16.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -8478,6 +8502,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 8.84
+      objectReference: {fileID: 0}
     - target: {fileID: 5124983128484355902, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_LocalPosition.x
       value: 26.311
@@ -8518,9 +8546,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (18)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9011,6 +9047,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 7243702623886285572, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_B01 (12)
@@ -9054,6 +9094,10 @@ PrefabInstance:
     - target: {fileID: 8056127764463272382, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -0.78
+      objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9772,7 +9816,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 4.3
+  m_Intensity: 7.3100004
   m_Range: 26.7
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -10513,7 +10557,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 3.4
+  m_Intensity: 5.78
   m_Range: 25.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -11866,7 +11910,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.81402355, g: 0.8752721, b: 0.972549, a: 1}
-  m_Intensity: 500
+  m_Intensity: 850
   m_Range: 24.7
   m_SpotAngle: 110.838806
   m_InnerSpotAngle: 54.38503
@@ -12440,7 +12484,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 5.3
+  m_Intensity: 9.01
   m_Range: 18.21
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -13532,7 +13576,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.7012579, b: 0.5518868, a: 1}
-  m_Intensity: 13.7
+  m_Intensity: 23.29
   m_Range: 33.7
   m_SpotAngle: 92.01575
   m_InnerSpotAngle: 56.84777
@@ -14305,7 +14349,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 3
+  m_Intensity: 5.1000004
   m_Range: 9.2
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -15831,7 +15875,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 0.6
+  m_Intensity: 1.0200001
   m_Range: 11.29
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -18410,7 +18454,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.81402355, g: 0.8752721, b: 0.972549, a: 1}
-  m_Intensity: 10
+  m_Intensity: 17
   m_Range: 17.3
   m_SpotAngle: 110.838806
   m_InnerSpotAngle: 54.38503
@@ -19013,7 +19057,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.81402355, g: 0.8752721, b: 0.972549, a: 1}
-  m_Intensity: 100
+  m_Intensity: 170
   m_Range: 24.7
   m_SpotAngle: 110.838806
   m_InnerSpotAngle: 54.38503
@@ -19253,6 +19297,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 7243702623886285572, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_B01 (10)
@@ -19296,6 +19344,10 @@ PrefabInstance:
     - target: {fileID: 8056127764463272382, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -4.611
+      objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19380,7 +19432,7 @@ Light:
   serializedVersion: 12
   m_Type: 3
   m_Color: {r: 1, g: 0.8414605, b: 0.759434, a: 1}
-  m_Intensity: 8
+  m_Intensity: 13.6
   m_Range: 21.93
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -19507,7 +19559,7 @@ Light:
   serializedVersion: 12
   m_Type: 3
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 100
+  m_Intensity: 170
   m_Range: 120
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -21117,6 +21169,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
     - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 8.84
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Lightmapping
       value: 1
       objectReference: {fileID: 0}
@@ -21161,12 +21217,20 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Lightmapping
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Lightmapping
@@ -21620,7 +21684,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.681, b: 0.681, a: 1}
-  m_Intensity: 5.9
+  m_Intensity: 10.030001
   m_Range: 26.2
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -24865,7 +24929,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.7012579, b: 0.5518868, a: 1}
-  m_Intensity: 3.1
+  m_Intensity: 5.27
   m_Range: 26.4
   m_SpotAngle: 87.31757
   m_InnerSpotAngle: 0
@@ -25111,6 +25175,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
     - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 8.84
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Lightmapping
       value: 1
       objectReference: {fileID: 0}
@@ -25155,12 +25223,20 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Lightmapping
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Lightmapping
@@ -25349,7 +25425,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.7882353, g: 1, b: 0.9674905, a: 1}
-  m_Intensity: 9.8
+  m_Intensity: 16.66
   m_Range: 23.2
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -28996,7 +29072,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.454, g: 0.71789986, b: 1, a: 1}
-  m_Intensity: 479.4
+  m_Intensity: 814.98004
   m_Range: 64.5
   m_SpotAngle: 26.074564
   m_InnerSpotAngle: 0
@@ -29058,6 +29134,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 8.84
+      objectReference: {fileID: 0}
     - target: {fileID: 5124983128484355902, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_LocalPosition.x
       value: -229.98
@@ -29098,9 +29178,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (12)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -30959,7 +31047,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.7730719, b: 0.1490196, a: 1}
-  m_Intensity: 1.5
+  m_Intensity: 2.5500002
   m_Range: 5.3
   m_SpotAngle: 24.225801
   m_InnerSpotAngle: 0
@@ -31686,7 +31774,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 12.9
+  m_Intensity: 21.93
   m_Range: 28.4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -32666,6 +32754,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 7243702623886285572, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_B01 (16)
@@ -32709,6 +32801,10 @@ PrefabInstance:
     - target: {fileID: 8056127764463272382, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 1.406
+      objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -33314,7 +33410,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.97897196, b: 0.97, a: 1}
-  m_Intensity: 6
+  m_Intensity: 10.200001
   m_Range: 23.86
   m_SpotAngle: 87.31757
   m_InnerSpotAngle: 0
@@ -35187,7 +35283,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.8117647, b: 0.7294118, a: 1}
-  m_Intensity: 62.2
+  m_Intensity: 105.740005
   m_Range: 16.2
   m_SpotAngle: 100.94009
   m_InnerSpotAngle: 44.543777
@@ -35890,7 +35986,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.719033, b: 0.624, a: 1}
-  m_Intensity: 34.1
+  m_Intensity: 57.969997
   m_Range: 29.3
   m_SpotAngle: 73.84462
   m_InnerSpotAngle: 0
@@ -37494,7 +37590,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 7.4
+  m_Intensity: 12.580001
   m_Range: 28.88
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -40112,7 +40208,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.482, g: 0.7013881, b: 1, a: 1}
-  m_Intensity: 13.8
+  m_Intensity: 23.460001
   m_Range: 23
   m_SpotAngle: 106.11023
   m_InnerSpotAngle: 59.666668
@@ -40914,7 +41010,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.9607843, g: 0.44374397, b: 0.1835098, a: 1}
-  m_Intensity: 52.4
+  m_Intensity: 89.08
   m_Range: 33.7
   m_SpotAngle: 106.580055
   m_InnerSpotAngle: 57.7874
@@ -41336,6 +41432,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 8.84
+      objectReference: {fileID: 0}
     - target: {fileID: 5124983128484355902, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_LocalPosition.x
       value: 26.83
@@ -41376,9 +41476,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (27)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -42054,7 +42162,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.8117647, b: 0.7294118, a: 1}
-  m_Intensity: 62.2
+  m_Intensity: 105.740005
   m_Range: 16.2
   m_SpotAngle: 100.94009
   m_InnerSpotAngle: 44.543777
@@ -42693,7 +42801,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.7012579, b: 0.5518868, a: 1}
-  m_Intensity: 6.36
+  m_Intensity: 10.812
   m_Range: 13.96
   m_SpotAngle: 87.31757
   m_InnerSpotAngle: 0
@@ -43072,7 +43180,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 2
+  m_Intensity: 3.4
   m_Range: 6.48
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -43199,7 +43307,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.81402355, g: 0.8752721, b: 0.972549, a: 1}
-  m_Intensity: 100
+  m_Intensity: 170
   m_Range: 24.7
   m_SpotAngle: 92.691345
   m_InnerSpotAngle: 71.70761
@@ -43326,7 +43434,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 1.9
+  m_Intensity: 3.23
   m_Range: 25.78
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -43453,7 +43561,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 30.3
+  m_Intensity: 51.51
   m_Range: 16.32
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -44018,7 +44126,7 @@ Light:
   serializedVersion: 12
   m_Type: 3
   m_Color: {r: 1, g: 0.4853109, b: 0.362, a: 1}
-  m_Intensity: 6
+  m_Intensity: 10.200001
   m_Range: 5.86
   m_SpotAngle: 93.92857
   m_InnerSpotAngle: 0
@@ -45720,7 +45828,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 5
+  m_Intensity: 8.5
   m_Range: 40
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -46351,7 +46459,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Intensity
-      value: 0.7
+      value: 1.19
       objectReference: {fileID: 0}
     - target: {fileID: 5124983128484355902, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_LocalPosition.x
@@ -46393,9 +46501,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (24)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -47249,7 +47365,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 6
+  m_Intensity: 10.200001
   m_Range: 13.66
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -48321,6 +48437,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 8.84
+      objectReference: {fileID: 0}
     - target: {fileID: 5124983128484355902, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_LocalPosition.x
       value: -311.69
@@ -48361,9 +48481,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -51046,7 +51174,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 2
+  m_Intensity: 3.4
   m_Range: 6.99
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -51676,7 +51804,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.482, g: 0.7013881, b: 1, a: 1}
-  m_Intensity: 212.6
+  m_Intensity: 361.42
   m_Range: 28.5
   m_SpotAngle: 78.39107
   m_InnerSpotAngle: 0
@@ -51830,7 +51958,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.24074075, b: 0, a: 1}
-  m_Intensity: 127.7
+  m_Intensity: 217.09
   m_Range: 90.7
   m_SpotAngle: 94.16098
   m_InnerSpotAngle: 0
@@ -53536,7 +53664,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 6.5
+  m_Intensity: 11.05
   m_Range: 8.06
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -54818,7 +54946,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 5.3
+  m_Intensity: 9.01
   m_Range: 18.21
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -57389,6 +57517,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 7243702623886285572, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_B01 (15)
@@ -57433,6 +57565,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -2.496
       objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -57451,6 +57587,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 8.84
+      objectReference: {fileID: 0}
     - target: {fileID: 5124983128484355902, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_LocalPosition.x
       value: -311.41
@@ -57491,9 +57631,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (10)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -57781,7 +57929,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.81402355, g: 0.8752721, b: 0.972549, a: 1}
-  m_Intensity: 5
+  m_Intensity: 8.5
   m_Range: 20.5
   m_SpotAngle: 110.838806
   m_InnerSpotAngle: 54.38503
@@ -62260,6 +62408,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 7243702623886285572, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_B01 (7)
@@ -62303,6 +62455,10 @@ PrefabInstance:
     - target: {fileID: 8056127764463272382, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 7.922
+      objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -63860,7 +64016,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.7417334, b: 0.702, a: 1}
-  m_Intensity: 1.6
+  m_Intensity: 2.72
   m_Range: 8.91
   m_SpotAngle: 69.146454
   m_InnerSpotAngle: 0
@@ -65110,7 +65266,7 @@ Light:
   serializedVersion: 12
   m_Type: 1
   m_Color: {r: 0.6933962, g: 0.95485073, b: 1, a: 1}
-  m_Intensity: 0.1
+  m_Intensity: 0.17
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -65749,7 +65905,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Intensity
-      value: 2
+      value: 3.4
       objectReference: {fileID: 0}
     - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_BounceIntensity
@@ -65796,12 +65952,20 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Lightmapping
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (16)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Lightmapping
@@ -65820,6 +65984,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 7243702623886285572, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_B01 (4)
@@ -65863,6 +66031,10 @@ PrefabInstance:
     - target: {fileID: 8056127764463272382, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -9.189
+      objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -66649,7 +66821,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 3
+  m_Intensity: 5.1000004
   m_Range: 9.56
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -66716,6 +66888,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 7243702623886285572, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_B01 (14)
@@ -66759,6 +66935,10 @@ PrefabInstance:
     - target: {fileID: 8056127764463272382, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -5.451
+      objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -66995,7 +67175,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.8117647, b: 0.7294118, a: 1}
-  m_Intensity: 62.2
+  m_Intensity: 105.740005
   m_Range: 16.2
   m_SpotAngle: 100.94009
   m_InnerSpotAngle: 44.543777
@@ -67122,7 +67302,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.32599998, g: 0.6517665, b: 1, a: 1}
-  m_Intensity: 165.3
+  m_Intensity: 281.01
   m_Range: 26.8
   m_SpotAngle: 84.49867
   m_InnerSpotAngle: 34.29659
@@ -67302,6 +67482,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 8.84
+      objectReference: {fileID: 0}
     - target: {fileID: 5124983128484355902, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_LocalPosition.x
       value: 25.05
@@ -67342,9 +67526,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (15)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -68789,7 +68981,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 4.3
+  m_Intensity: 7.3100004
   m_Range: 26.7
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -68989,7 +69181,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 3
+  m_Intensity: 5.1000004
   m_Range: 15.9
   m_SpotAngle: 121.149765
   m_InnerSpotAngle: 0
@@ -70004,6 +70196,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 7243702623886285572, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_B01 (1)
@@ -70047,6 +70243,10 @@ PrefabInstance:
     - target: {fileID: 8056127764463272382, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0.054
+      objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -70231,7 +70431,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 3
+  m_Intensity: 5.1000004
   m_Range: 18.21
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -70557,7 +70757,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Intensity
-      value: 2
+      value: 3.4
       objectReference: {fileID: 0}
     - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_BounceIntensity
@@ -70604,12 +70804,20 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Lightmapping
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (14)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Lightmapping
@@ -71142,7 +71350,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.482, g: 0.7013881, b: 1, a: 1}
-  m_Intensity: 49.6
+  m_Intensity: 84.32
   m_Range: 23
   m_SpotAngle: 74.63253
   m_InnerSpotAngle: 55.908142
@@ -71622,6 +71830,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 123
       objectReference: {fileID: 0}
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 5748330032381890939, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 123
@@ -71673,6 +71885,10 @@ PrefabInstance:
     - target: {fileID: 8056127764463272382, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -9.232
+      objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
       objectReference: {fileID: 0}
     - target: {fileID: 9189086345566436049, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_ReceiveGI
@@ -72199,7 +72415,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 2
+  m_Intensity: 3.4
   m_Range: 18.21
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -72426,7 +72642,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 5.3
+  m_Intensity: 9.01
   m_Range: 18.21
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -74210,7 +74426,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 0.4
+  m_Intensity: 0.68
   m_Range: 7.9
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -74871,7 +75087,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 12
+  m_Intensity: 20.400002
   m_Range: 14.67
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -77439,7 +77655,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 4.11
+  m_Intensity: 6.9870005
   m_Range: 12.7
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -77854,7 +78070,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 5.3
+  m_Intensity: 9.01
   m_Range: 15
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -79140,7 +79356,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 3
+  m_Intensity: 5.1000004
   m_Range: 16.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -79619,7 +79835,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 4
+  m_Intensity: 6.8
   m_Range: 11.9
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -80014,7 +80230,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 6
+  m_Intensity: 10.200001
   m_Range: 14.04
   m_SpotAngle: 121.149765
   m_InnerSpotAngle: 0
@@ -81585,7 +81801,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8733054, b: 0.702, a: 1}
-  m_Intensity: 2
+  m_Intensity: 3.4
   m_Range: 20.2
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -82121,7 +82337,7 @@ Light:
   serializedVersion: 12
   m_Type: 3
   m_Color: {r: 1, g: 0.9518954, b: 0.9098039, a: 1}
-  m_Intensity: 15
+  m_Intensity: 25.5
   m_Range: 21.2
   m_SpotAngle: 69.22157
   m_InnerSpotAngle: 34.368313
@@ -82600,7 +82816,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 24
+  m_Intensity: 40.800003
   m_Range: 19
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -85550,7 +85766,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.7074, b: 0.582, a: 1}
-  m_Intensity: 4
+  m_Intensity: 6.8
   m_Range: 19.8
   m_SpotAngle: 87.31757
   m_InnerSpotAngle: 0
@@ -85730,6 +85946,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 8.84
+      objectReference: {fileID: 0}
     - target: {fileID: 5124983128484355902, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_LocalPosition.x
       value: 26.23995
@@ -85770,9 +85990,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (23)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -86483,7 +86711,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.32599998, g: 0.6517665, b: 1, a: 1}
-  m_Intensity: 165.3
+  m_Intensity: 281.01
   m_Range: 23.6
   m_SpotAngle: 82.480774
   m_InnerSpotAngle: 0
@@ -91444,7 +91672,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 1
+  m_Intensity: 1.7
   m_Range: 11.2
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -91506,6 +91734,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 7243702623886285572, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_B01 (11)
@@ -91549,6 +91781,10 @@ PrefabInstance:
     - target: {fileID: 8056127764463272382, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -4.611
+      objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -94598,7 +94834,7 @@ Light:
   serializedVersion: 12
   m_Type: 3
   m_Color: {r: 1, g: 0.9111111, b: 0.84313726, a: 1}
-  m_Intensity: 0.1
+  m_Intensity: 0.17
   m_Range: 6.3
   m_SpotAngle: 69.22157
   m_InnerSpotAngle: 34.368313
@@ -95038,7 +95274,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 3
+  m_Intensity: 5.1000004
   m_Range: 16.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -95534,7 +95770,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.81402355, g: 0.8752721, b: 0.972549, a: 1}
-  m_Intensity: 10
+  m_Intensity: 17
   m_Range: 17.3
   m_SpotAngle: 110.838806
   m_InnerSpotAngle: 54.38503
@@ -96362,7 +96598,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 2
+  m_Intensity: 3.4
   m_Range: 8.02
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -97101,6 +97337,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 8.84
+      objectReference: {fileID: 0}
     - target: {fileID: 5124983128484355902, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_LocalPosition.x
       value: -108.36
@@ -97141,9 +97381,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -98023,7 +98271,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 9
+  m_Intensity: 15.3
   m_Range: 32.1
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -98566,7 +98814,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.44700003, g: 0.71385473, b: 1, a: 1}
-  m_Intensity: 565.2
+  m_Intensity: 960.84
   m_Range: 26.8
   m_SpotAngle: 61.75687
   m_InnerSpotAngle: 0
@@ -99217,6 +99465,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 123
       objectReference: {fileID: 0}
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 5748330032381890939, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 123
@@ -99268,6 +99520,10 @@ PrefabInstance:
     - target: {fileID: 8056127764463272382, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0.31
+      objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
       objectReference: {fileID: 0}
     - target: {fileID: 9189086345566436049, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_ReceiveGI
@@ -99492,7 +99748,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 3
+  m_Intensity: 5.1000004
   m_Range: 18.21
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -101420,7 +101676,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 10.4
+  m_Intensity: 17.68
   m_Range: 18.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -102178,7 +102434,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 5
+  m_Intensity: 8.5
   m_Range: 14.8
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -104224,6 +104480,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 7243702623886285572, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_B01
@@ -104267,6 +104527,10 @@ PrefabInstance:
     - target: {fileID: 8056127764463272382, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 1.933
+      objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -104354,7 +104618,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Intensity
-      value: 4
+      value: 6.8
       objectReference: {fileID: 0}
     - target: {fileID: 5124983128484355902, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_LocalPosition.x
@@ -104396,9 +104660,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -105045,7 +105317,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 2
+  m_Intensity: 3.4
   m_Range: 15.05
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -105614,6 +105886,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 8.84
+      objectReference: {fileID: 0}
     - target: {fileID: 5124983128484355902, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_LocalPosition.x
       value: -244.49326
@@ -105654,9 +105930,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -107926,7 +108210,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 2
+  m_Intensity: 3.4
   m_Range: 18.77
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -108070,6 +108354,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 123
       objectReference: {fileID: 0}
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 5748330032381890939, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 123
@@ -108133,6 +108421,10 @@ PrefabInstance:
     - target: {fileID: 8056127764463272382, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 6.091
+      objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
       objectReference: {fileID: 0}
     - target: {fileID: 9189086345566436049, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_ReceiveGI
@@ -108890,7 +109182,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.6136784, g: 0.7482549, b: 0.972549, a: 1}
-  m_Intensity: 100
+  m_Intensity: 170
   m_Range: 24.7
   m_SpotAngle: 110.838806
   m_InnerSpotAngle: 54.38503
@@ -109644,7 +109936,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 10
+  m_Intensity: 17
   m_Range: 20
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -109949,7 +110241,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 2000
+  m_Intensity: 3400
   m_Range: 133.85
   m_SpotAngle: 64.645164
   m_InnerSpotAngle: 0
@@ -110736,7 +111028,7 @@ Light:
   serializedVersion: 12
   m_Type: 3
   m_Color: {r: 1, g: 0.8117647, b: 0.7294118, a: 1}
-  m_Intensity: 10
+  m_Intensity: 17
   m_Range: 26.9
   m_SpotAngle: 93.92857
   m_InnerSpotAngle: 0
@@ -111026,7 +111318,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.7882353, g: 1, b: 0.9674905, a: 1}
-  m_Intensity: 19.4
+  m_Intensity: 32.98
   m_Range: 41.8
   m_SpotAngle: 121.00674
   m_InnerSpotAngle: 0
@@ -111153,7 +111445,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.81402355, g: 0.8752721, b: 0.972549, a: 1}
-  m_Intensity: 1000
+  m_Intensity: 1700
   m_Range: 29.3
   m_SpotAngle: 125.38248
   m_InnerSpotAngle: 57.79276
@@ -111280,7 +111572,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.8468675, b: 0.795, a: 1}
-  m_Intensity: 39.2
+  m_Intensity: 66.64
   m_Range: 29.3
   m_SpotAngle: 69.146454
   m_InnerSpotAngle: 0
@@ -111407,7 +111699,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 4
+  m_Intensity: 6.8
   m_Range: 16.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -112542,7 +112834,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 10
+  m_Intensity: 17
   m_Range: 8.83
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -114673,6 +114965,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 8.84
+      objectReference: {fileID: 0}
     - target: {fileID: 5124983128484355902, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_LocalPosition.x
       value: -312.38
@@ -114713,9 +115009,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -115310,7 +115614,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 2
+  m_Intensity: 3.4
   m_Range: 14.1
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -115990,7 +116294,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 750
+  m_Intensity: 1275
   m_Range: 69.08
   m_SpotAngle: 64.645164
   m_InnerSpotAngle: 0
@@ -118479,7 +118783,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.8117647, b: 0.7294118, a: 1}
-  m_Intensity: 15
+  m_Intensity: 25.5
   m_Range: 19.8
   m_SpotAngle: 94.30203
   m_InnerSpotAngle: 24.18038
@@ -119373,7 +119677,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.8468675, b: 0.795, a: 1}
-  m_Intensity: 61.8
+  m_Intensity: 105.060005
   m_Range: 34.6
   m_SpotAngle: 85.9561
   m_InnerSpotAngle: 50.428932
@@ -120232,7 +120536,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 3
+  m_Intensity: 5.1000004
   m_Range: 13.7
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -121071,7 +121375,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 5
+  m_Intensity: 8.5
   m_Range: 28.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -121896,7 +122200,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 5.3
+  m_Intensity: 9.01
   m_Range: 18.21
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -122491,7 +122795,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Intensity
-      value: 0.7
+      value: 1.19
       objectReference: {fileID: 0}
     - target: {fileID: 5124983128484355902, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_LocalPosition.x
@@ -122533,9 +122837,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -122620,7 +122932,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 2
+  m_Intensity: 3.4
   m_Range: 11.4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -124613,7 +124925,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 9.3
+  m_Intensity: 15.81
   m_Range: 13.98
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -124817,7 +125129,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.8160377, g: 0.9633616, b: 1, a: 1}
-  m_Intensity: 8
+  m_Intensity: 13.6
   m_Range: 10.3
   m_SpotAngle: 77.530914
   m_InnerSpotAngle: 0
@@ -125749,7 +126061,7 @@ Light:
   serializedVersion: 12
   m_Type: 3
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 25
+  m_Intensity: 42.5
   m_Range: 92.2
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -126737,7 +127049,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 1
+  m_Intensity: 1.7
   m_Range: 10.96
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -127496,7 +127808,7 @@ Light:
   serializedVersion: 12
   m_Type: 3
   m_Color: {r: 0.81402355, g: 0.8752721, b: 0.972549, a: 1}
-  m_Intensity: 30
+  m_Intensity: 51
   m_Range: 29.3
   m_SpotAngle: 125.38248
   m_InnerSpotAngle: 57.79276
@@ -128461,6 +128773,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 123
       objectReference: {fileID: 0}
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 5748330032381890939, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 123
@@ -128524,6 +128840,10 @@ PrefabInstance:
     - target: {fileID: 8056127764463272382, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0.321
+      objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
       objectReference: {fileID: 0}
     - target: {fileID: 9189086345566436049, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_ReceiveGI
@@ -131607,7 +131927,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 2
+  m_Intensity: 3.4
   m_Range: 10.31
   m_SpotAngle: 121.149765
   m_InnerSpotAngle: 0
@@ -132570,6 +132890,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 7243702623886285572, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_B01 (5)
@@ -132613,6 +132937,10 @@ PrefabInstance:
     - target: {fileID: 8056127764463272382, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -9.242
+      objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -135899,7 +136227,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.44700003, g: 0.71385473, b: 1, a: 1}
-  m_Intensity: 256.9
+  m_Intensity: 436.73
   m_Range: 25.4
   m_SpotAngle: 93.30195
   m_InnerSpotAngle: 0
@@ -136516,7 +136844,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.81402355, g: 0.8752721, b: 0.972549, a: 1}
-  m_Intensity: 10
+  m_Intensity: 17
   m_Range: 17.3
   m_SpotAngle: 110.838806
   m_InnerSpotAngle: 54.38503
@@ -137166,7 +137494,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.7730719, b: 0.1490196, a: 1}
-  m_Intensity: 1.5
+  m_Intensity: 2.5500002
   m_Range: 5.3
   m_SpotAngle: 24.225801
   m_InnerSpotAngle: 0
@@ -138110,7 +138438,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.7730719, b: 0.1490196, a: 1}
-  m_Intensity: 1.2
+  m_Intensity: 2.0400002
   m_Range: 4.79
   m_SpotAngle: 24.225801
   m_InnerSpotAngle: 0
@@ -139326,7 +139654,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.7730719, b: 0.1490196, a: 1}
-  m_Intensity: 1.5
+  m_Intensity: 2.5500002
   m_Range: 5.3
   m_SpotAngle: 24.225801
   m_InnerSpotAngle: 0
@@ -139806,7 +140134,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 750
+  m_Intensity: 1275
   m_Range: 69.08
   m_SpotAngle: 64.645164
   m_InnerSpotAngle: 0
@@ -143462,7 +143790,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 2
+  m_Intensity: 3.4
   m_Range: 26.7
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -143876,7 +144204,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.6136784, g: 0.7482549, b: 0.972549, a: 1}
-  m_Intensity: 200
+  m_Intensity: 340
   m_Range: 24.7
   m_SpotAngle: 110.838806
   m_InnerSpotAngle: 54.38503
@@ -145520,7 +145848,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.7882353, g: 1, b: 0.9674905, a: 1}
-  m_Intensity: 10
+  m_Intensity: 17
   m_Range: 23.2
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -145749,7 +146077,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.7882353, g: 1, b: 0.9674905, a: 1}
-  m_Intensity: 16.1
+  m_Intensity: 27.37
   m_Range: 41.8
   m_SpotAngle: 121.00674
   m_InnerSpotAngle: 0
@@ -146676,7 +147004,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.81402355, g: 0.8752721, b: 0.972549, a: 1}
-  m_Intensity: 100
+  m_Intensity: 170
   m_Range: 24.7
   m_SpotAngle: 110.838806
   m_InnerSpotAngle: 54.38503
@@ -148123,7 +148451,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 20
+  m_Intensity: 34
   m_Range: 18.63
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -150107,9 +150435,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -151646,7 +151982,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.7882353, g: 1, b: 0.9674905, a: 1}
-  m_Intensity: 11.2
+  m_Intensity: 19.04
   m_Range: 23.2
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -155030,7 +155366,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Intensity
-      value: 3.9
+      value: 6.63
       objectReference: {fileID: 0}
     - target: {fileID: 5124983128484355902, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_LocalPosition.x
@@ -155072,9 +155408,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -155248,7 +155592,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.18575685, g: 0.972549, b: 0.95858234, a: 1}
-  m_Intensity: 126
+  m_Intensity: 214.20001
   m_Range: 36.9
   m_SpotAngle: 109.935776
   m_InnerSpotAngle: 0
@@ -158429,7 +158773,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 25
+  m_Intensity: 42.5
   m_Range: 18.8
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -159348,7 +159692,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.7730719, b: 0.1490196, a: 1}
-  m_Intensity: 1.5
+  m_Intensity: 2.5500002
   m_Range: 5.3
   m_SpotAngle: 24.225801
   m_InnerSpotAngle: 0
@@ -160331,7 +160675,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 6.6
+  m_Intensity: 11.22
   m_Range: 18.96
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -160804,7 +161148,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.24074075, b: 0, a: 1}
-  m_Intensity: 127.7
+  m_Intensity: 217.09
   m_Range: 90.7
   m_SpotAngle: 94.16098
   m_InnerSpotAngle: 0
@@ -160936,7 +161280,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 3
+  m_Intensity: 5.1000004
   m_Range: 26.7
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -162395,7 +162739,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.7882353, g: 1, b: 0.9674905, a: 1}
-  m_Intensity: 90
+  m_Intensity: 153
   m_Range: 24.4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -162641,7 +162985,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.454, g: 0.71789986, b: 1, a: 1}
-  m_Intensity: 18.3
+  m_Intensity: 31.109999
   m_Range: 19.38
   m_SpotAngle: 111.74802
   m_InnerSpotAngle: 82.21785
@@ -164682,7 +165026,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 1.9
+  m_Intensity: 3.23
   m_Range: 16.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -165530,7 +165874,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.36567843, g: 0.972549, b: 0.9617762, a: 1}
-  m_Intensity: 96.2
+  m_Intensity: 163.54
   m_Range: 39.3
   m_SpotAngle: 67.68451
   m_InnerSpotAngle: 0
@@ -166024,7 +166368,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 2.62
+  m_Intensity: 4.454
   m_Range: 16.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -166585,7 +166929,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 203.1
+  m_Intensity: 345.27002
   m_Range: 55
   m_SpotAngle: 92.9556
   m_InnerSpotAngle: 23.939144
@@ -166647,6 +166991,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 7243702623886285572, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_B01 (2)
@@ -166690,6 +167038,10 @@ PrefabInstance:
     - target: {fileID: 8056127764463272382, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -3.523
+      objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -167031,7 +167383,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.81402355, g: 0.8752721, b: 0.972549, a: 1}
-  m_Intensity: 100
+  m_Intensity: 170
   m_Range: 24.7
   m_SpotAngle: 110.838806
   m_InnerSpotAngle: 54.38503
@@ -167625,7 +167977,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.454, g: 0.71789986, b: 1, a: 1}
-  m_Intensity: 856.4
+  m_Intensity: 1455.8801
   m_Range: 91.3
   m_SpotAngle: 31.603521
   m_InnerSpotAngle: 0
@@ -170050,7 +170402,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.7882353, g: 0.96611434, b: 1, a: 1}
-  m_Intensity: 2.54
+  m_Intensity: 4.318
   m_Range: 13.44
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -170352,7 +170704,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.8117647, b: 0.7294118, a: 1}
-  m_Intensity: 62.2
+  m_Intensity: 105.740005
   m_Range: 16.2
   m_SpotAngle: 91.866356
   m_InnerSpotAngle: 44.543777
@@ -170584,7 +170936,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.97897196, b: 0.97, a: 1}
-  m_Intensity: 52.5
+  m_Intensity: 89.25
   m_Range: 20.03
   m_SpotAngle: 58.65878
   m_InnerSpotAngle: 0
@@ -170984,7 +171336,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.7882353, g: 1, b: 0.9674905, a: 1}
-  m_Intensity: 30
+  m_Intensity: 51
   m_Range: 20.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -171356,7 +171708,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.7730719, b: 0.1490196, a: 1}
-  m_Intensity: 1.2
+  m_Intensity: 2.0400002
   m_Range: 4.79
   m_SpotAngle: 24.225801
   m_InnerSpotAngle: 0
@@ -172617,7 +172969,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 3
+  m_Intensity: 5.1000004
   m_Range: 9.62
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -172744,7 +173096,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.9607843, g: 0.7019608, b: 0.1843137, a: 1}
-  m_Intensity: 52.4
+  m_Intensity: 89.08
   m_Range: 33.7
   m_SpotAngle: 106.580055
   m_InnerSpotAngle: 57.7874
@@ -173085,7 +173437,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.7882353, g: 0.96611434, b: 1, a: 1}
-  m_Intensity: 5.17
+  m_Intensity: 8.7890005
   m_Range: 10.4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -177501,6 +177853,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 7243702623886285572, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_B01 (6)
@@ -177544,6 +177900,10 @@ PrefabInstance:
     - target: {fileID: 8056127764463272382, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -8.233
+      objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -178144,7 +178504,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.454, g: 0.71789986, b: 1, a: 1}
-  m_Intensity: 450
+  m_Intensity: 765
   m_Range: 51.54
   m_SpotAngle: 44.734795
   m_InnerSpotAngle: 0
@@ -182143,7 +182503,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 2.2
+  m_Intensity: 3.7400002
   m_Range: 14.04
   m_SpotAngle: 121.149765
   m_InnerSpotAngle: 0
@@ -182347,7 +182707,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.759, g: 0.9365461, b: 1, a: 1}
-  m_Intensity: 30.4
+  m_Intensity: 51.68
   m_Range: 14.2
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -182474,7 +182834,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 4
+  m_Intensity: 6.8
   m_Range: 16.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -183086,7 +183446,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 0.5
+  m_Intensity: 0.85
   m_Range: 14.8
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -184794,7 +185154,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.88134736, b: 0.7294118, a: 1}
-  m_Intensity: 26
+  m_Intensity: 44.2
   m_Range: 18.6
   m_SpotAngle: 121.149765
   m_InnerSpotAngle: 0
@@ -186720,7 +187080,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 5.3
+  m_Intensity: 9.01
   m_Range: 18.21
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -187288,7 +187648,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.7882353, g: 1, b: 0.9674905, a: 1}
-  m_Intensity: 40
+  m_Intensity: 68
   m_Range: 53.2
   m_SpotAngle: 95.022865
   m_InnerSpotAngle: 0
@@ -190018,7 +190378,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.7012579, b: 0.5518868, a: 1}
-  m_Intensity: 2.51
+  m_Intensity: 4.267
   m_Range: 19.4
   m_SpotAngle: 87.31757
   m_InnerSpotAngle: 0
@@ -193149,7 +193509,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 5.2
+  m_Intensity: 8.84
   m_Range: 12.93
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -193548,7 +193908,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Intensity
-      value: 0.7
+      value: 1.19
       objectReference: {fileID: 0}
     - target: {fileID: 5124983128484355902, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_LocalPosition.x
@@ -193590,9 +193950,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (26)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -194688,6 +195056,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 7243702623886285572, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_B01 (9)
@@ -194731,6 +195103,10 @@ PrefabInstance:
     - target: {fileID: 8056127764463272382, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 3.861
+      objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -197434,7 +197810,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.81402355, g: 0.8752721, b: 0.972549, a: 1}
-  m_Intensity: 100
+  m_Intensity: 170
   m_Range: 24.7
   m_SpotAngle: 110.838806
   m_InnerSpotAngle: 54.38503
@@ -198063,7 +198439,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 25
+  m_Intensity: 42.5
   m_Range: 28.4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -198712,7 +199088,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.97897196, b: 0.97, a: 1}
-  m_Intensity: 70.2
+  m_Intensity: 119.34
   m_Range: 28.7
   m_SpotAngle: 87.77336
   m_InnerSpotAngle: 0
@@ -198839,7 +199215,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.773, b: 0.773, a: 1}
-  m_Intensity: 3.09
+  m_Intensity: 5.253
   m_Range: 26.2
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -200220,7 +200596,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 6
+  m_Intensity: 10.200001
   m_Range: 20.2
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -200347,7 +200723,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.638, b: 0.638, a: 1}
-  m_Intensity: 202.7
+  m_Intensity: 344.59
   m_Range: 17.7
   m_SpotAngle: 74.59823
   m_InnerSpotAngle: 0
@@ -204760,7 +205136,7 @@ MonoBehaviour:
   priority: 2
   blendDistance: 0
   weight: 1
-  sharedProfile: {fileID: 11400000, guid: 59b91c3472b89ff4d8b7a741702e36c3, type: 2}
+  sharedProfile: {fileID: 11400000, guid: 10cd3c513833342f9a44e4a4a039092f, type: 2}
 --- !u!1001 &2004447948
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -205006,6 +205382,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 8.84
+      objectReference: {fileID: 0}
     - target: {fileID: 5124983128484355902, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_LocalPosition.x
       value: 26.8301
@@ -205046,9 +205426,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (28)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -206350,6 +206738,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 123
       objectReference: {fileID: 0}
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 5748330032381890939, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 123
@@ -206413,6 +206805,10 @@ PrefabInstance:
     - target: {fileID: 8056127764463272382, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0.864
+      objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
       objectReference: {fileID: 0}
     - target: {fileID: 9189086345566436049, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_ReceiveGI
@@ -206567,7 +206963,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 4
+  m_Intensity: 6.8
   m_Range: 16.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -210627,7 +211023,7 @@ Light:
   serializedVersion: 12
   m_Type: 3
   m_Color: {r: 0.81402355, g: 0.8752721, b: 0.972549, a: 1}
-  m_Intensity: 30
+  m_Intensity: 51
   m_Range: 29.3
   m_SpotAngle: 125.38248
   m_InnerSpotAngle: 57.79276
@@ -211879,7 +212275,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.24800003, g: 0.6104747, b: 1, a: 1}
-  m_Intensity: 108.7
+  m_Intensity: 184.79
   m_Range: 25.8
   m_SpotAngle: 116.916
   m_InnerSpotAngle: 32.887142
@@ -213637,7 +214033,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.88173914, b: 0.83, a: 1}
-  m_Intensity: 6
+  m_Intensity: 10.200001
   m_Range: 31.91
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -214180,6 +214576,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 8.84
+      objectReference: {fileID: 0}
     - target: {fileID: 5124983128484355902, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_LocalPosition.x
       value: -312.362
@@ -214220,9 +214620,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -214988,7 +215396,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.8117647, b: 0.7294118, a: 1}
-  m_Intensity: 62.2
+  m_Intensity: 105.740005
   m_Range: 16.2
   m_SpotAngle: 91.866356
   m_InnerSpotAngle: 44.543777
@@ -215064,7 +215472,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3703873297315119286, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Intensity
-      value: 0.7
+      value: 1.19
       objectReference: {fileID: 0}
     - target: {fileID: 5124983128484355902, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_LocalPosition.x
@@ -215106,9 +215514,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5390200501987174362, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 34
+      objectReference: {fileID: 0}
     - target: {fileID: 5500102048539886980, guid: b864f066a86284a43b868179422be138, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_A01 (25)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625843681612361722, guid: b864f066a86284a43b868179422be138, type: 3}
+      propertyPath: m_Intensity
+      value: 2.3630002
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -217247,7 +217663,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.81321, b: 0.7311321, a: 1}
-  m_Intensity: 112.8
+  m_Intensity: 191.76001
   m_Range: 13.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -217631,7 +218047,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 2
+  m_Intensity: 3.4
   m_Range: 11.35
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -219366,7 +219782,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8380058, b: 0.787, a: 1}
-  m_Intensity: 2.7
+  m_Intensity: 4.59
   m_Range: 23.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -219861,7 +220277,7 @@ Light:
   serializedVersion: 12
   m_Type: 3
   m_Color: {r: 1, g: 0.72187287, b: 0.3443396, a: 1}
-  m_Intensity: 100
+  m_Intensity: 170
   m_Range: 120
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -220691,6 +221107,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 242061637}
     m_Modifications:
+    - target: {fileID: 5033405506999553256, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 1.8019999
+      objectReference: {fileID: 0}
     - target: {fileID: 7243702623886285572, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_Name
       value: SM_Lantern_B01 (13)
@@ -220734,6 +221154,10 @@ PrefabInstance:
     - target: {fileID: 8056127764463272382, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 5.073
+      objectReference: {fileID: 0}
+    - target: {fileID: 9091965637840125668, guid: 1562f10abcfe9fe48b5203780c550b9d, type: 3}
+      propertyPath: m_Intensity
+      value: 3.7910001
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

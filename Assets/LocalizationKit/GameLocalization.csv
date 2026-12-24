@@ -135,3 +135,5 @@ host_left_resuming,Resuming in..,الاستئناف خلال..,draft,Host Left o
 host_left_count,{0},{0},draft,Host Left overlay: big countdown number,{0} = seconds (Arabic digits in Arabic)
 touch_brake,BRAKE,فرامل,draft,Android touch BRAKE button label (FD-11),
 touch_reverse,REVERSE,رجوع,draft,Android touch BRAKE button sub-label: holding it reverses (FD-11),
+map_sunken_court,SUNKEN COURT,الساحة الغائرة,draft,Matchmaking screen: map dropdown (English must match the dropdown option),
+map_bazaar,BAZAAR,البازار,draft,Matchmaking screen: map dropdown (English must match the dropdown option),
