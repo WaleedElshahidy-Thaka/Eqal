@@ -30,6 +30,7 @@ namespace Thaka.Graphics
         public int systemMemoryMB;
         public string operatingSystem;
         public bool onBattery;
+        public bool isMobile;
 
         public static HardwareProfile Read() => new()
         {
@@ -46,6 +47,7 @@ namespace Thaka.Graphics
             systemMemoryMB = SystemInfo.systemMemorySize,
             operatingSystem = SystemInfo.operatingSystem,
             onBattery = SystemInfo.batteryStatus == BatteryStatus.Discharging,
+            isMobile = Application.isMobilePlatform,
         };
 
         // Changes when the player swaps hardware or graphics API, so the GPU test runs again. Battery state is left out.
@@ -53,8 +55,11 @@ namespace Thaka.Graphics
             $"{gpuName}|{gpuVendorId}|{gpuDeviceId}|{graphicsApi}|{videoMemoryMB}|{cpuThreads}|{systemMemoryMB}";
 
         // Integrated GPUs report a small slice of shared memory as video memory, so that number means little for them.
+        // Every phone and tablet GPU shares the system memory.
         public bool IsIntegratedGpu()
         {
+            if (isMobile)
+                return true;
             string name = gpuName ?? "";
             if (gpuVendorId == IntelVendor)
                 return !DedicatedIntel.IsMatch(name);
@@ -67,6 +72,6 @@ namespace Thaka.Graphics
 
         public override string ToString() =>
             $"{gpuName} ({graphicsApi}, {videoMemoryMB} MB{(IsIntegratedGpu() ? ", integrated" : "")}), " +
-            $"{cpuName} ({cpuThreads} threads), {systemMemoryMB} MB RAM{(onBattery ? ", on battery" : "")}";
+            $"{cpuName} ({cpuThreads} threads), {systemMemoryMB} MB RAM{(onBattery && !isMobile ? ", on battery" : "")}";
     }
 }

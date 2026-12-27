@@ -22,11 +22,11 @@ namespace Thaka.Graphics
             if (!hardware.IsIntegratedGpu() && hardware.videoMemoryMB > 0)
                 Cap(ref score, ref limitedBy, LogScale(hardware.videoMemoryMB, settings.videoMemoryForZeroMB, settings.videoMemoryForFullMB), "video memory");
             if (hardware.systemMemoryMB > 0)
-                Cap(ref score, ref limitedBy, LogScale(hardware.systemMemoryMB, settings.systemMemoryForZeroMB, settings.systemMemoryForFullMB), "system memory");
+                Cap(ref score, ref limitedBy, SystemMemoryScore(hardware, settings), "system memory");
             if (hardware.cpuThreads > 0)
                 Cap(ref score, ref limitedBy, LinearScale(hardware.cpuThreads, settings.cpuThreadsForZero, settings.cpuThreadsForFull), "CPU threads");
 
-            if (hardware.onBattery && settings.onBatteryPenalty > 0f)
+            if (hardware.onBattery && !hardware.isMobile && settings.onBatteryPenalty > 0f)
             {
                 score = Mathf.Max(0f, score - settings.onBatteryPenalty);
                 limitedBy += ", on battery";
@@ -71,7 +71,16 @@ namespace Thaka.Graphics
             if (gpuTestPasses > 0f)
             {
                 limitedBy = "GPU speed";
-                return LogScale(gpuTestPasses, settings.passesForZero, settings.passesForFull);
+                return hardware.isMobile
+                    ? LogScale(gpuTestPasses, settings.mobilePassesForZero, settings.mobilePassesForFull)
+                    : LogScale(gpuTestPasses, settings.passesForZero, settings.passesForFull);
+            }
+
+            // A phone's video memory number says nothing about its GPU, but the memory a phone ships with follows its class.
+            if (hardware.isMobile)
+            {
+                limitedBy = "phone GPU (from memory)";
+                return SystemMemoryScore(hardware, settings);
             }
 
             // Without the test, video memory is the best single hint of GPU speed, nudged by what the GPU supports.
@@ -89,6 +98,10 @@ namespace Thaka.Graphics
             }
             return score;
         }
+
+        static float SystemMemoryScore(HardwareProfile hardware, ThakaGraphicsSettings settings) => hardware.isMobile
+            ? LogScale(hardware.systemMemoryMB, settings.mobileSystemMemoryForZeroMB, settings.mobileSystemMemoryForFullMB)
+            : LogScale(hardware.systemMemoryMB, settings.systemMemoryForZeroMB, settings.systemMemoryForFullMB);
 
         static void Cap(ref float score, ref string limitedBy, float cap, string reason)
         {

@@ -1,13 +1,14 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
 namespace Thaka.Graphics
 {
     // The cuts a quality level can't hold: unlit materials, no realtime point/spot lights, fewer particles, no skybox
-    // or fog. Each preset sets its own; they're applied to scene objects while that preset is active and undone when
+    // or fog, no shadows from small objects. Each preset sets its own; they're applied to scene objects while that preset is active and undone when
     // the player leaves it, so one build serves strong and weak machines. Assets are never touched.
     public static class PresetCuts
     {
@@ -110,7 +111,10 @@ namespace Thaka.Graphics
             foreach (var renderer in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
             {
                 if (handled.Add(renderer))
+                {
                     SwapMaterials(renderer);
+                    DropSmallShadow(renderer);
+                }
             }
             foreach (var light in Object.FindObjectsByType<Light>(FindObjectsSortMode.None))
             {
@@ -168,6 +172,23 @@ namespace Thaka.Graphics
                 }
                 if (restored)
                     renderer.sharedMaterials = now;
+            });
+        }
+
+        static void DropSmallShadow(Renderer renderer)
+        {
+            var mode = renderer.shadowCastingMode;
+            if (active.noShadowsBelowSize <= 0f || mode == ShadowCastingMode.Off || mode == ShadowCastingMode.ShadowsOnly)
+                return;
+            // Local bounds, because a disabled renderer's world bounds are empty.
+            float size = Vector3.Scale(renderer.localBounds.size, renderer.transform.lossyScale).magnitude;
+            if (size >= active.noShadowsBelowSize)
+                return;
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            Remember(renderer, () =>
+            {
+                if (renderer.shadowCastingMode == ShadowCastingMode.Off)
+                    renderer.shadowCastingMode = mode;
             });
         }
 

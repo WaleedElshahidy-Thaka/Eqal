@@ -22,6 +22,7 @@ namespace Thaka.Graphics.Editor
             settings.textureMipmapLimit = Mathf.Clamp(Int(quality, l + "globalTextureMipmapLimit", 0), 0, 3);
             settings.anisotropicFiltering = (AnisotropicFiltering)Int(quality, l + "anisotropicTextures", (int)AnisotropicFiltering.Enable);
             settings.lodBias = Float(quality, l + "lodBias", 1f);
+            settings.meshLodThreshold = Float(quality, l + "meshLodThreshold", 1f);
             settings.shadows = shadowQuality != ShadowQuality.Disable;
             settings.softShadows = shadowQuality == ShadowQuality.All;
             settings.shadowResolution = ShadowResolutionSize((ShadowResolution)Int(quality, l + "shadowResolution", (int)ShadowResolution.High));
@@ -51,6 +52,7 @@ namespace Thaka.Graphics.Editor
             settings.additionalLightShadows = Bool(urp, "m_AdditionalLightShadowsSupported", true);
             settings.additionalLightShadowAtlas = PresetSettings.PowerOfTwo(Int(urp, "m_AdditionalLightsShadowmapResolution", 2048));
             settings.postProcessing = AnyRendererHasPostProcessing(urp);
+            settings.gpuResidentDrawer = Int(urp, "m_GPUResidentDrawerMode", 0) == 1;
         }
 
         // Post-processing is on when a renderer keeps its post-process data; one that has none already renders without it.

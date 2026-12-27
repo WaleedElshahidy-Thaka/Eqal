@@ -82,7 +82,7 @@ namespace Thaka.Graphics.Editor
         void CreatePresetsSection(VisualElement box)
         {
             box.Add(Text("Replaces the quality levels with Very Low, Low, Medium and High, each a copy of the base level changed by its " +
-                         $"settings below. Medium starts with the base level's own values. Commit {PresetGenerator.GeneratedFolder}."));
+                         $"settings below. Medium starts with the base level's own values, without SSAO, with at most 2 shadow cascades and with the GPU Resident Drawer. Commit {PresetGenerator.GeneratedFolder}."));
             presetStatus = Bold("");
             box.Add(presetStatus);
 

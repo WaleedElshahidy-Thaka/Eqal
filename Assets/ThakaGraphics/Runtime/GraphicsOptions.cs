@@ -13,6 +13,7 @@ namespace Thaka.Graphics
         const string SaveKey = "Thaka.Graphics.Options";
         // 2: Very Low was added below Low, so saved presets from Low up moved one index.
         const int SaveVersion = 2;
+        const string PresetArgument = "--graphics=";
 
         [Serializable]
         struct Values : IEquatable<Values>
@@ -323,7 +324,28 @@ namespace Thaka.Graphics
                     Debug.LogWarning($"[Thaka Graphics] Ignored unreadable saved settings: {e.Message}");
                 }
             }
+            if (TryReadPresetArgument(out var preset) && preset != applied.preset)
+            {
+                applied.preset = preset;
+                Save();
+            }
             pending = applied;
+        }
+
+        // A launcher can pick the preset with --graphics=Auto|VeryLow|Low|Medium|High, which becomes the player's choice.
+        // Any other value keeps the saved one.
+        static bool TryReadPresetArgument(out GraphicsPreset preset)
+        {
+            preset = default;
+            foreach (string arg in Environment.GetCommandLineArgs())
+            {
+                if (!arg.StartsWith(PresetArgument, StringComparison.OrdinalIgnoreCase))
+                    continue;
+                string name = arg.Substring(PresetArgument.Length);
+                // Enum.TryParse also takes numbers, which aren't part of the argument.
+                return !int.TryParse(name, out _) && Enum.TryParse(name, true, out preset) && Enum.IsDefined(typeof(GraphicsPreset), preset);
+            }
+            return false;
         }
 
         static Values Defaults() => new()

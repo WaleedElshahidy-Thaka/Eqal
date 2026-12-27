@@ -43,13 +43,18 @@ namespace Thaka.Graphics.Editor
                 p.Set("m_AdditionalLightsShadowResolutionTierHigh", Mathf.Max(128, lightAtlas / 2));
             }
 
+            // Older URP versions have no GPU Resident Drawer; that only matters to a preset that wants it.
+            if (s.gpuResidentDrawer || p.Has("m_GPUResidentDrawerMode"))
+                p.Set("m_GPUResidentDrawerMode", s.gpuResidentDrawer ? 1 : 0);
+
             if (s.otherQuality == QualityExtremes.Lowest)
                 Lowest(p);
             else if (s.otherQuality == QualityExtremes.Highest)
                 Highest(p, s);
 
-            if (s.ChangesRenderer)
-                CopyRenderers(p, suffix, s, context);
+            CopyRenderers(p, suffix, s, context);
+            if (s.gpuResidentDrawer)
+                WarnIfNotForwardPlus(p, preset);
 
             p.Apply();
             EditorUtility.SetDirty(pipeline);
@@ -95,7 +100,7 @@ namespace Thaka.Graphics.Editor
             p.Set("m_ColorGradingLutSize", 64);
         }
 
-        // A preset that changes its renderers gets its own copies; the others share the base level's.
+        // A renderer this preset changes gets its own copy; the others are shared with the base level.
         static void CopyRenderers(PropertyEditor p, string suffix, PresetSettings s, PresetContext context)
         {
             var copied = new Dictionary<Object, Object>();
@@ -109,7 +114,7 @@ namespace Thaka.Graphics.Editor
             {
                 var element = renderers.GetArrayElementAtIndex(i);
                 var renderer = element.objectReferenceValue;
-                if (renderer == null)
+                if (renderer == null || !s.ChangesRenderer && !ChangesAnyFeature(renderer, s))
                     continue;
                 if (!copied.TryGetValue(renderer, out var copy))
                 {
@@ -126,7 +131,9 @@ namespace Thaka.Graphics.Editor
             var p = new PropertyEditor(renderer, context);
             if (s.otherQuality == QualityExtremes.Lowest && renderer.GetType().Name == "UniversalRendererData")
             {
-                p.Set("m_RenderingMode", 0); // Forward
+                // The GPU Resident Drawer needs Forward+.
+                if (!s.gpuResidentDrawer)
+                    p.Set("m_RenderingMode", 0); // Forward
                 p.Set("m_DepthPrimingMode", 0);
                 p.Set("m_IntermediateTextureMode", 0); // Auto
                 p.Set("m_ShadowTransparentReceive", false);
@@ -136,15 +143,25 @@ namespace Thaka.Graphics.Editor
                 p.Set("postProcessData", (Object)null);
 
             var features = p.SerializedObject.FindProperty("m_RendererFeatures");
-            if (s.disableRenderFeatures && features != null)
+            if (features != null)
             {
                 for (int i = 0; i < features.arraySize; i++)
                 {
                     var feature = features.GetArrayElementAtIndex(i).objectReferenceValue;
-                    if (feature == null)
+                    if (feature == null || !s.ChangesFeature(feature.GetType().Name))
                         continue;
                     var f = new PropertyEditor(feature, context);
-                    f.Set("m_Active", false);
+                    if (s.disableRenderFeatures || s.ssao == SsaoMode.Off)
+                    {
+                        f.Set("m_Active", false);
+                    }
+                    else
+                    {
+                        // After the opaque objects it reads the depth already rendered instead of drawing the scene again first.
+                        f.Set("m_Settings.AfterOpaque", true);
+                        f.Set("m_Settings.Source", 0); // Depth
+                        f.Set("m_Settings.Downsample", true);
+                    }
                     f.Apply();
                     EditorUtility.SetDirty(feature);
                 }
@@ -152,6 +169,32 @@ namespace Thaka.Graphics.Editor
 
             p.Apply();
             EditorUtility.SetDirty(renderer);
+        }
+
+        static void WarnIfNotForwardPlus(PropertyEditor p, GraphicsPreset preset)
+        {
+            var renderers = p.SerializedObject.FindProperty("m_RendererDataList");
+            for (int i = 0; renderers != null && i < renderers.arraySize; i++)
+            {
+                var renderer = renderers.GetArrayElementAtIndex(i).objectReferenceValue;
+                var mode = renderer != null ? new SerializedObject(renderer).FindProperty("m_RenderingMode") : null;
+                // 2 = Forward+, 3 = Deferred+.
+                if (mode != null && mode.intValue != 2 && mode.intValue != 3)
+                    Debug.LogWarning($"[Thaka Graphics] {GraphicsPresets.NameOf(preset)}: the GPU Resident Drawer only works with Forward+, " +
+                                     $"and {renderer.name} uses another rendering path, so it does nothing there.", renderer);
+            }
+        }
+
+        static bool ChangesAnyFeature(Object renderer, PresetSettings s)
+        {
+            var features = new SerializedObject(renderer).FindProperty("m_RendererFeatures");
+            for (int i = 0; features != null && i < features.arraySize; i++)
+            {
+                var feature = features.GetArrayElementAtIndex(i).objectReferenceValue;
+                if (feature != null && s.ChangesFeature(feature.GetType().Name) && new SerializedObject(feature).FindProperty("m_Active")?.boolValue == true)
+                    return true;
+            }
+            return false;
         }
 
         static T CopyAsset<T>(T source, string suffix, PresetContext context) where T : Object

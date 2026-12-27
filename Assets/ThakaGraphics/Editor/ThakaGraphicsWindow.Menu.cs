@@ -138,7 +138,7 @@ namespace Thaka.Graphics.Editor
             if (menu.preset == null) menu.preset = Pick(dropdowns, "preset", "quality", "graphics");
             if (menu.resolution == null) menu.resolution = Pick(dropdowns, "resolution");
             if (menu.displayMode == null) menu.displayMode = Pick(dropdowns, "display", "fullscreen", "full screen", "mode", "window");
-            if (menu.fpsLimit == null) menu.fpsLimit = Pick(dropdowns, "FPS", "frame");
+            if (menu.fpsLimit == null) menu.fpsLimit = Pick(dropdowns, "fps", "frame");
             if (menu.apply == null) menu.apply = Pick(buttons, "apply", "save", "confirm", "ok");
             if (menu.cancel == null) menu.cancel = Pick(buttons, "cancel", "discard", "revert", "undo");
             if (menu.resetToDefaults == null) menu.resetToDefaults = Pick(buttons, "reset", "default");

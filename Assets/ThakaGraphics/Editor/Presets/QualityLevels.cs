@@ -119,6 +119,9 @@ namespace Thaka.Graphics.Editor
             p.Set(l + "globalTextureMipmapLimit", s.textureMipmapLimit);
             p.Set(l + "anisotropicTextures", (int)s.anisotropicFiltering);
             p.Set(l + "lodBias", s.lodBias);
+            // Mesh LOD came in Unity 6.2; older versions just don't have it.
+            if (p.Has(l + "meshLodThreshold"))
+                p.Set(l + "meshLodThreshold", s.meshLodThreshold);
 
             if (s.otherQuality == QualityExtremes.Lowest)
             {

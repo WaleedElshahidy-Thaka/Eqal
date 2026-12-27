@@ -54,7 +54,17 @@ namespace Thaka.Graphics
         public int systemMemoryForFullMB = 12288;
         public int cpuThreadsForZero = 1;
         public int cpuThreadsForFull = 8;
+        [Tooltip("Laptops only: phones and tablets are always on battery.")]
         [Range(0f, 1f)] public float onBatteryPenalty = 0.1f;
+
+        [Header("Phones and tablets")]
+        [Tooltip("GPU test passes per frame that score 0 on a phone or tablet, whose GPUs are far slower than a PC's.")]
+        public float mobilePassesForZero = 0.03f;
+        [Tooltip("GPU test passes per frame that score 1 on a phone or tablet.")]
+        public float mobilePassesForFull = 3f;
+        [Tooltip("Phones report a bit less than they're sold with (8 GB shows as about 7.5).")]
+        public int mobileSystemMemoryForZeroMB = 2048;
+        public int mobileSystemMemoryForFullMB = 8192;
 
         [Header("Frame-rate watcher (Auto only)")]
         [Tooltip("Lower the preset when the game runs too slowly.")]

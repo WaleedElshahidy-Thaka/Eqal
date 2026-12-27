@@ -34,7 +34,7 @@ QualitySettings:
     adaptiveVsyncExtraA: 0
     adaptiveVsyncExtraB: 0
     lodBias: 0.3
-    meshLodThreshold: 1
+    meshLodThreshold: 4
     maximumLODLevel: 0
     enableLODCrossFade: 0
     streamingMipmapsActive: 0
@@ -48,7 +48,7 @@ QualitySettings:
     asyncUploadBufferSize: 16
     asyncUploadPersistentBuffer: 1
     resolutionScalingFixedDPIFactor: 1
-    customRenderPipeline: {fileID: 11400000, guid: 24168e9445baf2044ab765e75d5cb42b, type: 2}
+    customRenderPipeline: {fileID: 11400000, guid: 0334e213c2ccecd4eb7ec0b1a441be3b, type: 2}
     terrainQualityOverrides: 255
     terrainPixelError: 200
     terrainDetailDensityScale: 0
@@ -58,8 +58,7 @@ QualitySettings:
     terrainBillboardStart: 5
     terrainFadeLength: 5
     terrainMaxTrees: 0
-    excludedTargetPlatforms:
-    - Android
+    excludedTargetPlatforms: []
   - serializedVersion: 5
     name: Low
     pixelLightCount: 2
@@ -88,7 +87,7 @@ QualitySettings:
     adaptiveVsyncExtraA: 0
     adaptiveVsyncExtraB: 0
     lodBias: 0.7
-    meshLodThreshold: 1
+    meshLodThreshold: 2
     maximumLODLevel: 0
     enableLODCrossFade: 1
     streamingMipmapsActive: 0
@@ -102,7 +101,7 @@ QualitySettings:
     asyncUploadBufferSize: 16
     asyncUploadPersistentBuffer: 1
     resolutionScalingFixedDPIFactor: 1
-    customRenderPipeline: {fileID: 11400000, guid: b839bbe405e363f49bbee67440f0a1fc, type: 2}
+    customRenderPipeline: {fileID: 11400000, guid: 8666277befed74143847f26affd62d6b, type: 2}
     terrainQualityOverrides: 0
     terrainPixelError: 1
     terrainDetailDensityScale: 1
@@ -140,9 +139,9 @@ QualitySettings:
     realtimeGICPUUsage: 100
     adaptiveVsyncExtraA: 0
     adaptiveVsyncExtraB: 0
-    lodBias: 0.5
+    lodBias: 2
     meshLodThreshold: 2
-    maximumLODLevel: 6
+    maximumLODLevel: 0
     enableLODCrossFade: 1
     streamingMipmapsActive: 0
     streamingMipmapsAddAllCameras: 1
@@ -155,7 +154,7 @@ QualitySettings:
     asyncUploadBufferSize: 16
     asyncUploadPersistentBuffer: 1
     resolutionScalingFixedDPIFactor: 1
-    customRenderPipeline: {fileID: 11400000, guid: a647c0b0555683d4e98537b17725ca13, type: 2}
+    customRenderPipeline: {fileID: 11400000, guid: e8631e5151c1fa34ead64edd45f7a5a2, type: 2}
     terrainQualityOverrides: 0
     terrainPixelError: 1
     terrainDetailDensityScale: 1
@@ -194,7 +193,7 @@ QualitySettings:
     adaptiveVsyncExtraA: 0
     adaptiveVsyncExtraB: 0
     lodBias: 2
-    meshLodThreshold: 1
+    meshLodThreshold: 0.5
     maximumLODLevel: 0
     enableLODCrossFade: 1
     streamingMipmapsActive: 0
@@ -208,7 +207,7 @@ QualitySettings:
     asyncUploadBufferSize: 16
     asyncUploadPersistentBuffer: 1
     resolutionScalingFixedDPIFactor: 1
-    customRenderPipeline: {fileID: 11400000, guid: 6e6a312978f54884ca1630c68c423734, type: 2}
+    customRenderPipeline: {fileID: 11400000, guid: acdb8a8635e4d544fb1886b34d061eda, type: 2}
     terrainQualityOverrides: 255
     terrainPixelError: 1
     terrainDetailDensityScale: 1
@@ -218,8 +217,7 @@ QualitySettings:
     terrainBillboardStart: 300
     terrainFadeLength: 20
     terrainMaxTrees: 2000
-    excludedTargetPlatforms:
-    - Android
+    excludedTargetPlatforms: []
   m_TextureMipmapLimitGroupNames: []
   m_PerPlatformDefaultQuality:
     Android: 2

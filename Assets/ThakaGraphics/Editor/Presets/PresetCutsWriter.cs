@@ -28,6 +28,7 @@ namespace Thaka.Graphics.Editor
                     particleCountScale = s.particleCountScale,
                     skyboxToSolidColor = s.skyboxToSolidColor,
                     fogOff = s.fogOff,
+                    noShadowsBelowSize = s.noShadowsBelowSize,
                 });
             }
 

@@ -223,14 +223,15 @@ svg .tick { stroke: var(--text); stroke-width: 2; }
       <ul>
         <li>Render scale 0.7, half-res textures</li>
         <li>Hard shadows 1024, 30 m, 1 cascade; 2 lights per object</li>
-        <li>No HDR, MSAA or opaque texture; post-processing kept</li>
-        <li>Runtime: 50% particles</li>
+        <li>No HDR, MSAA, SSAO or opaque texture; post-processing kept</li>
+        <li>GPU Resident Drawer; Mesh LOD threshold 2</li>
+        <li>Runtime: 50% particles; objects under 0.5 m cast no shadows</li>
       </ul>
     </div>
     <div class="preset p-med">
       <h3>Medium</h3>
       <ul>
-        <li>Starts with the base level's own values (Standalone default unless set)</li>
+        <li>Starts with the base level's own values (Standalone default unless set), but without SSAO, with at most 2 shadow cascades and with the GPU Resident Drawer</li>
         <li>Tunable like the others; <b>Read from base level</b> resets it</li>
         <li>Default on every platform</li>
       </ul>
@@ -238,31 +239,34 @@ svg .tick { stroke: var(--text); stroke-width: 2; }
     <div class="preset p-high">
       <h3>High</h3>
       <ul>
-        <li>MSAA 4×, 64-bit HDR</li>
+        <li>MSAA 4×, 64-bit HDR; SSAO kept if the renderer has it</li>
         <li>4096 shadows, 4 soft cascades, 150 m</li>
         <li>8 lights per object with shadows</li>
-        <li>16× anisotropic, longer LOD and terrain</li>
+        <li>16× anisotropic, longer LOD and terrain, Mesh LOD threshold 0.5</li>
+        <li>GPU Resident Drawer</li>
       </ul>
     </div>
   </div>
   <p>Every preset has the same settings in the window, saved in <code>ProjectSettings/ThakaGraphicsPresets.json</code>:</p>
   <div class="table-wrap"><table>
     <tr><th>Group</th><th>Settings</th></tr>
-    <tr><td>Rendering</td><td>Render scale, MSAA, HDR, texture resolution, anisotropic filtering, LOD bias</td></tr>
+    <tr><td>Rendering</td><td>Render scale, MSAA, HDR, texture resolution, anisotropic filtering, LOD bias, Mesh LOD threshold, GPU Resident Drawer</td></tr>
     <tr><td>Shadows</td><td>On/off, soft, resolution, distance, cascades</td></tr>
     <tr><td>Lights</td><td>Additional lights (off, per pixel, per vertex), lights per object, their shadows and atlas</td></tr>
-    <tr><td>Renderer (URP)</td><td>Post-processing; toggles: <b>disable render features</b>, <b>disable depth texture</b>, disable opaque texture</td></tr>
-    <tr><td>Runtime cuts</td><td>Toggles: <b>unlit materials</b>, <b>skybox to solid color</b>, no point/spot lights, fog off; particle count</td></tr>
+    <tr><td>Renderer (URP)</td><td>Post-processing, SSAO (off, cheap, unchanged); toggles: <b>disable render features</b>, <b>disable depth texture</b>, disable opaque texture</td></tr>
+    <tr><td>Runtime cuts</td><td>Toggles: <b>unlit materials</b>, <b>skybox to solid color</b>, no point/spot lights, fog off; particle count; no shadows below a size</td></tr>
     <tr><td>Other</td><td>Terrain and other quality settings: unchanged, lowest or highest</td></tr>
   </table></div>
-  <p><b>Reset to defaults</b> under each preset restores the values above. A preset that changes its renderer (post-processing or render features) gets its own renderer copy; the others share the base renderer.</p>
+  <p><b>Reset to defaults</b> under each preset restores the values above. A preset that changes its renderer (post-processing, SSAO or render features) gets its own renderer copy; the others share the base renderer.</p>
+  <p>SSAO is on in High only: its depth-normals pass draws every opaque object a second time, so turning it off cuts about a third of the draw calls and triangles. More shadow cascades also redraw the shadow casters, so Medium keeps at most 2. <b>Cheap</b> SSAO keeps the effect for almost nothing: half resolution, after the opaque objects, from depth only.</p>
+  <p>The <b>GPU Resident Drawer</b> draws repeated meshes as GPU instances, so far fewer draw calls. It needs Forward+, and Generate sets <b>Graphics &gt; BatchRendererGroup Variants</b> to <b>Keep All</b> (Revert puts it back; commit <code>GraphicsSettings.asset</code>). Builds then compile more shader variants, so the first build after it takes longer; later builds reuse the shader cache. The <b>Mesh LOD threshold</b> (Unity 6.2+) picks simpler Mesh LODs sooner above 1; only models imported with <b>Generate Mesh LODs</b> have them. <b>No shadows below</b> turns off shadow casting on objects smaller than that many meters while the preset is active.</p>
 </section>
 
 <section id="auto">
   <h2>Auto</h2>
   <div class="two">
     <div class="card"><h3>1 · Measure</h3>GPU test (&lt;1 s, cached per hardware), video memory, RAM, CPU threads, battery.</div>
-    <div class="card"><h3>2 · Score 0–1</h3>GPU test sets it; memory and CPU can only lower it. Battery −0.1.</div>
+    <div class="card"><h3>2 · Score 0–1</h3>GPU test sets it; memory and CPU can only lower it. Battery −0.1 (laptops only). Phones and tablets use their own GPU test and memory scales, and their video memory is ignored.</div>
   </div>
   <figure>
     <svg viewBox="0 0 900 150" role="img" aria-label="Score bar from 0 to 1 split by three cutoffs into Very Low, Low, Medium and High. Example score 0.61 is Medium.">
@@ -293,7 +297,7 @@ svg .tick { stroke: var(--text); stroke-width: 2; }
   <ol class="steps">
     <li>Import <code>ThakaGraphics.unitypackage</code>.</li>
     <li><b>Tools › Thaka Graphics › Graphics Settings Window › Generate presets</b>.</li>
-    <li>Commit <code>Assets/ThakaGraphics_Generated/</code> and <code>ProjectSettings/QualitySettings.asset</code>.</li>
+    <li>Commit <code>Assets/ThakaGraphics_Generated/</code>, <code>ProjectSettings/QualitySettings.asset</code> and <code>ProjectSettings/GraphicsSettings.asset</code>.</li>
     <li>Optional: <b>Create settings asset</b> to tune FPS choices, cutoffs, watcher.</li>
     <li>Link your own menu in the window's <b>Menu UI</b> section, add <code>Samples/GraphicsMenu/GraphicsMenu.prefab</code>, or bind your UI to <code>GraphicsOptions</code>.</li>
   </ol>
@@ -306,6 +310,8 @@ svg .tick { stroke: var(--text); stroke-width: 2; }
     <li>Remove code that sets the quality level, <code>vSyncCount</code>, <code>targetFrameRate</code> or resolution. Two systems fight.</li>
     <li>Point the menu at <code>GraphicsOptions</code>; keep your UI and labels.</li>
     <li>Old saved "High" now means the top preset. Old choices reset once.</li>
+    <li>Updating from the four-preset version without SSAO, GPU Resident Drawer, Mesh LOD and small-object shadow settings: <b>Regenerate</b>, then commit <code>ProjectSettings/GraphicsSettings.asset</code> too. Saved preset settings keep their values, and the new settings start at their defaults (SSAO only in High, the GPU Resident Drawer on Low, Medium and High). Medium's shadow cascades are only lowered to 2 when Medium is read from the base level again.</li>
+    <li>The GPU Resident Drawer skips objects that use a <code>MaterialPropertyBlock</code> or a per-object render callback (they draw as before), and does nothing on a renderer that isn't Forward+ (Generate warns). Turn it off on every preset to avoid the longer first build.</li>
     <li>Updating from the three-preset version: <b>Regenerate</b>. The old Low settings become Very Low, and players' saved presets keep their meaning.</li>
   </ul>
 <pre><code>using Thaka.Graphics;
@@ -389,6 +395,8 @@ applyButton.onClick.AddListener(GraphicsOptions.Apply);</code></pre>
     <tr><td><code>minimumResolutionHeight</code></td><td>720</td></tr>
     <tr><td><code>levelCutoffs</code></td><td>empty (even split). Otherwise one score per level above the lowest, in order: where Low, Medium and High start</td></tr>
     <tr><td><code>runGpuTest</code> · <code>passesForZero</code> · <code>passesForFull</code></td><td>on · 0.25 · 25</td></tr>
+    <tr><td><code>mobilePassesForZero</code> · <code>mobilePassesForFull</code></td><td>0.03 · 3</td></tr>
+    <tr><td><code>mobileSystemMemoryForZeroMB</code> · <code>mobileSystemMemoryForFullMB</code></td><td>2048 · 8192</td></tr>
     <tr><td><code>gpuOverrides</code></td><td>empty</td></tr>
     <tr><td><code>watchFrameRate</code> · <code>targetFps</code> · <code>watchMinutes</code></td><td>on · 60 · 10</td></tr>
     <tr><td><code>checkSeconds</code> · <code>slowChecksToLower</code> · <code>slowFpsFraction</code></td><td>5 · 3 · 0.85</td></tr>
@@ -418,6 +426,7 @@ Assets/ThakaGraphics_Generated/   commit
   Resources/                      runtime cuts
 ProjectSettings/
   QualitySettings.asset           Very Low, Low, Medium, High
+  GraphicsSettings.asset          BatchRendererGroup Variants: Keep All
   ThakaGraphicsPresets.json       preset options</code></pre>
     </div>
     <div class="card">
@@ -435,9 +444,10 @@ ProjectSettings/
   <h2>Notes</h2>
   <ul>
     <li>VSync is always off; the FPS limit is reapplied after every preset change.</li>
-    <li>Mobile: Unlimited = screen refresh rate. Calibrate on phones before trusting Auto.</li>
+    <li>Mobile: Unlimited = screen refresh rate. Phone scales are estimates: the log line <code>[Thaka Graphics] … GPU test N passes</code> from each test phone shows where to set them.</li>
     <li>In <code>Thaka.*</code> namespaces write <code>UnityEngine.Graphics</code>.</li>
     <li>Generate saves the project. Discard materials that Play-mode scripts changed.</li>
+    <li>Launchers can pass <code>--graphics=Auto|VeryLow|Low|Medium|High</code> (the enum names, any case). It becomes the saved preset; any other value keeps the player's choice.</li>
     <li>Nothing runs in batch mode or on servers.</li>
     <li>Next: UPM package from git (<code>Packages/com.thaka.graphics</code>, <code>Samples~</code>).</li>
   </ul>

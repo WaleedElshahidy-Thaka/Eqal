@@ -10,10 +10,14 @@ namespace Thaka.Graphics.Editor
 
     public enum QualityExtremes { Unchanged, Lowest, Highest }
 
+    public enum SsaoMode { Off, Cheap, Unchanged }
+
     // What one preset means for this project. Every preset has the same settings, so each is tuned the same way.
     [Serializable]
     public class PresetSettings
     {
+        public const string SsaoFeature = "ScreenSpaceAmbientOcclusion";
+
         [Header("Rendering")]
         [Tooltip("URP only. Below 1 renders fewer pixels; above 1 is supersampling (expensive).")]
         [Range(0.1f, 2f)] public float renderScale = 1f;
@@ -25,6 +29,11 @@ namespace Thaka.Graphics.Editor
         public AnisotropicFiltering anisotropicFiltering = AnisotropicFiltering.Enable;
         [Tooltip("Below 1 switches to cheaper LODs sooner.")]
         public float lodBias = 1f;
+        [Tooltip("Unity 6.2+. Above 1 switches to simpler Mesh LODs sooner. Only models imported with Generate Mesh LODs have them.")]
+        [Min(0f)] public float meshLodThreshold = 1f;
+        [Tooltip("URP with Forward+ only. Draws repeated meshes as GPU instances, so far fewer draw calls. " +
+                 "Generate sets Graphics > BatchRendererGroup Variants to Keep All, which makes builds compile more shaders.")]
+        public bool gpuResidentDrawer;
 
         [Header("Shadows")]
         public bool shadows = true;
@@ -44,6 +53,9 @@ namespace Thaka.Graphics.Editor
         [Header("Renderer (URP)")]
         [Tooltip("Off removes post-processing from every camera.")]
         public bool postProcessing = true;
+        [Tooltip("The renderers' SSAO feature. Cheap runs it at half resolution after the opaque objects, from depth only, " +
+                 "so it doesn't draw the scene again. Unchanged keeps the base level's.")]
+        public SsaoMode ssao = SsaoMode.Unchanged;
         [Tooltip("Turns off every renderer feature (SSAO, decals, custom passes).")]
         public bool disableRenderFeatures;
         [Tooltip("Cameras set to require it themselves, and features that need it, still render it.")]
@@ -59,6 +71,8 @@ namespace Thaka.Graphics.Editor
         public bool disablePointAndSpotLights;
         public bool fogOff;
         [Range(0.05f, 1f)] public float particleCountScale = 1f;
+        [Tooltip("Objects smaller than this many meters across stop casting shadows. 0 = off.")]
+        [Min(0f)] public float noShadowsBelowSize;
 
         [Header("Other")]
         [Tooltip("Terrain detail, tree and basemap distances. Unchanged keeps the base level's.")]
@@ -66,9 +80,11 @@ namespace Thaka.Graphics.Editor
         [Tooltip("Skin weights, soft particles, realtime reflection probes, LOD cross-fade, light cookies, lens flares, color grading, upscaling filter. Unchanged keeps the base level's.")]
         public QualityExtremes otherQuality = QualityExtremes.Unchanged;
 
-        public bool HasRuntimeCuts => unlitMaterials || skyboxToSolidColor || disablePointAndSpotLights || fogOff || particleCountScale < 1f;
+        public bool HasRuntimeCuts => unlitMaterials || skyboxToSolidColor || disablePointAndSpotLights || fogOff || particleCountScale < 1f || noShadowsBelowSize > 0f;
 
         public bool ChangesRenderer => !postProcessing || disableRenderFeatures || otherQuality == QualityExtremes.Lowest;
+
+        public bool ChangesFeature(string featureType) => disableRenderFeatures || ssao != SsaoMode.Unchanged && featureType == SsaoFeature;
 
         public static int PowerOfTwo(int size) => Mathf.Clamp(Mathf.ClosestPowerOfTwo(size), 256, 8192);
 
@@ -77,11 +93,21 @@ namespace Thaka.Graphics.Editor
             GraphicsPreset.VeryLow => VeryLowDefaults(),
             GraphicsPreset.Low => LowDefaults(),
             GraphicsPreset.High => HighDefaults(),
-            // Medium's defaults are the base level's own values; see BaseLevelReader.
+            // Medium's defaults come from the base level; see MediumDefaults.
             _ => new PresetSettings(),
         };
 
-        // The cheapest rendering possible.
+        // The base level's own values, without the two that cost the most draw calls for the least to see: SSAO's
+        // depth-normals pass draws every opaque object again, and every shadow cascade draws the shadow casters again.
+        public static PresetSettings MediumDefaults(PresetSettings baseLevel)
+        {
+            baseLevel.ssao = SsaoMode.Off;
+            baseLevel.shadowCascades = Mathf.Min(baseLevel.shadowCascades, 2);
+            baseLevel.gpuResidentDrawer = true;
+            return baseLevel;
+        }
+
+        // The cheapest rendering possible. The GPU Resident Drawer stays off: this preset renders with plain Forward.
         static PresetSettings VeryLowDefaults() => new()
         {
             renderScale = 0.25f,
@@ -90,6 +116,8 @@ namespace Thaka.Graphics.Editor
             textureMipmapLimit = 2,
             anisotropicFiltering = AnisotropicFiltering.Disable,
             lodBias = 0.3f,
+            meshLodThreshold = 4f,
+            gpuResidentDrawer = false,
             shadows = false,
             softShadows = false,
             shadowResolution = 256,
@@ -100,6 +128,7 @@ namespace Thaka.Graphics.Editor
             additionalLightShadows = false,
             additionalLightShadowAtlas = 256,
             postProcessing = false,
+            ssao = SsaoMode.Off,
             disableRenderFeatures = true,
             disableDepthTexture = true,
             disableOpaqueTexture = true,
@@ -108,6 +137,7 @@ namespace Thaka.Graphics.Editor
             disablePointAndSpotLights = true,
             fogOff = true,
             particleCountScale = 0.25f,
+            noShadowsBelowSize = 0f,
             terrain = QualityExtremes.Lowest,
             otherQuality = QualityExtremes.Lowest,
         };
@@ -121,6 +151,8 @@ namespace Thaka.Graphics.Editor
             textureMipmapLimit = 1,
             anisotropicFiltering = AnisotropicFiltering.Disable,
             lodBias = 0.7f,
+            meshLodThreshold = 2f,
+            gpuResidentDrawer = true,
             shadows = true,
             softShadows = false,
             shadowResolution = 1024,
@@ -131,6 +163,7 @@ namespace Thaka.Graphics.Editor
             additionalLightShadows = false,
             additionalLightShadowAtlas = 512,
             postProcessing = true,
+            ssao = SsaoMode.Off,
             disableRenderFeatures = false,
             disableDepthTexture = false,
             disableOpaqueTexture = true,
@@ -139,6 +172,7 @@ namespace Thaka.Graphics.Editor
             disablePointAndSpotLights = false,
             fogOff = false,
             particleCountScale = 0.5f,
+            noShadowsBelowSize = 0.5f,
             terrain = QualityExtremes.Unchanged,
             otherQuality = QualityExtremes.Unchanged,
         };
@@ -152,6 +186,8 @@ namespace Thaka.Graphics.Editor
             textureMipmapLimit = 0,
             anisotropicFiltering = AnisotropicFiltering.ForceEnable,
             lodBias = 2f,
+            meshLodThreshold = 0.5f,
+            gpuResidentDrawer = true,
             shadows = true,
             softShadows = true,
             shadowResolution = 4096,
@@ -162,6 +198,7 @@ namespace Thaka.Graphics.Editor
             additionalLightShadows = true,
             additionalLightShadowAtlas = 4096,
             postProcessing = true,
+            ssao = SsaoMode.Unchanged,
             terrain = QualityExtremes.Highest,
             otherQuality = QualityExtremes.Highest,
         };

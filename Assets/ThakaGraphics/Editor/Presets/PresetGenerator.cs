@@ -50,6 +50,9 @@ namespace Thaka.Graphics.Editor
             record.baseLevel = baseName;
             record.configJson = JsonUtility.ToJson(config);
             record.qualitySettings = QualityLevels.Snapshot();
+            bool residentDrawer = kind == PipelineKind.Universal && Enumerable.Range(0, GraphicsPresets.LevelNames.Length).Any(i => config.For((GraphicsPreset)i).gpuResidentDrawer);
+            if (residentDrawer)
+                record.brgStripping = BrgStripping;
             AssetDatabase.CreateAsset(record, RecordPath);
             AssetDatabase.SaveAssets();
 
@@ -60,6 +63,10 @@ namespace Thaka.Graphics.Editor
                 var pipelines = new RenderPipelineAsset[GraphicsPresets.LevelNames.Length];
                 for (int i = 0; i < pipelines.Length && kind == PipelineKind.Universal; i++)
                     pipelines[i] = UrpPresets.Create(basePipeline, (GraphicsPreset)i, context);
+
+                // The GPU Resident Drawer draws with BatchRendererGroup shader variants, which builds strip by default.
+                if (residentDrawer)
+                    BrgStripping = KeepAllBrgVariants;
 
                 EditorUtility.DisplayProgressBar("Thaka Graphics", "Quality levels", 0.3f);
                 QualityLevels.ReplaceWithPresets(baseIndex, pipelines, context);
@@ -73,7 +80,8 @@ namespace Thaka.Graphics.Editor
                 AssetDatabase.SaveAssets();
             }
 
-            Debug.Log($"[Thaka Graphics] Generated {string.Join(", ", GraphicsPresets.LevelNames)} from \"{baseName}\". Commit {GeneratedFolder}.");
+            Debug.Log($"[Thaka Graphics] Generated {string.Join(", ", GraphicsPresets.LevelNames)} from \"{baseName}\". Commit {GeneratedFolder}" +
+                      (residentDrawer ? " and ProjectSettings/GraphicsSettings.asset (BatchRendererGroup Variants: Keep All, for the GPU Resident Drawer)." : "."));
             WarnAboutCutoffs();
             return true;
         }
@@ -84,9 +92,28 @@ namespace Thaka.Graphics.Editor
             if (record == null || EditorApplication.isPlayingOrWillChangePlaymode)
                 return;
             QualityLevels.Restore(record.qualitySettings);
+            if (record.brgStripping >= 0)
+                BrgStripping = record.brgStripping;
             AssetDatabase.SaveAssets();
             AssetDatabase.DeleteAsset(GeneratedFolder);
             Debug.Log($"[Thaka Graphics] Reverted: the quality levels are back to {string.Join(", ", QualitySettings.names)}.");
+        }
+
+        const string GraphicsSettingsPath = "ProjectSettings/GraphicsSettings.asset";
+        const int KeepAllBrgVariants = 2;
+
+        static int BrgStripping
+        {
+            get => new SerializedObject(SerializedValue.LoadSettings(GraphicsSettingsPath)).FindProperty("m_BrgStripping")?.intValue ?? -1;
+            set
+            {
+                var settings = new SerializedObject(SerializedValue.LoadSettings(GraphicsSettingsPath));
+                var property = settings.FindProperty("m_BrgStripping");
+                if (property == null || value < 0)
+                    return;
+                property.intValue = value;
+                settings.ApplyModifiedPropertiesWithoutUndo();
+            }
         }
 
         static void WarnAboutCutoffs()

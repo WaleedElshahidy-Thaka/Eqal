@@ -23,6 +23,8 @@ namespace Thaka.Graphics.Editor
         public void Set(string path, bool value) => SetText(path, value ? "1" : "0");
         public void Set(string path, Object value) => SetText(path, SerializedValue.ObjectToString(value));
 
+        public bool Has(string path) => SerializedObject.FindProperty(path) != null;
+
         public float GetFloat(string path, float fallback)
         {
             var property = SerializedObject.FindProperty(path);

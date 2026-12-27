@@ -26,8 +26,10 @@ namespace Thaka.Graphics
             [Range(0.05f, 1f)] public float particleCountScale = 1f;
             public bool skyboxToSolidColor;
             public bool fogOff;
+            [Tooltip("Objects smaller than this many meters across stop casting shadows. 0 = off.")]
+            [Min(0f)] public float noShadowsBelowSize;
 
-            public bool HasCuts => unlitMaterials || disablePointAndSpotLights || particleCountScale < 1f || skyboxToSolidColor || fogOff;
+            public bool HasCuts => unlitMaterials || disablePointAndSpotLights || particleCountScale < 1f || skyboxToSolidColor || fogOff || noShadowsBelowSize > 0f;
         }
 
         // Shared by every level that uses unlit materials.

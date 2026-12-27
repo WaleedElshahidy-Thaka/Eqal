@@ -26,6 +26,7 @@ namespace Thaka.Graphics
             LoweredForFrameRate = loweredForFrameRate;
         }
 
-        public override string ToString() => $"{LevelName} (score {Score:0.00}, limited by {LimitedBy})";
+        public override string ToString() =>
+            $"{LevelName} (score {Score:0.00}, limited by {LimitedBy}, GPU test {(GpuTestPasses > 0f ? $"{GpuTestPasses:0.00} passes" : "didn't run")})";
     }
 }

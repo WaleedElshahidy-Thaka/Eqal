@@ -28,12 +28,10 @@ namespace Thaka.Graphics.Editor
             _ => throw new ArgumentOutOfRangeException(nameof(preset)),
         };
 
-        // Medium goes back to the base level's own values, the others to the package's defaults.
+        // Medium goes back to the base level's values (see MediumDefaults), the others to the package's defaults.
         public void ResetToDefaults(GraphicsPreset preset)
         {
-            var defaults = preset == GraphicsPreset.Medium
-                ? BaseLevelReader.Read(QualityLevels.FindBase(baseLevel))
-                : PresetSettings.DefaultsFor(preset);
+            var defaults = DefaultsOf(preset);
             switch (preset)
             {
                 case GraphicsPreset.VeryLow: veryLow = defaults; break;
@@ -54,8 +52,29 @@ namespace Thaka.Graphics.Editor
                 config.ResetToDefaults(GraphicsPreset.Medium);
             if (json != null && !json.Contains("\"veryLow\""))
                 OldConfig.MoveInto(json, config);
+            if (json != null && !json.Contains("\"ssao\""))
+                config.UseDefaultsForNewSettings();
             return config;
         }
+
+        // Configs saved before SSAO, the GPU Resident Drawer, Mesh LOD and small-object shadows were settings get their defaults.
+        void UseDefaultsForNewSettings()
+        {
+            for (int i = 0; i < GraphicsPresets.LevelNames.Length; i++)
+            {
+                var preset = (GraphicsPreset)i;
+                var defaults = DefaultsOf(preset);
+                var s = For(preset);
+                s.ssao = defaults.ssao;
+                s.gpuResidentDrawer = defaults.gpuResidentDrawer;
+                s.meshLodThreshold = defaults.meshLodThreshold;
+                s.noShadowsBelowSize = defaults.noShadowsBelowSize;
+            }
+        }
+
+        PresetSettings DefaultsOf(GraphicsPreset preset) => preset == GraphicsPreset.Medium
+            ? PresetSettings.MediumDefaults(BaseLevelReader.Read(QualityLevels.FindBase(baseLevel)))
+            : PresetSettings.DefaultsFor(preset);
 
         public void Save() => File.WriteAllText(SavePath, JsonUtility.ToJson(this, true));
 

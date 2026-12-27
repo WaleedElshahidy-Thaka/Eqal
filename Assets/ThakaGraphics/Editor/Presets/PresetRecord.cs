@@ -10,6 +10,8 @@ namespace Thaka.Graphics.Editor
         public string generatedAt;
         public string baseLevel;
         public string configJson;
+        // Graphics > BatchRendererGroup Variants before Generate, or -1 when Generate left it alone.
+        public int brgStripping = -1;
         public List<SavedProperty> qualitySettings = new List<SavedProperty>();
     }
 
