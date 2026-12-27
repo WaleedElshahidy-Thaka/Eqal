@@ -33,6 +33,9 @@ public class PlayerMatchState : NetworkBehaviour, IAfterHostMigration
     // The arena this player's machine has loaded (MatchmakingSessionState.ArenaIndex, 1-based; 0 = none).
     // The host waits for every player before starting the match. Appended - keep it last.
     [Networked] public int LoadedArena { get; set; }
+    // FD-12: the maps this player picked on the World Map - one bit per ArenaManager index (0 = none sent).
+    // Sent when the search starts; the host counts them at TriggerStart. Appended - keep it last.
+    [Networked] public int MapPicks { get; set; }
 
 
     public bool IsFound => IsSearching && FoundTick != 0;
@@ -130,6 +133,14 @@ public class PlayerMatchState : NetworkBehaviour, IAfterHostMigration
     public void RPC_SetDisplayName(string name)
     {
         DisplayName = name;
+    }
+
+    // Sent with the search (FusionActiveQuickMatchSession.SetSearching). Can't change while searching:
+    // the World Map is locked then.
+    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
+    public void RPC_SetMapPicks(int picks)
+    {
+        MapPicks = picks;
     }
 
     // Sent by ArenaManager once the match's arena scene is loaded on this machine.

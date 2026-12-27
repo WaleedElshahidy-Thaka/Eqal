@@ -31,7 +31,8 @@ public class ArenaManager : MonoBehaviour
              "so only append - never reorder or remove.")]
     [SerializeField] ArenaEntry[] arenas = new ArenaEntry[0];
 
-    [Tooltip("The arena every match uses until map voting exists (FD-12 Phase C replaces this).")]
+    [Tooltip("Played when no seated player sent map picks (e.g. a test client). Otherwise the players' " +
+             "picks decide (FD-12 §3, ChooseArenaForMatch).")]
     [SerializeField, Min(0)] int defaultArena;
 
     [Tooltip("The lobby's set (art, lights, volumes). Hidden while an arena is in use.")]
@@ -51,8 +52,59 @@ public class ArenaManager : MonoBehaviour
     public int Count => arenas.Length;
     public bool Busy => busy;
 
-    // Phase B: always the default. Phase C (FD-12 M3) decides from the players' picks.
-    public int ArenaForNewMatch => arenas.Length == 0 ? -1 : Mathf.Clamp(defaultArena, 0, arenas.Length - 1);
+    public int DefaultArena => arenas.Length == 0 ? -1 : Mathf.Clamp(defaultArena, 0, arenas.Length - 1);
+
+    // FD-12 §3, host only, once at TriggerStart: the map most players picked.
+    //   - only real players still searching count (bots never; a late joiner isn't searching)
+    //   - a tie, everyone picking the same maps, or a solo player: random among the leaders
+    //   - nobody sent picks: the default arena
+    public int ChooseArenaForMatch()
+    {
+        var picks = new System.Collections.Generic.List<int>();
+        var players = PlayerRoster.Active;
+        for (int i = 0; i < players.Count; i++)
+        {
+            var p = players[i];
+            if (p == null || !p.HasState || p.IsBot || !p.IsSearching) continue;
+            picks.Add(p.MapPicks);
+        }
+        return MostPicked(picks, arenas.Length, DefaultArena, UnityEngine.Random.Range);
+    }
+
+    // The count itself: picks = one bitmask per real player (bit i = arena i). Ties are drawn with
+    // random(0, leaders). No usable picks at all -> fallback.
+    public static int MostPicked(System.Collections.Generic.IList<int> picks, int arenaCount, int fallback,
+                                 Func<int, int, int> random)
+    {
+        if (arenaCount <= 0) return -1;
+        int valid = arenaCount >= 31 ? int.MaxValue : (1 << arenaCount) - 1;
+        var votes = new int[arenaCount];
+        bool anyPicks = false;
+        foreach (int raw in picks)
+        {
+            int mask = raw & valid;
+            if (mask == 0) continue;
+            anyPicks = true;
+            for (int a = 0; a < arenaCount; a++)
+                if ((mask & (1 << a)) != 0) votes[a]++;
+        }
+        if (!anyPicks) return fallback;
+
+        int best = 0, leaders = 0;
+        for (int a = 0; a < arenaCount; a++) best = Mathf.Max(best, votes[a]);
+        for (int a = 0; a < arenaCount; a++) if (votes[a] == best) leaders++;
+        int pick = random(0, leaders);
+        for (int a = 0; a < arenaCount; a++)
+            if (votes[a] == best && pick-- == 0) return a;
+        return fallback;
+    }
+
+    public int IndexOf(string id)
+    {
+        for (int i = 0; i < arenas.Length; i++)
+            if (arenas[i].id == id) return i;
+        return -1;
+    }
 
     public bool IsLoaded(int index) => !busy && index >= 0 && LoadedArena == index;
 
@@ -135,6 +187,7 @@ public class ArenaManager : MonoBehaviour
                 var scene = SceneManager.GetSceneByName(sceneName);
                 loadedEnvironment = FindInScene<ArenaEnvironment>(scene);
                 LoadedArena = target;
+                MapSelectorUI.MarkPlayed(arenas[target].id); // FD-12 §6: clears the map's NEW badge
                 Debug.Log($"[ArenaManager] Arena '{arenas[target].id}' loaded ({sceneName}).");
             }
         }

@@ -4,7 +4,7 @@ using UnityEngine.Events;
 using UnityEngine.UI;
 
 // The matchmaking screen (MatchMakingUI): the screen before a search - logo, match info
-// (ROBOTS 6 / ROUND 90s / MODE FREE FOR ALL) and FIND MATCH. Shown while the flow is Idle: at start,
+// (ROBOTS 6 / ROUND 90s / MODE FREE FOR ALL), the map selector (MapSelectorUI) and FIND MATCH. Shown while the flow is Idle: at start,
 // and again after Return to Main Menu / Exit to Main Menu.
 //
 //   FIND MATCH  -> starts the search; this screen fades out and LobbyUI takes over (timer 0 -> 120 s)
@@ -20,6 +20,8 @@ public class MatchMakingUI : MonoBehaviour
     [Tooltip("Blur-BG, LobbyBranding, MatchMackingInfo, MatchMackingActionsPanel, BackToGameBTN.")]
     [SerializeField] GameObject[] panels;
     [SerializeField, Min(0f)] float fadeSeconds = 0.3f;
+    [Tooltip("Dive into the map instead of a plain fade (FIND MATCH) and back out (CANCEL). Empty = fade.")]
+    [SerializeField] WorldMapZoomTransition zoomTransition;
 
     [Header("Buttons")]
     [SerializeField] Button findMatchButton;
@@ -28,6 +30,8 @@ public class MatchMakingUI : MonoBehaviour
     [SerializeField] Button gameRulesButton;
     [Tooltip("What the back arrow does. Empty = back to 01 Skills (GameLaunch.ReturnToLobby).")]
     [SerializeField] UnityEvent onBack;
+    [Tooltip("The map selector: FIND MATCH stays off until it has enough maps picked. Empty = always on.")]
+    [SerializeField] MapSelectorUI mapSelector;
 
     [Header("Match info")]
     [SerializeField] TMP_Text robotsText;
@@ -37,6 +41,10 @@ public class MatchMakingUI : MonoBehaviour
     // in GameLocalization.csv.
     [Tooltip("The prefab in a Resources folder that carries MatchTimerState (its Duration Seconds is the round length).")]
     [SerializeField] string matchStatePrefab = "CrownMatchState";
+    [Tooltip("Key for the ROBOTS value, {0} = seats (e.g. mm_robots_count = \"{0} ROBOTS\"). Empty = the number alone.")]
+    [SerializeField] string robotsKey = "";
+    [Tooltip("Key for the ROUND value, {0} = seconds (mm_round_seconds = \"{0}s\", mm_round_seconds_long = \"{0} SECONDS\").")]
+    [SerializeField] string roundKey = "mm_round_seconds";
 
     CanvasGroup group;
     Coroutine fade;
@@ -51,6 +59,7 @@ public class MatchMakingUI : MonoBehaviour
         if (findMatchButton != null) findMatchButton.onClick.AddListener(OnFindMatch);
         if (backButton != null) backButton.onClick.AddListener(OnBack);
         if (gameRulesButton != null) gameRulesButton.onClick.AddListener(OpenGameRules);
+        if (mapSelector != null) mapSelector.SelectionChanged += RefreshFindMatch;
 
         FillInfo();
     }
@@ -66,6 +75,19 @@ public class MatchMakingUI : MonoBehaviour
         flowController.PhaseChanged -= OnPhaseChanged;
     }
 
+    void OnDestroy()
+    {
+        if (mapSelector != null) mapSelector.SelectionChanged -= RefreshFindMatch;
+    }
+
+    bool HasEnoughMaps => mapSelector == null || mapSelector.HasEnoughMaps;
+
+    void RefreshFindMatch()
+    {
+        if (findMatchButton != null && visible && flowController.Phase == MatchmakingPhase.Idle)
+            findMatchButton.interactable = HasEnoughMaps;
+    }
+
     void OnPhaseChanged(MatchmakingPhase phase)
     {
         bool show = phase == MatchmakingPhase.Idle;
@@ -76,10 +98,17 @@ public class MatchMakingUI : MonoBehaviour
         visible = show;
         group.blocksRaycasts = show;
         group.interactable = show;
-        if (show && findMatchButton != null) findMatchButton.interactable = true;
+        if (show && findMatchButton != null) findMatchButton.interactable = HasEnoughMaps;
 
         if (fade != null) StopCoroutine(fade);
-        if (!animate || fadeSeconds <= 0f || !isActiveAndEnabled) group.alpha = show ? 1f : 0f;
+        if (!animate || !isActiveAndEnabled)
+        {
+            if (zoomTransition != null) zoomTransition.SetImmediate(group, show);
+            else group.alpha = show ? 1f : 0f;
+        }
+        else if (zoomTransition != null)
+            fade = StartCoroutine(show ? zoomTransition.PlayIn(group) : zoomTransition.PlayOut(group));
+        else if (fadeSeconds <= 0f) group.alpha = show ? 1f : 0f;
         else fade = StartCoroutine(Fade(show ? 1f : 0f));
 
         if (panels != null)
@@ -88,7 +117,7 @@ public class MatchMakingUI : MonoBehaviour
 
     void OnFindMatch()
     {
-        if (flowController.Phase != MatchmakingPhase.Idle) return;
+        if (flowController.Phase != MatchmakingPhase.Idle || !HasEnoughMaps) return;
         findMatchButton.interactable = false; // one press is enough
         flowController.FindMatch();
     }
@@ -111,7 +140,8 @@ public class MatchMakingUI : MonoBehaviour
     // ROBOTS = seats per match, ROUND = the match length on the prefab, MODE = the mode name.
     void FillInfo()
     {
-        UIText.Set(robotsText, UIText.Number("{0}", MatchmakingConfig.MaxPlayers));
+        if (string.IsNullOrEmpty(robotsKey)) UIText.Set(robotsText, UIText.Number("{0}", MatchmakingConfig.MaxPlayers));
+        else UIText.SetFormat(robotsText, robotsKey, MatchmakingConfig.MaxPlayers);
         UIText.SetKey(modeText, "mm_mode_ffa");
 
         if (roundText != null)
@@ -119,7 +149,7 @@ public class MatchMakingUI : MonoBehaviour
             var prefab = Resources.Load<GameObject>(matchStatePrefab);
             var timer = prefab != null ? prefab.GetComponent<MatchTimerState>() : null;
             int seconds = timer != null ? Mathf.RoundToInt(timer.ConfiguredDurationSeconds) : 90;
-            UIText.SetFormat(roundText, "mm_round_seconds", seconds);
+            UIText.SetFormat(roundText, string.IsNullOrEmpty(roundKey) ? "mm_round_seconds" : roundKey, seconds);
         }
     }
 

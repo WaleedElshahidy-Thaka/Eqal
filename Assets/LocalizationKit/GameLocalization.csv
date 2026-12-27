@@ -135,3 +135,21 @@ host_left_resuming,Resuming in..,الاستئناف خلال..,draft,Host Left o
 host_left_count,{0},{0},draft,Host Left overlay: big countdown number,{0} = seconds (Arabic digits in Arabic)
 touch_brake,BRAKE,فرامل,draft,Android touch BRAKE button label (FD-11),
 touch_reverse,REVERSE,رجوع,draft,Android touch BRAKE button sub-label: holding it reverses (FD-11),
+mm_this_match,This Match,هذه المباراة,draft,Map selector right panel: title over ROBOTS / ROUND / MODE,
+mm_your_robot,Your Robot,روبوتك,draft,Map selector right panel: title over the robot preview,
+mm_maps,MAPS,الخرائط,draft,Map selector right panel: title over the selected maps count,
+mm_maps_selected,SELECTED,مختارة,draft,Map selector right panel: under the 2/3 count,
+mm_maps_min,Pick at least {0} maps,اختر {0} خرائط على الأقل,draft,World Map side panel: hint while below the minimum (3 to 10 maps; 2 uses mm_maps_min_2),{0} = minimum number of maps (FD-12 §8)
+mm_robots_count,{0} ROBOTS,{0} روبوتات,draft,Map selector right panel: ROBOTS value,{0} = robots per match
+mm_round_seconds_long,{0} SECONDS,{0} ثانية,draft,Map selector right panel: ROUND value,{0} = seconds
+map_alula,AL-ULA,العلا,draft,Map selector: location name on the AlUla marker,
+map_aarif_castle,A'ARIF CASTLE,قلعة أعيرف,draft,Map selector: location name on the A'arif Castle marker,
+map_diriyah,AL-DIRIYYAH,الدرعية,draft,Map selector: location name on the Diriyah marker,
+mm_choose_maps,CHOOSE YOUR MAPS,اختر خرائطك,draft,Map selector: screen title over the map,
+mm_choose_maps_sub,Pick the maps you're happy to play. At least {0}.,اختر الخرائط التي تريد اللعب عليها. {0} خرائط على الأقل.,draft,World Map: line under the title (3 to 10 maps; 2 uses mm_choose_maps_sub_2),{0} = minimum number of maps (FD-12 §8)
+mm_choose_maps_sub_2,Pick the maps you're happy to play. At least 2.,اختر الخرائط التي تريد اللعب عليها. خريطتان على الأقل.,draft,World Map: line under the title when the minimum is 2,FD-12 §8
+mm_maps_min_2,Pick at least 2 maps,اختر خريطتين على الأقل,draft,World Map side panel: hint while below a minimum of 2,FD-12 §8
+mm_maps_hint_vote,The map most players picked gets played.,تُلعب الخريطة التي اختارها أغلب اللاعبين.,draft,World Map side panel: hint under the MAPS box once enough maps are picked,FD-12 §8
+mm_new,NEW,جديد,draft,World Map: badge on a newly released map's pin,FD-12 §8
+mm_coming_soon,COMING SOON,قريبًا,draft,World Map: bubble title when a lock pin is tapped,FD-12 §8
+mm_coming_soon_line,A new map is on its way,خريطة جديدة في الطريق,draft,World Map: bubble line when a lock pin is tapped,FD-12 §8

@@ -34,7 +34,12 @@ public class FusionActiveQuickMatchSession : IActiveQuickMatchSession
     public bool IsLocalPlayerSpawned => ownState != null;
 
     public bool IsSearching => ownState != null && ownState.IsSearching;
-    public void SetSearching(bool searching, float alreadyElapsedSeconds = 0f) => ownState?.RPC_SetSearching(searching, alreadyElapsedSeconds);
+    public void SetSearching(bool searching, float alreadyElapsedSeconds = 0f)
+    {
+        if (ownState == null) return;
+        if (searching) ownState.RPC_SetMapPicks(MapSelectorUI.LocalPicks); // FD-12: the picks are the vote
+        ownState.RPC_SetSearching(searching, alreadyElapsedSeconds);
+    }
 
     public float LobbyJoinSecondsRemaining => ownState != null ? ownState.LobbyJoinSecondsRemaining : 0f;
     public bool InLobby => ownState != null && ownState.InLobby;

@@ -75,9 +75,10 @@ public class MatchmakingSessionState : NetworkBehaviour, IAfterHostMigration
     {
         CloseSession();
 
-        // The arena every machine now loads (FD-12 Phase C: chosen from the players' picks instead).
+        // The arena every machine now loads: the map most players picked (FD-12 §3). Before
+        // MatchStarting, so the seated players are exactly the ones still searching.
         var arenas = ArenaManager.Instance;
-        ArenaIndex = arenas != null ? arenas.ArenaForNewMatch + 1 : 0;
+        ArenaIndex = arenas != null ? arenas.ChooseArenaForMatch() + 1 : 0;
 
         MatchStarting = true;
 

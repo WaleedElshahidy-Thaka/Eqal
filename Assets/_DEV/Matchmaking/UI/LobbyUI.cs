@@ -68,6 +68,9 @@ public class LobbyUI : MonoBehaviour
     [Header("Transitions")]
     [Tooltip("How long the whole lobby takes to fade out when the match starts (and back in).")]
     [SerializeField, Min(0f)] float canvasFadeSeconds = 0.4f;
+    [Tooltip("Coming from the World Map (FIND MATCH): wait this long before the lobby comes in, so it fades " +
+             "in while the map's dive (WorldMapZoomTransition) is finishing - a soft overlap, not a cross-fade.")]
+    [SerializeField, Min(0f)] float fadeInDelayFromWorldMap = 0.4f;
 
     [Header("Seat colours (seat 0 first) - row frames and status icons")]
     [SerializeField]
@@ -85,6 +88,8 @@ public class LobbyUI : MonoBehaviour
     bool lobbyVisible;
     Coroutine canvasFade;
     bool appliedOnce;
+    MatchmakingPhase lastPhase = MatchmakingPhase.Idle;
+    Coroutine delayedEntrance;
     int lastReadyCount;
     readonly List<PlayerSlotView> slots = new List<PlayerSlotView>();
     readonly List<Image> countIcons = new List<Image>();
@@ -114,6 +119,27 @@ public class LobbyUI : MonoBehaviour
     // ─── Which panels show ───────────────────────────────────────────────
 
     void OnPhaseChanged(MatchmakingPhase phase)
+    {
+        if (delayedEntrance != null) { StopCoroutine(delayedEntrance); delayedEntrance = null; }
+        bool fromWorldMap = lastPhase == MatchmakingPhase.Idle && phase.IsCancellable();
+        lastPhase = phase;
+
+        if (fromWorldMap && appliedOnce && fadeInDelayFromWorldMap > 0f && isActiveAndEnabled)
+        {
+            delayedEntrance = StartCoroutine(EnterAfterWorldMap());
+            return;
+        }
+        ApplyPhase(phase);
+    }
+
+    System.Collections.IEnumerator EnterAfterWorldMap()
+    {
+        yield return new WaitForSecondsRealtime(fadeInDelayFromWorldMap);
+        delayedEntrance = null;
+        ApplyPhase(flowController.Phase);
+    }
+
+    void ApplyPhase(MatchmakingPhase phase)
     {
         // Idle and searching are the lobby. Everything after (the match, a host migration) belongs
         // to the in-game UI, so the lobby fades out - the component stays enabled so it
