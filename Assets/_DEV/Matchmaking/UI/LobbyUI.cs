@@ -33,6 +33,8 @@ public class LobbyUI : MonoBehaviour
     [SerializeField] GameObject waitingForPlayersPanel;
     [SerializeField] GameObject countdownPanel;
     [SerializeField] GameObject lobbyActionsPanel;
+    [Tooltip("Optional. The map strip with live votes (LobbyMapVote).")]
+    [SerializeField] GameObject mapVotePanel;
 
     [Header("Player list")]
     [SerializeField] TMP_Text playerListTitle;
@@ -163,6 +165,7 @@ public class LobbyUI : MonoBehaviour
         SetActive(waitingForPlayersPanel, searching && !GameLaunch.IsGuest, animate);
         SetActive(countdownPanel, searching && !GameLaunch.IsGuest, animate);
         SetActive(leaveLobbyButton.gameObject, searching, animate);
+        SetActive(mapVotePanel, searching, animate);
 
         if (!searching) lastReadyCount = 0; // the rows' entrance does the work next time
         Refresh();
