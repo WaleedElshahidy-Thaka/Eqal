@@ -13,4 +13,7 @@ public struct PlayerNetInput : INetworkInput
     // FD-11 Android only: while Hop is held, each stage boost fires on the tick its window opens.
     // Set only by TouchInputSampler; keyboard and bots leave it false. Appended - keep it last.
     public NetworkBool AutoBoost;
+    // Android BRAKE button, HELD: slows the car to a stop either way and never engages reverse.
+    // Set only by TouchInputSampler; keyboard and bots leave it false. Appended - keep it last.
+    public NetworkBool BrakeOnly;
 }

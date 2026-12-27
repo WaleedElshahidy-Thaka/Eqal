@@ -15,11 +15,19 @@ public class LongitudinalDrive
     {
         bool throttle = input.ThrottleAxis > InputThreshold;
         bool brake = input.ThrottleAxis < -InputThreshold;
+        bool brakeOnly = input.BrakeOnly; // touch BRAKE: stop, never reverse, beats the stick
 
         float target;
         float rate;
 
-        if (throttle && !brake)
+        if (brakeOnly)
+        {
+            target = 0f;
+            rate = handling.BrakeStrength;
+            brakeHoldSeconds = 0f;
+            brake = true; // exempt from the overspeed decay below
+        }
+        else if (throttle && !brake)
         {
             target = handling.TopSpeed * (input.Boost ? handling.BoostMultiplier : 1f);
             rate = handling.Acceleration;

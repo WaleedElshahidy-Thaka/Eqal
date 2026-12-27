@@ -1,14 +1,15 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// FD-11 floating steering stick, horizontal only. It rests where the layout puts it; a new touch in
-// the stick zone moves the base under the thumb, and on release it returns to rest. Writes the same
-// -1..1 steer axis the A/D keys do, never throttle.
+// FD-11 floating drive stick. It rests where the layout puts it; a new touch in the stick zone moves
+// the base under the thumb, and on release it returns to rest. Left/right writes the -1..1 steer axis
+// the A/D keys do; up/down writes the -1..1 throttle the W/S keys do (up drives forward, down reverses).
+// Let go and both read 0, so the car coasts to a stop.
 public class TouchStick : MonoBehaviour
 {
     [Tooltip("The pad that jumps to the thumb. Its parent is the area it must stay inside (the safe area).")]
     [SerializeField] RectTransform stickBase;
-    [Tooltip("Child of the base; slides left/right only.")]
+    [Tooltip("Child of the base; slides anywhere inside the travel circle.")]
     [SerializeField] RectTransform knob;
     [SerializeField] Image knobImage;
     [SerializeField] Sprite knobDefault;
@@ -27,13 +28,14 @@ public class TouchStick : MonoBehaviour
     public bool IsHeld => fingerId >= 0;
     public int FingerId => fingerId;
     public float Steer { get; private set; }
+    public float Throttle { get; private set; }
     public float TravelRadius { get => travelRadius; set => travelRadius = Mathf.Max(1f, value); }
     public float DeadZone { get => deadZone; set => deadZone = Mathf.Clamp(value, 0f, 0.5f); }
 
     void Awake()
     {
         CaptureRest();
-        SetKnob(0f, false);
+        SetKnob(Vector2.zero, false);
     }
 
     void OnDisable() => Release();
@@ -72,25 +74,32 @@ public class TouchStick : MonoBehaviour
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(stickBase, screenPosition, null, out Vector2 local))
             return;
 
-        float x = Mathf.Clamp(local.x - stickBase.rect.center.x, -travelRadius, travelRadius);
-        float raw = x / travelRadius;                       // -1..1
+        Vector2 offset = Vector2.ClampMagnitude(local - stickBase.rect.center, travelRadius);
+        Steer = Axis(offset.x / travelRadius);
+        Throttle = Axis(offset.y / travelRadius);
+        SetKnob(offset, true);
+    }
+
+    // -1..1 with the dead zone cut out of the middle, per axis, so a sideways push doesn't creep forward.
+    float Axis(float raw)
+    {
         float magnitude = Mathf.Abs(raw);
-        float steer = magnitude <= deadZone ? 0f : Mathf.Sign(raw) * (magnitude - deadZone) / (1f - deadZone);
-        Steer = Mathf.Clamp(steer, -1f, 1f);
-        SetKnob(x, true);
+        if (magnitude <= deadZone) return 0f;
+        return Mathf.Clamp(Mathf.Sign(raw) * (magnitude - deadZone) / (1f - deadZone), -1f, 1f);
     }
 
     public void Release()
     {
         fingerId = -1;
         Steer = 0f;
+        Throttle = 0f;
         if (stickBase != null && restCaptured) stickBase.localPosition = restLocalPosition;
-        SetKnob(0f, false);
+        SetKnob(Vector2.zero, false);
     }
 
-    void SetKnob(float x, bool active)
+    void SetKnob(Vector2 offset, bool active)
     {
-        if (knob != null) knob.anchoredPosition = new Vector2(x, 0f);
+        if (knob != null) knob.anchoredPosition = offset;
         if (knobImage != null)
         {
             Sprite s = active && knobActive != null ? knobActive : knobDefault;
