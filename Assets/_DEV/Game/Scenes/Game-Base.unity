@@ -33185,6 +33185,42 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8182197501926118318, guid: bdedf629cb863174291718b60ee6bc78, type: 3}
   m_PrefabInstance: {fileID: 899874001}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &902761131
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 902761132}
+  m_Layer: 5
+  m_Name: ColumnsArea
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &902761132
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 902761131}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1209912087}
+  m_Father: {fileID: 6232140569526467300}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 75}
+  m_SizeDelta: {x: -120, y: -350}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &905076953
 GameObject:
   m_ObjectHideFlags: 0
@@ -45238,6 +45274,57 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ZeroOne.LocalizationKit::ZeroOne.LocalizationKit.LocalizedLabel
   key: btn_back
+--- !u!1 &1209912086
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1209912087}
+  - component: {fileID: 1209912088}
+  m_Layer: 5
+  m_Name: Columns
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1209912087
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1209912086}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2766543560643015142}
+  - {fileID: 7571907271249430152}
+  - {fileID: 502327401949982208}
+  m_Father: {fileID: 902761132}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1781.17, y: 623.09}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1209912088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1209912086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa5daebdcfe13d645b9d0ee55430cef9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScaleToFitParent
 --- !u!1 &1211490171
 GameObject:
   m_ObjectHideFlags: 0
@@ -81714,6 +81801,7 @@ MonoBehaviour:
   - {fileID: 2008620625}
   - {fileID: 1043473408}
   fadeSeconds: 0.3
+  zoomTransition: {fileID: 0}
   findMatchButton: {fileID: 180190794}
   backButton: {fileID: 1043473410}
   gameRulesButton: {fileID: 2135818102}
@@ -81732,10 +81820,13 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  mapSelector: {fileID: 0}
   robotsText: {fileID: 864703188}
   roundText: {fileID: 0}
   modeText: {fileID: 0}
   matchStatePrefab: CrownMatchState
+  robotsKey: 
+  roundKey: mm_round_seconds
 --- !u!225 &2146663357
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -82835,11 +82926,11 @@ RectTransform:
   m_Children:
   - {fileID: 3987477666028272954}
   - {fileID: 5462826221136566396}
-  m_Father: {fileID: 6232140569526467300}
+  m_Father: {fileID: 1209912087}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -289.33112, y: -300}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 607.61, y: 0}
   m_SizeDelta: {x: 565.9379, y: 622.19}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &506246353066420200
@@ -85895,11 +85986,11 @@ RectTransform:
   m_Children:
   - {fileID: 5991955964699505548}
   - {fileID: 8487374248741943843}
-  m_Father: {fileID: 6232140569526467300}
+  m_Father: {fileID: 1209912087}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 275.72308, y: -300}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -620.22, y: 0}
   m_SizeDelta: {x: 540.728, y: 622.1835}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2772013493773158323
@@ -90937,6 +91028,7 @@ MonoBehaviour:
   gameRulesButton: {fileID: 619570986}
   allowUnready: 1
   canvasFadeSeconds: 0.4
+  fadeInDelayFromWorldMap: 0.4
   seatColors:
   - {r: 0.3, g: 0.55, b: 1, a: 1}
   - {r: 0.1, g: 0.85, b: 0.95, a: 1}
@@ -91392,9 +91484,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 251570601}
-  - {fileID: 2766543560643015142}
-  - {fileID: 7571907271249430152}
-  - {fileID: 502327401949982208}
+  - {fileID: 902761132}
   - {fileID: 6826966692607279544}
   - {fileID: 3904064829652554208}
   m_Father: {fileID: 3203264418361566857}
@@ -93925,11 +94015,11 @@ RectTransform:
   m_Children:
   - {fileID: 7955011973990552906}
   - {fileID: 6474765210385471022}
-  m_Father: {fileID: 6232140569526467300}
+  m_Father: {fileID: 1209912087}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -11.877704, y: -300}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -12.6, y: 0}
   m_SizeDelta: {x: 594.4999, y: 623.09}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &7572729814397551455
@@ -97243,7 +97333,7 @@ MonoBehaviour:
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 1920, y: 1080}
-  m_ScreenMatchMode: 0
+  m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
