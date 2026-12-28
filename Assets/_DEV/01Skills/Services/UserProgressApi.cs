@@ -9,7 +9,7 @@ using UnityEngine.Networking;
 // Never logs the token.
 public static class UserProgressApi
 {
-    public const string Url = GameService.BASE_URL + "/users/progress";
+    public static string Url => GameService.BASE_URL + "/users/progress";
 
     /// <summary>Calls back with the progress (null on failure) and the HTTP status code.</summary>
     public static IEnumerator Fetch(string token, Action<PlayerProgress, long> onResult)

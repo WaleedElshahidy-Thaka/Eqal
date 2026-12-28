@@ -91,11 +91,11 @@ public class PlayerLobbySpawner
     void SpawnCar(NetworkRunner runner, PlayerRef player, string token, bool isHost)
     {
         if (playerCarPrefab == null)
-            playerCarPrefab = Resources.Load<NetworkObject>(PlayerCarPrefabName);
+            playerCarPrefab = GameAssets.Prefab(PlayerCarPrefabName);
 
         if (playerCarPrefab == null)
         {
-            Debug.LogError($"[PlayerLobbySpawner] Resources/{PlayerCarPrefabName}.prefab not found.");
+            Debug.LogError($"[PlayerLobbySpawner] {PlayerCarPrefabName}.prefab not found (GameAssets, Resources).");
             return;
         }
 

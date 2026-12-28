@@ -62,5 +62,5 @@ public static class OilSurfaceRegistry
 
     // Survives Enter Play Mode with domain reload disabled.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatics() => byRunner.Clear();
+    internal static void ResetStatics() => byRunner.Clear();
 }

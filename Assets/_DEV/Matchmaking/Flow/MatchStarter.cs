@@ -115,12 +115,12 @@ public static class MatchStarter
             return;
 
         NetworkObject prefab =
-            Resources.Load<NetworkObject>("CrownMatchState");
+            GameAssets.Prefab("CrownMatchState");
 
         if (prefab == null)
         {
             Debug.LogError(
-                "[Match] Missing Resources/CrownMatchState.prefab.");
+                "[Match] CrownMatchState.prefab not found (GameAssets, Resources).");
             return;
         }
 

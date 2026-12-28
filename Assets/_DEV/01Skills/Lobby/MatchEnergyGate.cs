@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Thaka.Eqal;
 using UnityEngine;
 
 // Pays the energy for every match after the first one (01 Skills paid for the first before it opened Glow Tag).
@@ -61,7 +62,7 @@ public class MatchEnergyGate : MonoBehaviour
         if (end != null && end.ResponseCode == 401)
         {
             busy = false;
-            LeaveToLobby("Session expired (401 on /games/end)");
+            LeaveToLobby("Session expired (401 on /games/end)", signInAgain: true);
             yield break;
         }
 
@@ -79,13 +80,14 @@ public class MatchEnergyGate : MonoBehaviour
         long code = start != null ? start.ResponseCode : 0;
         LeaveToLobby(code == 401 ? "Session expired (401 on /games/start)"
                    : code == 409 ? "Not enough energy (409 on /games/start)"
-                   : $"/games/start failed ({code})");
+                   : $"/games/start failed ({code})", signInAgain: code == 401);
     }
 
     // The way out when the server says no: 01 Skills shows the player's energy and session.
-    public static void LeaveToLobby(string reason)
+    public static void LeaveToLobby(string reason, bool signInAgain = false)
     {
         Debug.LogWarning($"[MatchEnergyGate] {reason} - back to 01 Skills.");
-        GameLaunch.ReturnToLobby();
+        if (signInAgain && EqalGame.Entered) EqalGame.Exit(EqalExit.SignInAgain);
+        else GameLaunch.ReturnToLobby();
     }
 }

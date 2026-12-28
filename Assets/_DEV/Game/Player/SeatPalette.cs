@@ -38,5 +38,5 @@ public class SeatPalette : ScriptableObject
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatics() { instance = null; loaded = false; }
+    internal static void ResetStatics() { instance = null; loaded = false; }
 }

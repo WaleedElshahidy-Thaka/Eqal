@@ -33,5 +33,5 @@ public class UserProgressSync : MonoBehaviour
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatics() => requested = false;
+    internal static void ResetStatics() => requested = false;
 }

@@ -38,7 +38,7 @@ public class QuickMatchFusionService : IQuickMatchService
     {
         get
         {
-            var settings = PhotonAppSettings.Global;
+            var settings = GameAssets.Photon;
             return settings != null && settings.AppSettings != null && !string.IsNullOrEmpty(settings.AppSettings.AppIdFusion);
         }
     }
@@ -57,7 +57,7 @@ public class QuickMatchFusionService : IQuickMatchService
         var runner = runnerFactory.CreateRunner();
         connectingRunner = runner;
 
-        var args = runnerFactory.BaseArgs(gameId);
+        var args = runnerFactory.BaseArgs(runner, gameId);
         args.GameMode = offline ? GameMode.Single : GameMode.AutoHostOrClient;
         args.IsVisible = true;
         args.IsOpen = true;
@@ -94,9 +94,9 @@ public class QuickMatchFusionService : IQuickMatchService
     // Host only: the single session-state object every client receives by replication.
     static void SpawnSessionState(NetworkRunner runner)
     {
-        var prefab = Resources.Load<NetworkObject>("MatchmakingSessionState");
+        var prefab = GameAssets.Prefab("MatchmakingSessionState");
         if (prefab == null)
-            Debug.LogError("[QuickMatchFusionService] Resources/MatchmakingSessionState.prefab not found.");
+            Debug.LogError("[QuickMatchFusionService] MatchmakingSessionState.prefab not found (GameAssets, Resources).");
         else
             runner.Spawn(prefab, inputAuthority: null);
     }
@@ -122,7 +122,7 @@ public class QuickMatchFusionService : IQuickMatchService
             for (int attempt = 1; attempt <= MigrationAttempts; attempt++)
             {
                 var runner = runnerFactory.CreateRunner();
-                var args = runnerFactory.BaseArgs(gameId);
+                var args = runnerFactory.BaseArgs(runner, gameId);
                 args.HostMigrationToken = token;
                 args.HostMigrationResume = QuickMatchRunnerFactory.RestoreSnapshot;
                 args.IsVisible = false; // reconnects come by token, not matchmaking

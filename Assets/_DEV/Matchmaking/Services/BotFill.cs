@@ -16,10 +16,10 @@ public static class BotFill
     {
         if (runner == null || !runner.IsServer || botCount <= 0) return 0;
 
-        var prefab = Resources.Load<NetworkObject>(PlayerCarPrefabName);
+        var prefab = GameAssets.Prefab(PlayerCarPrefabName);
         if (prefab == null)
         {
-            Debug.LogError($"[BotFill] Resources/{PlayerCarPrefabName}.prefab not found - no bots spawned.");
+            Debug.LogError($"[BotFill] {PlayerCarPrefabName}.prefab not found (GameAssets, Resources) - no bots spawned.");
             return 0;
         }
 

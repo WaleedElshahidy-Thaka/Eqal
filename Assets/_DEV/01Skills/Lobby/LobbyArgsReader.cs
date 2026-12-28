@@ -34,7 +34,7 @@ public class LobbyArgsReader : MonoBehaviour
 
     void Awake()
     {
-#if UNITY_EDITOR
+#if UNITY_EDITOR && !EQAL_AS_PACKAGE
         string lang = !Missing("lang") || editorDebugLang == EditorLanguage.NotSent ? null
                     : editorDebugLang == EditorLanguage.Arabic ? "ar" : "en";
         GameLaunch.EditorOverride(

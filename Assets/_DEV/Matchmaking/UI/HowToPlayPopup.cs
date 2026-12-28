@@ -152,7 +152,7 @@ public class HowToPlayPopup : MonoBehaviour
     {
         if (rulesText == null) return;
 
-        var prefab = Resources.Load<GameObject>(matchStatePrefab);
+        var prefab = GameAssets.Prefab(matchStatePrefab);
         var timer = prefab != null ? prefab.GetComponent<MatchTimerState>() : null;
         int round = timer != null ? Mathf.RoundToInt(timer.ConfiguredDurationSeconds) : 90;
 

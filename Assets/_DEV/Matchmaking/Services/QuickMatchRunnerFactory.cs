@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Fusion;
 using Fusion.Addons.Physics;
+using Thaka.Eqal;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -32,6 +33,8 @@ public class QuickMatchRunnerFactory
         physics.Update3DPhysicsScene = true;
         physics.Update2DPhysicsScene = false;
 
+        if (EqalGame.Hosted) runnerGO.AddComponent<HostedSceneManager>();
+
         runner.AddCallbacks(new RunnerCallbackRelay
         {
             OnPlayerJoinedAction = spawner.HandlePlayerJoined,
@@ -44,16 +47,20 @@ public class QuickMatchRunnerFactory
     }
 
     // Common to every StartGame. The connection token identifies the player across host migrations.
-    public StartGameArgs BaseArgs(string gameId)
+    public StartGameArgs BaseArgs(NetworkRunner runner, string gameId)
     {
         // Additive, not Single: Fusion takes over the already-open base scene either way, but in Single
         // mode it also unloads every other scene - which would throw away the arena loaded on top of it
         // (ArenaManager) whenever a runner starts, e.g. on a host migration mid-match.
         var sceneInfo = new NetworkSceneInfo();
-        sceneInfo.AddSceneRef(SceneRef.FromIndex(SceneManager.GetActiveScene().buildIndex), LoadSceneMode.Additive);
+        // In the Android app the base scene has no build index; desktop players joining its match need theirs, 0.
+        int sceneIndex = EqalGame.Hosted ? 0 : SceneManager.GetActiveScene().buildIndex;
+        sceneInfo.AddSceneRef(SceneRef.FromIndex(sceneIndex), LoadSceneMode.Additive);
 
         return new StartGameArgs
         {
+            SceneManager = runner.GetComponent<HostedSceneManager>(), // none on desktop: Fusion adds its own
+            CustomPhotonAppSettings = EqalGame.Hosted ? GameAssets.Photon.AppSettings.GetCopy() : null,
             PlayerCount = MatchmakingConfig.MaxPlayers,
             Scene = sceneInfo,
             ConnectionToken = PlayerIdentity.ConnectionToken,

@@ -17,4 +17,11 @@ public class DataTransferHandler : MonoBehaviour
     public static string playerName = "";
     // Lobby player's level, set from --level=. 0 means unknown (not passed).
     public static int playerLevel = 0;
+
+    public static void ResetToDefaults()
+    {
+        selectedBotName = "Gravy";
+        selectedSkinName = lobbyPath = gamesManifestPath = playerName = "";
+        playerLevel = 0;
+    }
 }

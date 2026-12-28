@@ -30,6 +30,9 @@ namespace LocalizationExtras
             }
         }
 
+        /// <summary>For the ZER01 Android app, whose Resources don't hold this game's settings. Null: the usual lookup.</summary>
+        public static void Use(RemoteTextSettings settings) => instance = settings;
+
         /// <summary>The CDN folder, ending in '/', or "" when none is set.</summary>
         public string FolderUrl
         {

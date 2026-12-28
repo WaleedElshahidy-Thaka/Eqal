@@ -11,6 +11,7 @@ public static class WindowCloseToLobby
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Install()
     {
+        if (Thaka.Eqal.EqalGame.Hosted) return; // the window is the ZER01 app's
         Application.wantsToQuit -= OnWantsToQuit;
         Application.wantsToQuit += OnWantsToQuit;
     }

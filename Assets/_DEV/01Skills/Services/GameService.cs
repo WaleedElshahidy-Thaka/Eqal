@@ -7,10 +7,19 @@ using UnityEngine.Networking;
 
 public class GameService : IGameService
 {
-    internal const string BASE_URL  = "https://dev.01skills.com/api/v2"; // shared with UserProgressApi
-    private const string CONFIGS_URL = BASE_URL + "/games/configs";
-    private const string START_URL   = BASE_URL + "/games/start";
-    private const string END_URL     = BASE_URL + "/games/end";
+    public const string DefaultBaseUrl = "https://dev.01skills.com/api/v2";
+    // Shared with UserProgressApi. The ZER01 Android app names the server its player is signed in to.
+    internal static string BASE_URL
+    {
+        get
+        {
+            string host = Thaka.Eqal.EqalGame.Session?.apiBase;
+            return string.IsNullOrEmpty(host) ? DefaultBaseUrl : host.TrimEnd('/');
+        }
+    }
+    private static string CONFIGS_URL => BASE_URL + "/games/configs";
+    private static string START_URL   => BASE_URL + "/games/start";
+    private static string END_URL     => BASE_URL + "/games/end";
 
     public IEnumerator FetchConfigs(string token, Action<GameConfigsResult> onResult)
     {

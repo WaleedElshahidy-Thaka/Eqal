@@ -1199,7 +1199,7 @@ public sealed class BotBrain : NetworkBehaviour
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatics()
+    internal static void ResetStatics()
     {
         crates = new PowerUpCrate[0];
         dataCrown = null;

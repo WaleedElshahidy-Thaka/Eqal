@@ -21,7 +21,8 @@ public static class HandlingValuesProvider
         // Create your original class instance.
         HandlingValues defaultValues = new HandlingValues();
 
-        if (!UseJsonValues)
+        // Inside the ZER01 app the file would land in the app's own folder; a desktop build starts from these too.
+        if (!UseJsonValues || Thaka.Eqal.EqalGame.Hosted)
         {
             Current = defaultValues;
             return;

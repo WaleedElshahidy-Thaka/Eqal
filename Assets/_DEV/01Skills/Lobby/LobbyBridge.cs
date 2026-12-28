@@ -28,7 +28,7 @@ public class LobbyBridge : MonoBehaviour
         StartCoroutine(Services.Game.EndGame(AuthTokenStore.Instance.Token, score, r =>
         {
             Debug.Log($"[LobbyBridge] /games/end score={score} -> {(r != null && r.Success ? "ok" : "failed")}");
-            if (r != null && r.ResponseCode == 401) MatchEnergyGate.LeaveToLobby("Session expired (401 on /games/end)");
+            if (r != null && r.ResponseCode == 401) MatchEnergyGate.LeaveToLobby("Session expired (401 on /games/end)", signInAgain: true);
         }));
     }
 

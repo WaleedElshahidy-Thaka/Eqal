@@ -89,5 +89,5 @@ public static class GameAudioSettings
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatics() { Mixer = null; loaded = false; }
+    internal static void ResetStatics() { Mixer = null; loaded = false; }
 }

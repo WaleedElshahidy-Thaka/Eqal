@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.IO;
 using System.Text;
+using Thaka.Eqal;
 using UnityEngine;
 using UnityEngine.Networking;
 using ZeroOne.LocalizationKit;
@@ -28,7 +29,8 @@ namespace LocalizationExtras
             public string file;      // the sheet of that version, a new name each time so CDN caches never serve an old one
         }
 
-        static string CacheFolder => Path.Combine(Application.persistentDataPath, "Localization");
+        // Other games in the ZER01 Android app keep their sheets in "Localization" too.
+        static string CacheFolder => Path.Combine(Application.persistentDataPath, EqalGame.Hosted ? "Localization/EQAL" : "Localization");
         static string CachedSheet => Path.Combine(CacheFolder, "remote_strings.csv");
         static string CachedVersion => Path.Combine(CacheFolder, "remote_strings_version.txt");
 
@@ -37,10 +39,16 @@ namespace LocalizationExtras
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Install()
         {
+            if (!EqalGame.Hosted) Begin();
+        }
+
+        // Inside the ZER01 app: from when the base scene opens (GameAssets) until it closes.
+        public static void Begin()
+        {
             // Read From CDN off (or no folder set): the text is read locally, from the sheet built into the game.
             if (!RemoteTextSettings.Instance.ReadFromCdn || Application.isBatchMode) return;
             var host = new GameObject("Remote Strings") { hideFlags = HideFlags.HideInHierarchy };
-            DontDestroyOnLoad(host);
+            if (!EqalGame.Hosted) DontDestroyOnLoad(host);
             host.AddComponent<RemoteStringsUpdater>().cachedVersion = UseCachedSheet();
         }
 
@@ -80,7 +88,14 @@ namespace LocalizationExtras
                       (result.Skipped.Count > 0 ? "\n  " + string.Join("\n  ", result.Skipped) : ""));
         }
 
-        static string BuiltInSheet => LocalizationKitSettings.Instance.Sheet ? LocalizationKitSettings.Instance.Sheet.text : "";
+        static string BuiltInSheet
+        {
+            get
+            {
+                TextAsset sheet = EqalGame.Hosted ? GameAssets.Sheet : LocalizationKitSettings.Instance.Sheet;
+                return sheet != null ? sheet.text : "";
+            }
+        }
 
         // The saved sheet, in use before the first scene. Returns its version, or null.
         static string UseCachedSheet()

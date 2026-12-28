@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Thaka.Eqal;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -179,14 +180,21 @@ public class ArenaManager : MonoBehaviour
         if (target >= 0)
         {
             string sceneName = arenas[target].sceneName;
-            var load = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
-            if (load == null)
+            bool loaded = false;
+            if (EqalGame.Entered) yield return EqalGame.LoadArena(sceneName, ok => loaded = ok);
+            else
             {
-                Debug.LogError($"[ArenaManager] Can't load arena scene '{sceneName}' - is it in Build Settings?");
+                var load = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+                yield return load;
+                loaded = load != null;
+            }
+            if (!loaded)
+            {
+                Debug.LogError($"[ArenaManager] Can't load arena scene '{sceneName}' - is it in Build Settings (or the app's asset pack)?");
+                yield return new WaitForSecondsRealtime(1f); // Update asks again
             }
             else
             {
-                yield return load;
                 var scene = SceneManager.GetSceneByName(sceneName);
                 loadedEnvironment = FindInScene<ArenaEnvironment>(scene);
                 LoadedArena = target;

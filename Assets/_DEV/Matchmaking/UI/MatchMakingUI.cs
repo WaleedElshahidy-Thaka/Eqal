@@ -146,7 +146,7 @@ public class MatchMakingUI : MonoBehaviour
 
         if (roundText != null)
         {
-            var prefab = Resources.Load<GameObject>(matchStatePrefab);
+            var prefab = GameAssets.Prefab(matchStatePrefab);
             var timer = prefab != null ? prefab.GetComponent<MatchTimerState>() : null;
             int seconds = timer != null ? Mathf.RoundToInt(timer.ConfiguredDurationSeconds) : 90;
             UIText.SetFormat(roundText, string.IsNullOrEmpty(roundKey) ? "mm_round_seconds" : roundKey, seconds);

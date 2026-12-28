@@ -10,8 +10,11 @@
 //   - ReturnToLobby() goes through LobbyReturn, which quotes --bot / --skin so a name with spaces survives.
 //   - HasVolume: true when 01 Skills sent --volume (GameAudioSettings lets it win at each start).
 //   - EditorOverride(): Editor-only test values (LobbyArgsReader's debug fields) act as if 01 Skills had sent them.
+//   - ReadFromHost(): inside the ZER01 Android app the values come from EqalGame.Enter, and ReturnToLobby() ends in
+//     EqalGame.Exit().
 //   - IsLeaving: set by ReturnToLobby(), so the window-close hook (WindowCloseToLobby) lets the final quit through.
 using System.Globalization;
+using Thaka.Eqal;
 using UnityEngine;
 
 public static class GameLaunch
@@ -60,6 +63,7 @@ public static class GameLaunch
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Read()
     {
+        if (EqalGame.Hosted) return;
         IsLeaving = false;
         Token = ZeroOne.Interop.GameTokenHandoff.Take(LaunchArgs.Get(ZeroOne.Interop.GameTokenHandoff.ArgKey, ""));
         Config = LaunchArgs.Get("config", Config);
@@ -85,6 +89,36 @@ public static class GameLaunch
 #endif
     }
 
+    /// <summary>ADAPTED: inside the ZER01 Android app, the same values straight from the app.</summary>
+    internal static void ReadFromHost(EqalSession session)
+    {
+        ResetToDefaults();
+        Token = session.token ?? "";
+        if (!string.IsNullOrEmpty(session.configName)) Config = session.configName;
+        if (!string.IsNullOrEmpty(session.bot)) Bot = session.bot;
+        Skin = session.skin ?? "";
+        Language = session.language == "ar" ? "ar" : "en";
+        rawPlayerName = (session.playerName ?? "").Trim();
+        UpdatePlayerName();
+        Level = Mathf.Max(0, session.level);
+        HasVolume = session.hasVolume;
+        if (HasVolume) Volume = Mathf.Clamp01(session.volume);
+        AudioListener.volume = Volume;
+    }
+
+    internal static void ResetToDefaults()
+    {
+        IsLeaving = false;
+        Token = LobbyPath = GamesManifest = Skin = Graphics = rawPlayerName = "";
+        Config = "GlowTag";
+        Bot = "Gravy";
+        Language = "en";
+        Level = 0;
+        HasVolume = false;
+        Volume = 1f;
+        UpdatePlayerName();
+    }
+
     static void UpdatePlayerName() => PlayerName = IsGuest || rawPlayerName.Length == 0 ? "Guest" : rawPlayerName;
 
 #if UNITY_EDITOR
@@ -108,6 +142,7 @@ public static class GameLaunch
     /// started and Glow Tag quits right away.</summary>
     public static bool ReturnToLobby()
     {
+        if (EqalGame.Entered) { EqalGame.Exit(); return true; }
         if (IsLeaving) return true; // already on the way out (a second button press, or the window closing meanwhile)
         IsLeaving = true;
         Time.timeScale = 1;

@@ -19,6 +19,7 @@ public class PlayerInfoUI : MonoBehaviour
     [SerializeField] bool hideUnknownLevel = true;
 
     static bool fetchStarted;   // one progress request per session, however many PlayerInfoUIs exist
+    internal static void ResetStatics() => fetchStarted = false;
 
     void Awake() => PlayerDataStore.OnProgressChanged += Refresh;
     void OnDestroy() => PlayerDataStore.OnProgressChanged -= Refresh;
