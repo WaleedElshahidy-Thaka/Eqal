@@ -60,6 +60,7 @@ QualitySettings:
     terrainMaxTrees: 0
     excludedTargetPlatforms:
     - Android
+    - Standalone
   - serializedVersion: 5
     name: Low
     pixelLightCount: 2
@@ -220,6 +221,7 @@ QualitySettings:
     terrainMaxTrees: 2000
     excludedTargetPlatforms:
     - Android
+    - Standalone
   m_TextureMipmapLimitGroupNames: []
   m_PerPlatformDefaultQuality:
     Android: 2
