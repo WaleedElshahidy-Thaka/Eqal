@@ -1,0 +1,23 @@
+{
+    "name": "Thaka.Eqal",
+    "references": [
+        "Fusion.Unity",
+        "Fusion.Addons.Physics",
+        "Photon.Realtime",
+        "Thaka.Graphics",
+        "Events2.0ForUnity",
+        "ZeroOne.LocalizationKit",
+        "Unity.InputSystem",
+        "Unity.AI.Navigation",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "includePlatforms": [],
+    "allowUnsafeCode": true,
+    "autoReferenced": false,
+    "versionDefines": [
+        { "name": "com.thaka.eqal", "expression": "", "define": "EQAL_AS_PACKAGE" }
+    ]
+}

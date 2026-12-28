@@ -1,0 +1,17 @@
+{
+  "name": "com.thaka.eqal",
+  "version": "1.0.0",
+  "displayName": "EQAL",
+  "description": "EQAL (Glow Tag): six robots, one crown. Installed into the ZER01 Android app by thaka-android. Built from the EQAL project with Tools > Glowtag > Build Android App Package; do not edit here. Needs Photon Fusion 2.1.2, Thaka Graphics, Events 2.0 and TextMesh Pro's essentials in the app's project.",
+  "unity": "6000.3",
+  "dependencies": {
+    "com.unity.addressables": "5.0.0",
+    "com.unity.ai.navigation": "2.0.9",
+    "com.unity.inputsystem": "1.18.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.2",
+    "com.unity.probuilder": "6.0.8",
+    "com.unity.render-pipelines.universal": "17.3.0",
+    "com.unity.splines": "2.8.2",
+    "com.unity.ugui": "2.0.0"
+  }
+}
