@@ -154,3 +154,6 @@ mm_new,NEW,جديد,draft,World Map: badge on a newly released map's pin,FD-12 �
 mm_coming_soon,COMING SOON,قريبًا,draft,World Map: bubble title when a lock pin is tapped,FD-12 §8
 mm_coming_soon_line,A new map is on its way,خريطة جديدة في الطريق,draft,World Map: bubble line when a lock pin is tapped,FD-12 §8
 lobby_votes,votes: {0},الأصوات: {0},draft,Lobby: vote count badge on a map card,{0} = players who picked the map
+htp_touch_steer,Drag left or right to steer,اسحب يمينًا أو يسارًا للتوجيه,draft,How To Play (Android): under the steering stick,
+htp_touch_drift,Hold to drift,اضغط مطولًا للانجراف,draft,How To Play (Android): under the DRIFT button,
+htp_touch_powerup,Tap to use a power up,اضغط لاستخدام القدرة,draft,How To Play (Android): under the POWER-UP button,
