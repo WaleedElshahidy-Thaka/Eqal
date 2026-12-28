@@ -5,8 +5,8 @@ using UnityEngine;
 // (Player Settings > Android > Render outside safe area is on, so there is no status bar gap and no black bar).
 //
 // Installed by TouchHudLayout on touch devices only. Each full-screen screen of the canvas (LobbyUI, InGameUI, ...)
-// gets a "SafeArea" child fitted to the device safe area, and that screen's panels - everything not stretched over
-// the whole screen - move into it. Backgrounds stay full screen. Panels keep their own anchors and positions, so
+// gets "SafeArea" children fitted to the device safe area, and that screen's panels - everything not stretched over
+// the whole screen - move into them, one container per run of panels so the draw order is kept. Backgrounds stay full screen. Panels keep their own anchors and positions, so
 // their slide animations (UITransition) and serialized references work as before.
 //
 // The fit is checked every LateUpdate: the cutout swaps sides when the phone turns over, and RtlMirror (Arabic)
@@ -34,19 +34,33 @@ public class SafeAreaScreens : MonoBehaviour
 
     static bool IsFullScreen(RectTransform rt) => rt.anchorMin == Vector2.zero && rt.anchorMax == Vector2.one;
 
+    // One container per run of panels between full-screen layers, so the draw order stays as designed.
+    // The World Map needs this: its title and side panel come after the full-screen map, fog and pins;
+    // a single container at the first panel's place would put them under the map.
     void Wrap(RectTransform screen)
     {
-        var panels = new List<Transform>();
+        var runs = new List<List<Transform>>();
+        List<Transform> run = null;
         foreach (Transform child in screen)
-            if (child is RectTransform rt && !IsFullScreen(rt)) panels.Add(child);
-        if (panels.Count == 0) return; // a plain overlay: nothing to keep clear
+        {
+            if (child is RectTransform rt && !IsFullScreen(rt))
+            {
+                if (run == null) runs.Add(run = new List<Transform>());
+                run.Add(child);
+            }
+            else run = null; // a full-screen layer ends the run
+        }
 
-        var go = new GameObject(AreaName, typeof(RectTransform));
-        var area = (RectTransform)go.transform;
-        area.SetParent(screen, false);
-        area.SetSiblingIndex(panels[0].GetSiblingIndex());
-        foreach (var panel in panels) panel.SetParent(area, false);
-        areas.Add(area);
+        foreach (var panels in runs)
+        {
+            var go = new GameObject(AreaName, typeof(RectTransform));
+            go.layer = screen.gameObject.layer;
+            var area = (RectTransform)go.transform;
+            area.SetParent(screen, false);
+            area.SetSiblingIndex(panels[0].GetSiblingIndex());
+            foreach (var panel in panels) panel.SetParent(area, false);
+            areas.Add(area);
+        }
     }
 
     void LateUpdate() => Fit();
