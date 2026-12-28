@@ -35,6 +35,11 @@ namespace Thaka.Eqal.EditorTools
 
             settings.SetDirty(AddressableAssetSettings.ModificationEvent.BatchModification, null, true, true);
             AssetDatabase.SaveAssets();
+
+            // Fusion writes how each prefab loads into its config when that imports. An import from before the group
+            // existed holds direct references, which would put the robots in the app itself instead of the pack.
+            foreach (string guid in AssetDatabase.FindAssets("t:NetworkProjectConfigAsset"))
+                AssetDatabase.ImportAsset(AssetDatabase.GUIDToAssetPath(guid), ImportAssetOptions.ForceUpdate);
             Debug.Log($"[EQAL] Addressables group {EqalGame.GroupName}: {scenes.Length} scenes, {prefabs.Length} networked prefabs.");
         }
 

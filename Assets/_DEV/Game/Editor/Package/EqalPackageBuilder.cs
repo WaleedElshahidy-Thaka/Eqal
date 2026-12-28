@@ -111,6 +111,8 @@ namespace Thaka.Eqal.EditorTools
             text = Regex.Replace(text, "(?<![0-9a-f])[0-9a-f]{32}(?![0-9a-f])", id => newIds.TryGetValue(id.Value, out string newId) ? newId : id.Value);
             // Button events and class names say which assembly a script is in.
             text = Regex.Replace(text, "Assembly-CSharp(?!-)", AssemblyName);
+            // The app has its own default Photon settings, and Fusion's editor tools stop when they find two.
+            text = Regex.Replace(text, "labels:\\r?\\n- FusionDefaultGlobal\\r?\\n", "");
             File.WriteAllText(to, text, new UTF8Encoding(false));
         }
 
