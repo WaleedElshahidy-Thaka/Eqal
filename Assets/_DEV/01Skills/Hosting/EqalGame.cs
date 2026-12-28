@@ -21,7 +21,7 @@ namespace Thaka.Eqal
     public static class EqalGame
     {
         // The package's version (EqalPackageBuilder writes it into package.json).
-        public const string Version = "1.0.0";
+        public const string Version = "1.0.1";
 
         // The Addressables group, which the app turns into the game's Play asset pack (letters, digits, underscores).
         public const string GroupName = "Eqal";

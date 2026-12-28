@@ -113,6 +113,8 @@ namespace Thaka.Eqal.EditorTools
             text = Regex.Replace(text, "Assembly-CSharp(?!-)", AssemblyName);
             // The app has its own default Photon settings, and Fusion's editor tools stop when they find two.
             text = Regex.Replace(text, "labels:\\r?\\n- FusionDefaultGlobal\\r?\\n", "");
+            // The app's build drops the shader versions instanced terrain needs, which made the ground invisible on phones.
+            if (from.EndsWith(".unity")) text = text.Replace("m_DrawInstanced: 1", "m_DrawInstanced: 0");
             File.WriteAllText(to, text, new UTF8Encoding(false));
         }
 
