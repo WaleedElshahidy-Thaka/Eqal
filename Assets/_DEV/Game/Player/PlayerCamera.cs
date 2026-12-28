@@ -6,8 +6,8 @@ using UnityEngine;
 //   Lobby  - one fixed shot of the lobby group (Lobby Camera Point, else LobbyLayout).
 //   Follow - in a match: third-person chase that follows the velocity direction (stable through
 //            turns) except while reversing.
-// Solo <-> Lobby, lobby -> match and match -> lobby cut through a ScreenFade. Follow starts when the
-// host releases CanMove; by then your real car is at its start spot (StartAnchors).
+// Solo <-> Lobby and match -> lobby cut through a ScreenFade; lobby -> match is a straight cut. Follow
+// starts when the match exists: only then is the arena loaded and your real car on its start spot.
 public class PlayerCamera : MonoBehaviour
 {
     enum Mode { Solo, Lobby, Follow, Hold }
@@ -25,9 +25,6 @@ public class PlayerCamera : MonoBehaviour
     [SerializeField] Transform lobbyCameraPoint;
     [Tooltip("Off: skip the Solo view - the camera shows the whole lobby group from the first moment.")]
     [SerializeField] bool useSoloView = true;
-    [Tooltip("Fade through black from the lobby into the match, so the jump to your car at its start spot " +
-             "isn't a hard cut.")]
-    [SerializeField] bool fadeIntoMatch = true;
 
     [SerializeField] Rigidbody target;
     [SerializeField] Transform view;
@@ -62,6 +59,10 @@ public class PlayerCamera : MonoBehaviour
     bool InMatch => target != null && matchState != null && matchState.Object != null &&
                     matchState.Object.IsValid && matchState.CanMove;
 
+    // The match exists and its arena has replaced the lobby stage. (No ArenaManager: the arena is built in.)
+    static bool MatchOnScreen => MatchTimerState.Instance != null &&
+                                 (ArenaManager.Instance == null || ArenaManager.Instance.ArenaInUse);
+
     // view: the interpolated render child (NetworkRigidbody's target), so the camera moves smoothly
     // between network ticks. Velocity still comes from the Rigidbody.
     public void SetTarget(Rigidbody newTarget, Transform newView, PlayerMatchState newMatchState)
@@ -80,7 +81,7 @@ public class PlayerCamera : MonoBehaviour
 
         switch (mode)
         {
-            case Mode.Follow: FollowView(); break;
+            case Mode.Follow: if (target != null) FollowView(); break; // leaving a match, the car goes just before the view does
             case Mode.Solo: SoloView(); break;
             case Mode.Lobby: LobbyView(); break;
             case Mode.Hold: break; // our car vanished mid-match (host migration): keep the last view
@@ -109,10 +110,7 @@ public class PlayerCamera : MonoBehaviour
         // start switches at once.
         bool lobbySideCut = (mode == Mode.Solo && desired == Mode.Lobby) || (mode == Mode.Lobby && desired == Mode.Solo);
         bool backToLobby = (mode == Mode.Hold || mode == Mode.Follow) && (desired == Mode.Solo || desired == Mode.Lobby);
-        // MatchTransitionFade, when there is one, runs the whole start fade itself.
-        bool intoMatch = fadeIntoMatch && !MatchTransitionFade.InUse &&
-                         desired == Mode.Follow && (mode == Mode.Solo || mode == Mode.Lobby);
-        lobbySideCut |= backToLobby || intoMatch;
+        lobbySideCut |= backToLobby;
         if (!lobbySideCut || fade == null)
         {
             // Back from a host migration: cut straight to the restored car (the game is paused
@@ -129,9 +127,10 @@ public class PlayerCamera : MonoBehaviour
 
     Mode DesiredMode()
     {
-        // During the start fade the camera stays on the lobby until the screen is black.
-        if (InMatch && !MatchTransitionFade.HoldingCamera) return Mode.Follow;
-        if (InMatch) return mode == Mode.Follow ? Mode.Follow : Mode.Lobby;
+        if (InMatch && MatchOnScreen) return Mode.Follow;
+        // CanMove comes before the arena is loaded, while the car still waits on the lobby's hidden parking
+        // pad: stay on the lobby until the match exists. (Restored after a host migration: keep the last view.)
+        if (InMatch) return mode == Mode.Follow || mode == Mode.Hold ? mode : Mode.Lobby;
 
         // Our car vanished: hold the last view only while still in the match (a host migration is
         // about to give it back). Back in the lobby (Play Again), go to the lobby views - otherwise

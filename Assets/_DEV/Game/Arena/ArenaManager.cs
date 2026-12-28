@@ -12,7 +12,7 @@ using UnityEngine.SceneManagement;
 // and the host starts the match when every player has it (MatchStarter.TryBeginMatch).
 //
 //   lobby                -> no arena; the lobby stage (bazaar plateau) is shown
-//   match starting       -> the arena loads behind the start fade
+//   match starting       -> the arena loads while the lobby is still on screen
 //   match running        -> lobby stage hidden, the arena's sky/ambient/fog applied
 //   results / reconnect  -> the arena stays
 //   back to the lobby    -> the arena is unloaded, the lobby stage and its lighting come back
@@ -106,6 +106,9 @@ public class ArenaManager : MonoBehaviour
         return -1;
     }
 
+    // The match exists and the arena, with its own sky and lighting, has taken over from the lobby stage.
+    public bool ArenaInUse => arenaInUse;
+
     public bool IsLoaded(int index) => !busy && index >= 0 && LoadedArena == index;
 
     public ArenaEntry Entry(int index) => index >= 0 && index < arenas.Length ? arenas[index] : null;
@@ -195,7 +198,7 @@ public class ArenaManager : MonoBehaviour
         busy = false;
     }
 
-    // The lobby stage stays up (as ground for the parked cars, behind the black start fade) until the
+    // The lobby stage stays up (it is still on screen while the arena loads) until the
     // host has moved the cars into the arena and the match object exists.
     //
     // The lobby stage's colliders go as soon as an arena is in, though: the arenas and the lobby set

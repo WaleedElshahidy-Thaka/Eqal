@@ -182,7 +182,7 @@ public class InGameUI : MonoBehaviour
     {
         if (timer.InIntro)
         {
-            // Under the start fade, before the 3-2-1.
+            // Just arrived in the arena, before the 3-2-1.
             UIText.SetKey(timerTitle, "hud_get_ready");
             UIText.Set(timerText, "");
             return;

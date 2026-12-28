@@ -51,7 +51,7 @@ public class HostLeftOverlay : MonoBehaviour
     const string ResumingKey = "host_left_resuming";
     const string CountKey = "host_left_count";
 
-    // True while the panel is up (MatchTransitionFade stays out of the way meanwhile).
+    // True while the panel is up.
     public static bool IsShowing { get; private set; }
 
     bool shown;

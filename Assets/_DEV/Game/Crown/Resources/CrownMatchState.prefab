@@ -84,6 +84,6 @@ MonoBehaviour:
   durationSeconds: 150
   pointsPerSecond: 0.6
   countdownSeconds: 3
-  introSeconds: 5.5
+  introSeconds: 1
   _Finished:
     RawValue: 0
