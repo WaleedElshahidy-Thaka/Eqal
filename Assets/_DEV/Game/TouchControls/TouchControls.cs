@@ -9,6 +9,7 @@ using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 //   1. A new finger inside a button's drawn circle presses that button.
 //   2. Otherwise, a new finger in the stick zone (bottom-left quarter) takes the stick.
 //   3. Any other finger is ignored, and a finger that slides onto a control never claims it.
+//   4. A finger already down when the controls go live is claimed then, by where it first touched.
 // TouchInputSampler reads the result each tick. Cosmetic views read the controls directly.
 [DefaultExecutionOrder(-50)]
 public class TouchControls : MonoBehaviour
@@ -34,6 +35,7 @@ public class TouchControls : MonoBehaviour
 
     readonly HashSet<int> seen = new HashSet<int>();
     TouchButton[] buttons;
+    bool wasLive;
 
     void Awake() => buttons = new[] { drift, brake, powerUp };
 
@@ -55,8 +57,14 @@ public class TouchControls : MonoBehaviour
         if (!Accepting || PauseUI.IsOpen)
         {
             ReleaseAll();
+            wasLive = false;
             return;
         }
+
+        // A thumb waiting on the stick for the match to start would otherwise be ignored until it lifts,
+        // and the car looks stuck.
+        bool justWentLive = !wasLive;
+        wasLive = true;
 
         seen.Clear();
         foreach (var touch in Touch.activeTouches)
@@ -68,7 +76,10 @@ public class TouchControls : MonoBehaviour
                 case TouchPhase.Began: Claim(id, touch.screenPosition); break;
                 case TouchPhase.Ended:
                 case TouchPhase.Canceled: Release(id); break;
-                default: Move(id, touch.screenPosition); break;
+                default:
+                    if (justWentLive) Claim(id, touch.startScreenPosition);
+                    Move(id, touch.screenPosition);
+                    break;
             }
         }
 
