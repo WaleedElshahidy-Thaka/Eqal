@@ -60,7 +60,9 @@ public static class UIText
         if (!label.TryGetComponent(out UITextState state))
         {
             state = label.gameObject.AddComponent<UITextState>();
-            state.hideFlags = HideFlags.HideInInspector;
+            // Never saved: it's only a cache, and a saved one puts an inline script copy into the scene
+            // (the class lives in UIText.cs, not UITextState.cs).
+            state.hideFlags = HideFlags.HideInInspector | HideFlags.DontSaveInEditor;
         }
         else if (state.shown == what)
         {
