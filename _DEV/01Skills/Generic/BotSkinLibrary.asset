@@ -1,0 +1,157 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 548a5bc625295b92d830e737b6518ca9, type: 3}
+  m_Name: BotSkinLibrary
+  m_EditorClassIdentifier: 
+  bots:
+  - botName: Gravy
+    targetMaterial: {fileID: 2100000, guid: ad68f36546833fbf08bc50b6d24ffa99, type: 2}
+    skins:
+    - skinName: 2
+      baseMap: {fileID: 2800000, guid: 4d81a3bf64cabbbe21c13e3a4252519e, type: 3}
+      normalMap: {fileID: 2800000, guid: 37c776d4191779be4630a38ef79e4d5d, type: 3}
+      metallicMap: {fileID: 2800000, guid: 781c7472a8a457a380bb78ce69b09bc2, type: 3}
+    - skinName: 3
+      baseMap: {fileID: 2800000, guid: 5089c167d26f89b4812191cf9dad1808, type: 3}
+      normalMap: {fileID: 2800000, guid: 905cbd4ced92341798daf89e12942df2, type: 3}
+      metallicMap: {fileID: 2800000, guid: 8c16db8eb5c6bd3a9c5cc8bef13169cb, type: 3}
+    - skinName: 4
+      baseMap: {fileID: 2800000, guid: 75ba76e110240921ec2236cd82347d8f, type: 3}
+      normalMap: {fileID: 2800000, guid: 1a26203cda74fe5dcfe441cc5400bb69, type: 3}
+      metallicMap: {fileID: 2800000, guid: 55c9cf0def4eaa2bf5f927fa06cd9db0, type: 3}
+    - skinName: 5
+      baseMap: {fileID: 2800000, guid: 5e1c8d21e5a5ed8988cb1e8df044d154, type: 3}
+      normalMap: {fileID: 2800000, guid: bb4f0be7c0e2e04c3a8a1acd1b05c98d, type: 3}
+      metallicMap: {fileID: 2800000, guid: 9d9b7847ed0badf0f370fa0b67baa14d, type: 3}
+    - skinName: 6
+      baseMap: {fileID: 2800000, guid: 52350916d8b001dc0bab37bea765c812, type: 3}
+      normalMap: {fileID: 2800000, guid: 7338e4eadd7953d4ede8064cde3ff931, type: 3}
+      metallicMap: {fileID: 2800000, guid: 6424e270292f96d883422993f686286c, type: 3}
+    - skinName: 1
+      baseMap: {fileID: 2800000, guid: 2135222c8af365ccb55090a18b8529c9, type: 3}
+      normalMap: {fileID: 2800000, guid: 564188c0d96b8710ec912feda9afea68, type: 3}
+      metallicMap: {fileID: 2800000, guid: f9405943e6fc12aa754a177e24d3c79c, type: 3}
+  - botName: RN
+    targetMaterial: {fileID: 2100000, guid: 16d7136c76f8d85e73d7860905c6959e, type: 2}
+    skins:
+    - skinName: 1
+      baseMap: {fileID: 2800000, guid: d9a66fa87d7ceda2ed3e51080f8de0a4, type: 3}
+      normalMap: {fileID: 2800000, guid: 445757726f9d8fe0e59c5a9fdcaf8ee9, type: 3}
+      metallicMap: {fileID: 2800000, guid: 4fd15480f5859fc212fd6779cd2cf91b, type: 3}
+    - skinName: 2
+      baseMap: {fileID: 2800000, guid: 1a548f2d2f71ba5dc6268ba84f22c067, type: 3}
+      normalMap: {fileID: 2800000, guid: 1d6c76e62f01e853c7616e8df57970ff, type: 3}
+      metallicMap: {fileID: 2800000, guid: 9496cb4863a02067edc620125a32b272, type: 3}
+    - skinName: 3
+      baseMap: {fileID: 2800000, guid: b22a09174e5e5201727bb2773c30f5be, type: 3}
+      normalMap: {fileID: 2800000, guid: 4eec711b3ba184e9e36e6b7a75338659, type: 3}
+      metallicMap: {fileID: 2800000, guid: 40299008763b21c62b9ece35338a16cd, type: 3}
+    - skinName: 4
+      baseMap: {fileID: 2800000, guid: c73ad3ce1790f18292353765ae18a36f, type: 3}
+      normalMap: {fileID: 2800000, guid: 4eec711b3ba184e9e36e6b7a75338659, type: 3}
+      metallicMap: {fileID: 2800000, guid: ad59d4dc0a4a4b0c1181805c9d812d9c, type: 3}
+    - skinName: 5
+      baseMap: {fileID: 2800000, guid: b4281b18b48833568210d276af2913ba, type: 3}
+      normalMap: {fileID: 2800000, guid: 4eec711b3ba184e9e36e6b7a75338659, type: 3}
+      metallicMap: {fileID: 2800000, guid: bfdc622c98808c39260627e726a8afd3, type: 3}
+    - skinName: 6
+      baseMap: {fileID: 2800000, guid: a06941f8feb2b2f9cc54b871b293fa70, type: 3}
+      normalMap: {fileID: 2800000, guid: 4eec711b3ba184e9e36e6b7a75338659, type: 3}
+      metallicMap: {fileID: 2800000, guid: 3eb747a9b763cbf216194dbcca9a10f9, type: 3}
+    - skinName: 0
+      baseMap: {fileID: 2800000, guid: ebe1b2ddbace415b133f6d0dcb1c7db2, type: 3}
+      normalMap: {fileID: 2800000, guid: e53aacbdc0d8416182e24d41a4a9262f, type: 3}
+      metallicMap: {fileID: 2800000, guid: 586b0853f3238b84146406741ef2a2fa, type: 3}
+  - botName: Spark
+    targetMaterial: {fileID: 2100000, guid: 9e64e4502fc17a1cb37286c6b552bfe0, type: 2}
+    skins:
+    - skinName: 2
+      baseMap: {fileID: 2800000, guid: 178d9596507b2d874d138e86c1128c12, type: 3}
+      normalMap: {fileID: 2800000, guid: afb40f18b7ef43c138aa09841919a7ee, type: 3}
+      metallicMap: {fileID: 2800000, guid: af233c7f96906f0dfce5e63e28ca5164, type: 3}
+    - skinName: 3
+      baseMap: {fileID: 2800000, guid: d5a25c68c04e41d8e702c1dfd00791ed, type: 3}
+      normalMap: {fileID: 2800000, guid: a9c3bac33ae64ee965b1572f9dfbc2c1, type: 3}
+      metallicMap: {fileID: 2800000, guid: 8f30c3531493fe6f16282d949b5c0b60, type: 3}
+    - skinName: 4
+      baseMap: {fileID: 2800000, guid: 2d68d18accf88011447bdd677cce0dd2, type: 3}
+      normalMap: {fileID: 2800000, guid: afb40f18b7ef43c138aa09841919a7ee, type: 3}
+      metallicMap: {fileID: 2800000, guid: 0f13b8082bdcb353da7277571925a145, type: 3}
+    - skinName: 5
+      baseMap: {fileID: 2800000, guid: 822e90bec98130e30349d782888d44e4, type: 3}
+      normalMap: {fileID: 2800000, guid: afb40f18b7ef43c138aa09841919a7ee, type: 3}
+      metallicMap: {fileID: 2800000, guid: abf4634a92da83e31088d3d42ca84352, type: 3}
+    - skinName: 6
+      baseMap: {fileID: 2800000, guid: 944018ad1c71a80ee8b0505708ff458d, type: 3}
+      normalMap: {fileID: 2800000, guid: afb40f18b7ef43c138aa09841919a7ee, type: 3}
+      metallicMap: {fileID: 2800000, guid: 485664cc88f236c4262f622ebb9d7f0a, type: 3}
+    - skinName: 1
+      baseMap: {fileID: 2800000, guid: 40c4c96921859d9ce0ed1f6f993bbd46, type: 3}
+      normalMap: {fileID: 2800000, guid: afb40f18b7ef43c138aa09841919a7ee, type: 3}
+      metallicMap: {fileID: 2800000, guid: 4900df9547d24de8ee70e35cb41b231a, type: 3}
+  - botName: Core
+    targetMaterial: {fileID: 2100000, guid: 051954e741f243505c5a90d6db861aa0, type: 2}
+    skins:
+    - skinName: 2
+      baseMap: {fileID: 2800000, guid: f969f8292e8906385b856bb4607a8cc0, type: 3}
+      normalMap: {fileID: 2800000, guid: c1441d6aa36cabc144a3ab751c958a2a, type: 3}
+      metallicMap: {fileID: 2800000, guid: dcd8c72ab9646403adaaa354554b7817, type: 3}
+    - skinName: 3
+      baseMap: {fileID: 2800000, guid: 459a23dcafd99c4c7ec07022dd6bf402, type: 3}
+      normalMap: {fileID: 2800000, guid: 0aab860c2d2d7dd8de8591a8712e8a88, type: 3}
+      metallicMap: {fileID: 2800000, guid: 7217a9b0852114f5b509c0de8a567b98, type: 3}
+    - skinName: 4
+      baseMap: {fileID: 2800000, guid: ac933e2d031064dda7620aad700c0725, type: 3}
+      normalMap: {fileID: 2800000, guid: 9c2a4cd6aa912523afa5d14d1ec2e7f4, type: 3}
+      metallicMap: {fileID: 2800000, guid: b91d521c3ffa8bdc5b2bf269921a50ea, type: 3}
+  - botName: Cyclone
+    targetMaterial: {fileID: 2100000, guid: 8ae4dce7e168e02d23fb215f1fce2ede, type: 2}
+    skins:
+    - skinName: 2
+      baseMap: {fileID: 2800000, guid: 3347c64e2d0ac9073fed1cfc405f79b4, type: 3}
+      normalMap: {fileID: 2800000, guid: 69332406ddba00afd94933621f4c66a8, type: 3}
+      metallicMap: {fileID: 2800000, guid: f4166d2ebe837d4c551c0f7841dc0310, type: 3}
+    - skinName: 3
+      baseMap: {fileID: 2800000, guid: 2116eb32f60130cd7308f5dfba0e5d1b, type: 3}
+      normalMap: {fileID: 2800000, guid: 055e9357d2918c1fcb3f1828087d0de9, type: 3}
+      metallicMap: {fileID: 2800000, guid: 75220e764017a5d617d28249b15986f2, type: 3}
+    - skinName: 4
+      baseMap: {fileID: 2800000, guid: 1d55ad794fa3de39c60a8889646ee3d7, type: 3}
+      normalMap: {fileID: 2800000, guid: d71ed2fb7f47c0d50c4176f0e3d8c1d3, type: 3}
+      metallicMap: {fileID: 2800000, guid: b24df1e6f35ff06e36181fa5a044d4ac, type: 3}
+    - skinName: 5
+      baseMap: {fileID: 2800000, guid: 505aef5f16de069e33a10de128fa2551, type: 3}
+      normalMap: {fileID: 2800000, guid: 77d833dd595f2344c77eb30bda98471c, type: 3}
+      metallicMap: {fileID: 2800000, guid: 84eef7678f4ee84a95cf4a177d743f41, type: 3}
+    - skinName: 6
+      baseMap: {fileID: 2800000, guid: 21a07cdc9852c3a549d66c46a7c63b50, type: 3}
+      normalMap: {fileID: 2800000, guid: fe43f8fae4f572cfca1ebd46c0f2b8e3, type: 3}
+      metallicMap: {fileID: 2800000, guid: 6193e8e6fed126b48bd51684bb5066b2, type: 3}
+  - botName: Bolt
+    targetMaterial: {fileID: 2100000, guid: 061cb439ddd1db950ffff8a9d46cc1a0, type: 2}
+    skins:
+    - skinName: 2
+      baseMap: {fileID: 2800000, guid: cbe35704c5ef04ac255d111efd0fb977, type: 3}
+      normalMap: {fileID: 2800000, guid: 0754017ceff8e212cd9c12251f900313, type: 3}
+      metallicMap: {fileID: 2800000, guid: b537cd28ff2f7351e472f69b7f75a7d3, type: 3}
+    - skinName: 3
+      baseMap: {fileID: 2800000, guid: e2f5dc929ed715382e46ade51367c7a9, type: 3}
+      normalMap: {fileID: 2800000, guid: 83beae2015e122ade7fe15c0a4dabb6f, type: 3}
+      metallicMap: {fileID: 2800000, guid: 6793662cb98722e63a4fc5ada56a287b, type: 3}
+    - skinName: 4
+      baseMap: {fileID: 2800000, guid: c8f3bf32d8af9bc27191b44b45e90b33, type: 3}
+      normalMap: {fileID: 2800000, guid: fce92efa6f529fec63eba4d663c8a144, type: 3}
+      metallicMap: {fileID: 2800000, guid: 0442b44701fd2ca5aa024c2b6c1cd874, type: 3}
+    - skinName: 5
+      baseMap: {fileID: 2800000, guid: e00d918e75524b7263d9ff3cd1830aa1, type: 3}
+      normalMap: {fileID: 2800000, guid: 9f621ef8062720b2f3cc6466269ac919, type: 3}
+      metallicMap: {fileID: 2800000, guid: a92fc52eab54521b7930164fae3732e0, type: 3}
