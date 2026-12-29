@@ -8915,6 +8915,8 @@ GameObject:
   - component: {fileID: 132861084}
   - component: {fileID: 132861083}
   - component: {fileID: 132861082}
+  - component: {fileID: 132861086}
+  - component: {fileID: 132861085}
   m_Layer: 5
   m_Name: NewBadge
   m_TagString: Untagged
@@ -9000,6 +9002,31 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 132861080}
   m_CullTransparentMesh: 1
+--- !u!114 &132861085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 132861080}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f5369bd95465e84caf513ac7832ad65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizationExtras.MirroredSubMeshes
+--- !u!114 &132861086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 132861080}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7ea85f9c32416b9e32e0ed63df10acb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ZeroOne.LocalizationKit::ZeroOne.LocalizationKit.RtlMirror
+  mirrorSelf: 1
 --- !u!1 &137045617
 GameObject:
   m_ObjectHideFlags: 0
@@ -21913,6 +21940,8 @@ GameObject:
   - component: {fileID: 413407392}
   - component: {fileID: 413407391}
   - component: {fileID: 413407390}
+  - component: {fileID: 413407394}
+  - component: {fileID: 413407393}
   m_Layer: 5
   m_Name: NewBadge
   m_TagString: Untagged
@@ -21998,6 +22027,31 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 413407388}
   m_CullTransparentMesh: 1
+--- !u!114 &413407393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413407388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f5369bd95465e84caf513ac7832ad65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizationExtras.MirroredSubMeshes
+--- !u!114 &413407394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413407388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7ea85f9c32416b9e32e0ed63df10acb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ZeroOne.LocalizationKit::ZeroOne.LocalizationKit.RtlMirror
+  mirrorSelf: 1
 --- !u!1 &413576025
 GameObject:
   m_ObjectHideFlags: 0
@@ -41379,6 +41433,7 @@ GameObject:
   - component: {fileID: 771544303}
   - component: {fileID: 771544302}
   - component: {fileID: 771544301}
+  - component: {fileID: 771544305}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -41406,7 +41461,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -70, y: 21}
+  m_AnchoredPosition: {x: -70, y: 25}
   m_SizeDelta: {x: 0, y: 53}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &771544301
@@ -41487,6 +41542,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 771544299}
   m_CullTransparentMesh: 1
+--- !u!114 &771544305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771544299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b48af1a63d4c20746a8cb4d819b03fbd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArabicRect
+  overrideX: 1
+  x: -42.3
+  width: 229.36
+  overrideY: 0
+  y: 0
+  overrideAlignment: 0
+  alignment: 513
 --- !u!1 &778497896
 GameObject:
   m_ObjectHideFlags: 0
@@ -60632,6 +60706,7 @@ GameObject:
   - component: {fileID: 1178970362}
   - component: {fileID: 1178970361}
   - component: {fileID: 1178970360}
+  - component: {fileID: 1178970364}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -60659,7 +60734,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -38.23, y: 21}
+  m_AnchoredPosition: {x: -38.23, y: 25}
   m_SizeDelta: {x: 0, y: 53}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1178970360
@@ -60740,6 +60815,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1178970358}
   m_CullTransparentMesh: 1
+--- !u!114 &1178970364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1178970358}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b48af1a63d4c20746a8cb4d819b03fbd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArabicRect
+  overrideX: 1
+  x: -27.4
+  width: 151.07
+  overrideY: 0
+  y: 0
+  overrideAlignment: 0
+  alignment: 513
 --- !u!1 &1180428067
 GameObject:
   m_ObjectHideFlags: 0
@@ -61169,6 +61263,8 @@ GameObject:
   - component: {fileID: 1185517242}
   - component: {fileID: 1185517241}
   - component: {fileID: 1185517240}
+  - component: {fileID: 1185517244}
+  - component: {fileID: 1185517243}
   m_Layer: 5
   m_Name: NewBadge
   m_TagString: Untagged
@@ -61254,6 +61350,31 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1185517238}
   m_CullTransparentMesh: 1
+--- !u!114 &1185517243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1185517238}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f5369bd95465e84caf513ac7832ad65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizationExtras.MirroredSubMeshes
+--- !u!114 &1185517244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1185517238}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7ea85f9c32416b9e32e0ed63df10acb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ZeroOne.LocalizationKit::ZeroOne.LocalizationKit.RtlMirror
+  mirrorSelf: 1
 --- !u!1001 &1186760161
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -66637,6 +66758,8 @@ GameObject:
   - component: {fileID: 1285934430}
   - component: {fileID: 1285934432}
   - component: {fileID: 1285934431}
+  - component: {fileID: 1285934434}
+  - component: {fileID: 1285934433}
   m_Layer: 5
   m_Name: Row_Round
   m_TagString: Untagged
@@ -66703,6 +66826,31 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1285934429}
   m_CullTransparentMesh: 1
+--- !u!114 &1285934433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1285934429}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f5369bd95465e84caf513ac7832ad65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizationExtras.MirroredSubMeshes
+--- !u!114 &1285934434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1285934429}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7ea85f9c32416b9e32e0ed63df10acb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ZeroOne.LocalizationKit::ZeroOne.LocalizationKit.RtlMirror
+  mirrorSelf: 0
 --- !u!1 &1289171487
 GameObject:
   m_ObjectHideFlags: 0
@@ -71940,6 +72088,8 @@ GameObject:
   - component: {fileID: 1408095472}
   - component: {fileID: 1408095474}
   - component: {fileID: 1408095473}
+  - component: {fileID: 1408095476}
+  - component: {fileID: 1408095475}
   m_Layer: 5
   m_Name: Row_Mode
   m_TagString: Untagged
@@ -72006,6 +72156,31 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1408095471}
   m_CullTransparentMesh: 1
+--- !u!114 &1408095475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1408095471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f5369bd95465e84caf513ac7832ad65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizationExtras.MirroredSubMeshes
+--- !u!114 &1408095476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1408095471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7ea85f9c32416b9e32e0ed63df10acb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ZeroOne.LocalizationKit::ZeroOne.LocalizationKit.RtlMirror
+  mirrorSelf: 0
 --- !u!1 &1409303480
 GameObject:
   m_ObjectHideFlags: 0
@@ -90079,8 +90254,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ZeroOne.LocalizationKit::ZeroOne.LocalizationKit.KeepLeftToRight
   keep: 1
-  reason: 'Design call: the side panel stays on the right in Arabic, laid out as
-    in English (only the text is Arabic).'
+  reason: 'Design call: the side panel stays on the right in Arabic. Its info rows
+    have their own RTL Mirror, so each label starts at the right.'
 --- !u!1 &1768347028
 GameObject:
   m_ObjectHideFlags: 0
@@ -93844,6 +94019,8 @@ GameObject:
   - component: {fileID: 1833880506}
   - component: {fileID: 1833880508}
   - component: {fileID: 1833880507}
+  - component: {fileID: 1833880510}
+  - component: {fileID: 1833880509}
   m_Layer: 5
   m_Name: Row_Robots
   m_TagString: Untagged
@@ -93910,6 +94087,31 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1833880505}
   m_CullTransparentMesh: 1
+--- !u!114 &1833880509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1833880505}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f5369bd95465e84caf513ac7832ad65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizationExtras.MirroredSubMeshes
+--- !u!114 &1833880510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1833880505}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7ea85f9c32416b9e32e0ed63df10acb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ZeroOne.LocalizationKit::ZeroOne.LocalizationKit.RtlMirror
+  mirrorSelf: 0
 --- !u!1 &1833887094
 GameObject:
   m_ObjectHideFlags: 0
@@ -97376,6 +97578,7 @@ GameObject:
   - component: {fileID: 1899503625}
   - component: {fileID: 1899503624}
   - component: {fileID: 1899503623}
+  - component: {fileID: 1899503627}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -97403,7 +97606,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 81.44, y: 21}
+  m_AnchoredPosition: {x: 81.44, y: 25}
   m_SizeDelta: {x: 0, y: 53}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1899503623
@@ -97484,6 +97687,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1899503621}
   m_CullTransparentMesh: 1
+--- !u!114 &1899503627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1899503621}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b48af1a63d4c20746a8cb4d819b03fbd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArabicRect
+  overrideX: 1
+  x: 58.1
+  width: 262.59
+  overrideY: 0
+  y: 0
+  overrideAlignment: 0
+  alignment: 513
 --- !u!1 &1899937912
 GameObject:
   m_ObjectHideFlags: 0

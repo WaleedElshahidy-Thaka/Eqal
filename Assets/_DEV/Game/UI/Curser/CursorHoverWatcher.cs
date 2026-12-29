@@ -39,8 +39,19 @@ public class CursorHoverWatcher : MonoBehaviour
 
         if (hoveredSelectable != null)
             CursorManager.Instance.ShowHover(hoveredSelectable.interactable);
+        else if (IsOverPlayableMap())
+            CursorManager.Instance.ShowHover(true);
         else
             CursorManager.Instance.ShowNormal();
+    }
+
+    // The World Map pins are MapMarkers, not Buttons. Only the topmost hit counts, so a pin behind a
+    // popup is ignored; the pin's graphics are children of the marker. Locked pins keep the normal cursor.
+    private bool IsOverPlayableMap()
+    {
+        if (raycastResults.Count == 0) return false;
+        var marker = raycastResults[0].gameObject.GetComponentInParent<MapMarker>();
+        return marker != null && !marker.IsLocked;
     }
 
     /// <summary>
