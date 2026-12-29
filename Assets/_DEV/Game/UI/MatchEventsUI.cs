@@ -13,7 +13,7 @@ using UnityEngine;
 //                   "<name> took the lead!" - names in their seat colour. Lines don't time out:
 //                   the newest is bright and each older one is fainter, until a new line pushes
 //                   the oldest off the list (Max Lines)
-//   Event Panel     "YOU : CAPTURED THE EQAL" when you take it, "<thief> : STOLE THE EQAL" when it's
+//   Event Panel     "YOU : CAPTURED AL EQAL" when you take it, "<thief> : STOLE AL EQAL" when it's
 //   (banner)        taken from you - only about you, so it never shouts about other people
 public class MatchEventsUI : MonoBehaviour
 {
@@ -40,7 +40,7 @@ public class MatchEventsUI : MonoBehaviour
     const string droppedOil = "feed_dropped_oil";
     const string firedRepulse = "feed_fired_repulse";
     const string playerLeft = "feed_player_left";
-    // Event Panel: "YOU : CAPTURED THE EQAL" / "<thief> : STOLE THE EQAL" - only these two.
+    // Event Panel: "YOU : CAPTURED AL EQAL" / "<thief> : STOLE AL EQAL" - only these two.
     const string youWord = "banner_you";
     const string youCaptured = "banner_you_captured";
     const string youLost = "banner_stole_from_you";
