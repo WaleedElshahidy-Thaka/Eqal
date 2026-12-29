@@ -19250,7 +19250,7 @@ MonoBehaviour:
   editorDebugPlayerName: 
   editorDebugLevel: 0
   editorDebugLobbyPath: 
-  editorDebugLang: 2
+  editorDebugLang: 1
 --- !u!4 &345161114
 Transform:
   m_ObjectHideFlags: 0
