@@ -1,0 +1,14 @@
+{
+    "name": "Thaka.Eqal.Editor",
+    "references": [
+        "Thaka.Eqal",
+        "Unity.Addressables",
+        "Unity.Addressables.Editor"
+    ],
+    "includePlatforms": ["Editor"],
+    "allowUnsafeCode": false,
+    "autoReferenced": false,
+    "versionDefines": [
+        { "name": "com.thaka.eqal", "expression": "", "define": "EQAL_AS_PACKAGE" }
+    ]
+}
